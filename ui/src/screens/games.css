@@ -1,0 +1,118 @@
+/* Games (Step 10ax): your games as small boards. Ported from docs/design/step-10ax/src/games.css; the page is .gpage here
+   because .games and .game belong to the old lists that Review and Openings still use. */
+/* ==== Games: your games as small boards ==== */
+.gpage .topline .l{min-width:0}.gpage .topline .r{gap:14px}
+.gfetch{background:var(--here);color:var(--on-here)}.gfetch:disabled{opacity:.7;cursor:default;transform:none}
+.gstatus .prog{display:block;flex:0 1 220px;height:6px;margin:0;background:color-mix(in srgb,var(--on-quiet) 14%,transparent)}.gstatus .prog i{background:var(--here)}
+.gpage .topline .r{margin-left:auto}.gpage.none .gbar,.gpage.none .gtop{display:none}
+.gbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.gbar .find{flex:1;min-width:0;height:44px}
+.gbar .hint1{flex:none;color:var(--on-quiet-2);font-size:14px;white-space:nowrap;pointer-events:none}
+.gctl{display:flex;gap:8px}.gbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px}.gbtn .i{width:18px;height:18px}
+.gbtn[aria-expanded=true]{background:var(--here);color:var(--on-here)}
+.gbtn .n1{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;padding:0 6px;background:var(--here);color:var(--on-here);font-size:12.500px}.gbtn[aria-expanded=true] .n1{background:var(--ink);color:var(--paper)}
+.gpage{overflow:hidden;min-height:0}.gbody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;scrollbar-gutter:stable;padding-bottom:4px}
+.ginfo{flex:none;padding-right:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:34px;margin-bottom:8px;color:var(--muted);font-size:14.500px}.ginfo>p:first-child{min-width:0}
+.gcount{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+.gline{margin:-2px 0 8px;padding:9px 14px;border-radius:12px;background:var(--quiet);color:var(--on-quiet);font-size:14.500px}
+.chips1{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips1 li{display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 3px 0 12px;border-radius:999px;background:var(--here);color:var(--on-here);font-weight:600;font-size:14px}
+.chips1 li.no1{background:var(--quiet);color:var(--on-quiet-2);font-weight:400}.chips1 li.sk1{padding-right:12px}
+.chips1 button{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.chips1 button:hover{background:color-mix(in srgb,currentColor 15%,transparent)}.chips1 .i{width:14px;height:14px}
+/* the cards: one panel, thin lines between them, like the openings */
+/* a list, a heading and a paragraph come with margins and an indent of the browser's own: none of them is in the design (B-326) */
+ul.gl{margin:0;padding:0;list-style:none}.ginf h3,.gmeta,.ginfo p{margin-block:0}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr));align-content:start;flex:none}
+.gc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;padding:16px 18px 14px;box-shadow:0 -1px 0 var(--line),-1px 0 0 var(--line);transition:background-color .2s}
+.gc:hover{background:color-mix(in srgb,var(--on-quiet) 4%,transparent)}
+.gpic .mini-board{display:block;width:112px;height:112px;border:0;border-radius:7px}
+.ginf{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ghd{display:flex;align-items:center;gap:10px;min-height:28px}
+.gres{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:15px}.gres>i{width:11px;height:11px;border-radius:50%;background:var(--muted)}
+.gres.rw>i{background:var(--won)}.gres.rl>i{background:var(--lost)}.gres.rd>i{background:var(--drew);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on-quiet) 30%,transparent)}
+.gres .gm{width:24px;height:24px;font-size:12px}.gres .gm svg{width:15px;height:15px}
+.gacc{margin-left:auto;display:flex;align-items:baseline;gap:5px;font-size:13.500px;color:var(--on-quiet-2)}.gacc b{font-size:24px;line-height:1;color:var(--on-quiet);font-weight:700;font-variant-numeric:tabular-nums}
+.ginf h3{font-size:18px;font-weight:600;font-stretch:104%;line-height:1.25}
+.gopen{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:none}.gopen b{font-weight:700}
+.gopen::after{content:"";position:absolute;inset:0;z-index:0}.gopen:focus-visible{outline:0}.gopen:focus-visible::after{outline:3px solid var(--honey);outline-offset:-3px}
+.gmeta{font-size:14px;color:var(--on-quiet-2)}
+.gtags{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:5px 0 0;padding:0}
+.gtags li{font-size:12.500px;line-height:1.2;padding:4px 8px;border-radius:7px;background:color-mix(in srgb,var(--on-quiet) 8%,transparent);color:var(--on-quiet-2)}
+.gc[data-state=waiting] .gtags li:last-child{background:color-mix(in srgb,var(--honey) 30%,transparent);color:var(--on-quiet)}
+.glinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.glinks button{position:relative;z-index:1;border:0;background:none;padding:0;color:var(--on-quiet-2);font-size:13.500px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.glinks button:hover{color:var(--on-quiet)}
+.gfoot{grid-column:1/-1;position:relative;z-index:1;display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.ga{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:0;border-radius:10px;background:var(--quiet-btn);color:var(--on-quiet);font-weight:600;font-size:14px;cursor:pointer}
+.ga .i{width:17px;height:17px}.ga:hover{background:color-mix(in srgb,var(--quiet-btn) 85%,var(--on-quiet))}.ga.danger{background:var(--bad);color:#fff}
+/* the star (Step 10br): at the left end under a card, filled when it is on; the button by the search lights up while only starred games are shown */
+.gfoot{flex-wrap:wrap}.ga.st{margin-right:auto;margin-left:-6px}.ga.st .i,.gbtn.sf .i{width:19px;height:19px}.ga.st.on{color:var(--accent)}.ga.st.on:hover{color:color-mix(in srgb,var(--accent) 80%,var(--text))}.ga.st.on .i{fill:currentColor}
+.gbtn.sf b{font-weight:600;opacity:.75;margin-left:5px;font-variant-numeric:tabular-nums}.gbtn.sf[aria-pressed=true]{background:var(--here);color:var(--on-here)}.gbtn.sf[aria-pressed=true] .i{fill:currentColor}
+.gask{grid-column:1/-1;position:relative;z-index:1;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--bad) 14%,transparent);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.gask p{flex:1 1 220px;font-size:14px;line-height:1.35}.gask .gfoot{margin:0}
+.gnote{grid-column:1/-1;position:relative;z-index:1;font-size:13.500px;color:var(--on-quiet-2);text-align:right;margin-top:6px;overflow-wrap:anywhere}
+.gmore{align-self:center;margin-top:14px}
+.gc.mo .msay{font-size:15px;line-height:1.4;color:var(--on-quiet);margin:2px 0 3px;text-wrap:pretty}
+.tp{font-size:12.500px;font-weight:600;padding:4px 8px;border-radius:7px;background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--on-quiet)}
+.gnone{padding:26px 28px}.gnone h2{font-size:26px;line-height:1.15}.gnone p{margin:8px 0 16px;color:var(--on-quiet-2)}
+/* no games yet: the place's colour, like the first page */
+.ghero{position:relative;flex:1;min-height:360px;border-radius:22px;overflow:hidden;container-type:size;background:var(--here);color:var(--ink);--fill:var(--paper)}
+.ghero .in{padding:30px 32px}.ghero h2{font-size:clamp(32px,6cqw,48px);line-height:1.05;font-weight:700}.ghero p{margin-top:12px;color:var(--ink2);max-width:36ch;font-size:17px}
+.ghero .row{margin-top:22px}.ghero .btn{background:var(--ink);color:var(--paper)}
+/* the filter window */
+.pop.wide2{width:min(780px,calc(100% - 32px));padding:0}
+.fhead{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--raised);z-index:1}.fhead .gap{flex:1}.fhead .btn{padding:7px 14px}
+.link1{border:0;background:none;padding:0 6px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:14px}.link1:hover{color:var(--text)}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;padding:6px 10px 12px}
+.fg summary{list-style:none;display:flex;align-items:center;gap:6px;padding:10px 10px 5px;font-weight:600;font-size:14.500px;cursor:pointer}.fg summary::-webkit-details-marker{display:none}
+.fg summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin:0 3px 0 1px}.fg[open] summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+.fv{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;border:0;background:none;color:var(--text);text-align:left;border-radius:9px;padding:5px 10px;font-size:14.500px;cursor:pointer}
+.fv:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}.fv i{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.500px var(--muted)}.fv i .i{width:14px;height:14px;stroke-width:3;visibility:hidden}
+.fv[aria-pressed=true] i{background:var(--here);box-shadow:none;color:var(--on-here)}.fv[aria-pressed=true] i .i{visibility:visible}.fv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fv small{margin-left:5px;font-size:13px;color:var(--muted)}.fv b{font-weight:600;font-variant-numeric:tabular-nums}.fv[data-zero]{color:var(--muted)}.fv[data-zero] b{font-weight:400}
+.fmore{margin:2px 0 4px 36px}
+.fr{display:grid;gap:6px;padding:4px 10px 6px}.fr label{display:grid;gap:2px;font-size:13.500px;color:var(--muted)}.fr input{width:100%;accent-color:var(--here)}.fr small{font-size:12.500px;color:var(--muted)}
+.fd{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 10px 6px}.fd label{display:grid;gap:3px;font-size:13.500px;color:var(--muted)}
+.fd input{font:inherit;font-size:13.500px;color:var(--text);background:var(--page);border:1px solid var(--line);border-radius:8px;padding:5px 6px;min-width:0;color-scheme:inherit}
+/* an empty date box: the window's web engine draws today's date in it, so a day nobody chose looked chosen (Step 10bo) */
+.dbox{position:relative;display:grid}.dbox.blank:not(:focus-within) input::-webkit-datetime-edit{opacity:0}
+.dbox.blank:not(:focus-within)::after{content:"any day";position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.fsame{font-size:13.500px;color:var(--muted);padding:2px 10px 6px 26px}
+@media (max-width:980px){.gbar .hint1{display:none}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.gpage .topline,.gpage .topline .l,.gpage .pair{flex-wrap:wrap}.gbar{flex-wrap:wrap}.gbar .find{flex:1 1 100%}.gctl{flex:1}.gctl .gbtn{flex:1;justify-content:center}.gpic .mini-board{width:88px;height:88px}.gc{gap:0 12px;padding:14px}.fcols{grid-template-columns:minmax(0,1fr)}.gpage .pair button{padding:7px 10px}}
+
+@media (max-width:460px){.gctl{flex-wrap:wrap;gap:6px}.gctl .gbtn{gap:6px;padding:0 9px}}
+
+/* the page frame: heading, switch and search stay, the list scrolls (the window is as tall as the screen) */
+.stage-col:has(.gpage){height:100vh}.stage-col:has(.gpage)>main{min-height:0}
+.gpage .ghd .gm{margin-right:0}
+.gres.ru>i{background:var(--muted)}
+.gstatus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:-2px 0 8px;padding:9px 14px;border-radius:12px;background:var(--quiet);color:var(--on-quiet);font-size:14.5px}.gstatus:empty{display:none}
+.gstatus p,.gstatus .progress{margin:0}.gstatus .progress{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.gstatus .prog{width:220px;max-width:100%;height:6px;margin:0;background:color-mix(in srgb,var(--on-quiet) 14%,transparent)}.gstatus .prog i{background:var(--here)}
+.gstatus .fetch-status strong{font-weight:700}.gstatus .queue-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.gstatus .queue-line .btn{padding:4px 12px}
+.gstatus .problem{flex:1 1 100%;margin:0}
+.gline.gfail{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.gc.nopic .ginf{grid-column:1/-1}
+.gc .gnote.bad{color:var(--text)}
+.gnone h2{font-weight:700}
+.gc:hover .gopen{text-decoration:none}
+/* the boards of the cards are white and black like every board */
+.mini-light{fill:var(--sqw)}.mini-dark{fill:var(--sqb)}
+/* a checkbox that looks like the mockup's tick */
+.fv input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.fv{position:relative}
+.fv input:checked+i{background:var(--here);box-shadow:none;color:var(--on-here)}.fv input:checked+i .i{visibility:visible}
+.fv input:focus-visible+i{outline:3px solid var(--honey);outline-offset:2px}
+.fhead h2{font-size:16px;font-weight:600;font-stretch:100%}
+.fg .help{padding:2px 10px 6px 26px}
+.fwait{padding:18px 20px}
+@media (max-width:760px){.gpage .topline .l{flex-wrap:wrap}}
+/* the two links under a tile and its small words: the old link classes are dressed like the mockup's */
+.glinks{margin-bottom:0}
+.glinks .site-link,.glinks .similar-link{position:relative;z-index:1;display:inline;margin:0;padding:0;border:0;background:none;color:var(--on-quiet-2);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.glinks .site-link:hover,.glinks .similar-link:hover{color:var(--on-quiet)}
+.gold{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.gtags .state-older{background:color-mix(in srgb,var(--on-quiet) 12%,transparent);color:var(--on-quiet-2)}
+.gtags .state-failed{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--on-quiet)}
+.gc[data-state=waiting] .gtags li:last-child{background:color-mix(in srgb,var(--honey) 30%,transparent);color:var(--on-quiet)}
+
+.mini-last{fill:var(--honey);opacity:.78}

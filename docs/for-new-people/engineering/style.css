@@ -1,0 +1,637 @@
+/* Three looks: navy (the maker's own), light and dark (the app's). Every colour is a name below; the drawings use only the
+   names, so they follow the look, and paper gets black on white. */
+@font-face {
+  font-family: Archivo;
+  src: url('fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --font: Geist, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  --bg: #0b1020;
+  --surface: #141c38;
+  --raised: #1c2648;
+  --line: #2b3552;
+  --text: #eef2fa;
+  --soft: #aeb6c8;
+  --accent: #5cc8f5;
+  --on-accent: #0b1020;
+  --stop: #a99bef;
+}
+:root[data-theme='dark'] {
+  --font: Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg: #14110f;
+  --surface: #1e1a17;
+  --raised: #2b2622;
+  --line: #38312b;
+  --text: #f8f1e7;
+  --soft: #b8ac9f;
+  --accent: #e0b050;
+  --on-accent: #231b15;
+  --stop: #ee6a6c;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --font: Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg: #f2e9dd;
+  --surface: #fffbf5;
+  --raised: #f1e7d8;
+  --line: #e0d3c3;
+  --text: #231b15;
+  --soft: #655849;
+  --accent: #875410;
+  --on-accent: #fffbf5;
+  --stop: #b0323a;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 var(--font);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+code {
+  font: 0.88em/1.5 var(--mono);
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 9;
+}
+.skip:focus {
+  top: 10px;
+}
+
+/* the top line: name, looks, and the sheets as a row of numbers */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.top > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 28px 8px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+.looks {
+  margin-left: auto;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.looks button {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+.looks button:hover {
+  color: var(--text);
+}
+.looks button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.ruler {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 28px;
+  scrollbar-width: none;
+}
+.ruler a {
+  flex: 1 0 32px;
+  padding: 6px 0 7px;
+  text-align: center;
+  font: 13px/1 var(--mono);
+  color: var(--soft);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.ruler a:hover {
+  color: var(--text);
+}
+.ruler a[aria-current] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* the cover */
+.cover {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 28px 0;
+}
+.cover h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: -0.032em;
+  max-width: 17em;
+}
+.cover .lead {
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 40em;
+  margin-top: 18px;
+}
+.cover .quiet {
+  color: var(--soft);
+  max-width: 46em;
+  margin-top: 12px;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 36px 44px;
+  margin: 46px 0 0;
+}
+.list h2 {
+  font-size: 15px;
+  letter-spacing: 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--text);
+}
+.list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list a {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.list a:hover b {
+  color: var(--accent);
+}
+.list i {
+  font: 13px/1.7 var(--mono);
+  color: var(--soft);
+}
+.list .first i {
+  color: var(--accent);
+}
+.list b {
+  font-weight: 600;
+}
+.list span span {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+/* one sheet */
+.sheet {
+  max-width: 1456px;
+  margin: 0 auto;
+  padding: 92px 28px 0;
+}
+.sheet header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-bottom: 16px;
+}
+.sheet h2 {
+  font-size: 28px;
+}
+.sheet h2 span {
+  color: var(--accent);
+  font-weight: 500;
+  margin-right: 0.3em;
+}
+.sheet header p {
+  color: var(--soft);
+  font-size: 17px;
+}
+.paper {
+  overflow-x: auto;
+  background: var(--bg);
+}
+.paper svg {
+  display: block;
+  width: 100%;
+  min-width: 1180px;
+  height: auto;
+}
+.under {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 14px 52px;
+  padding-top: 16px;
+  font-size: 15px;
+}
+.under h3 {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--soft);
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2 330px;
+  column-gap: 40px;
+}
+.notes li {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  break-inside: avoid;
+  padding-bottom: 9px;
+}
+.notes i {
+  font: 13px/1.75 var(--mono);
+  color: var(--accent);
+}
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+/* the drawings */
+.dwg text {
+  font-family: Archivo, system-ui, sans-serif;
+  text-rendering: geometricPrecision; /* else the browser rounds every letter's width and long lines leave their place */
+  fill: var(--text);
+}
+.dwg .m {
+  font-family: var(--mono);
+  font-size: 0.955em;
+}
+.dwg .b {
+  font-weight: 600;
+}
+.dwg .soft,
+.dwg .tag,
+.dwg .zone {
+  fill: var(--soft);
+}
+.dwg .tag {
+  font-weight: 600;
+}
+.dwg .hot {
+  fill: var(--accent);
+}
+.dwg .no {
+  fill: var(--stop);
+}
+.dwg .f {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.4;
+}
+.dwg .f.thin {
+  stroke: var(--soft);
+  stroke-width: 0.8;
+}
+.dwg .g {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.dwg .g.frame,
+.dwg .g.tab,
+.dwg .g.plain {
+  stroke-dasharray: none;
+  stroke-width: 0.9;
+}
+.dwg .g.tab {
+  fill: var(--raised);
+}
+.dwg .g.tint {
+  fill: var(--surface);
+  stroke: none;
+}
+.dwg .s {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.dwg .s.key {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.dwg .s.out {
+  fill: var(--bg);
+  stroke: var(--soft);
+  stroke-dasharray: 5 4;
+}
+.dwg .s.data {
+  fill: var(--raised);
+}
+.dwg .s.quiet {
+  stroke: var(--line);
+}
+.dwg .s.stop {
+  stroke: var(--stop);
+  stroke-width: 1.8;
+}
+.dwg .s.remark {
+  fill: var(--raised);
+  stroke: var(--line);
+}
+.dwg .s.nofill,
+.dwg .person .nofill {
+  fill: none;
+}
+.dwg .fill {
+  fill: var(--text);
+}
+.dwg .hot-fill {
+  fill: var(--accent);
+}
+.dwg .gate {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.dwg .soft-fill {
+  fill: var(--soft);
+}
+.dwg .l {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.dwg .h {
+  fill: var(--text);
+}
+.dwg .h.open {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.dwg .l.key {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.dwg .h.key {
+  fill: var(--accent);
+}
+.dwg .l.soft {
+  stroke: var(--soft);
+}
+.dwg .h.soft {
+  fill: var(--soft);
+}
+.dwg .l.stop {
+  stroke: var(--stop);
+}
+.dwg .h.stop {
+  fill: var(--stop);
+}
+.dwg .dash {
+  stroke-dasharray: 5 4;
+}
+.dwg .life {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.dwg .rule {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.dwg .rule.top {
+  stroke: var(--text);
+}
+.dwg .stripe {
+  fill: var(--surface);
+}
+.dwg .flag path {
+  fill: var(--accent);
+}
+.dwg .flag text {
+  fill: var(--on-accent);
+  font-weight: 600;
+}
+.dwg .flag {
+  cursor: pointer;
+}
+.dwg .flag:is(:hover, .on) path {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+/* the note of a mark, shown beside it */
+.tip {
+  position: absolute;
+  z-index: 4;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.tip.through {
+  pointer-events: none;
+}
+
+footer {
+  max-width: 1400px;
+  margin: 90px auto 0;
+  padding: 26px 28px 60px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 15px;
+}
+footer p {
+  max-width: 62em;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 760px) {
+  .top > div {
+    padding: 9px 16px 6px;
+  }
+  .ruler {
+    padding: 0 16px;
+  }
+  .cover,
+  .sheet {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .under {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .looks button {
+    padding: 9px 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* on paper: one sheet a page, black on white, the notes beside the drawing */
+@media print {
+  @page {
+    size: A3 landscape;
+    margin: 8mm;
+  }
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --raised: #eeeeee;
+    --line: #bbbbbb;
+    --text: #000000;
+    --soft: #444444;
+    --accent: #000000;
+    --on-accent: #ffffff;
+    --stop: #000000;
+  }
+  .top,
+  .skip,
+  .tip,
+  footer {
+    display: none;
+  }
+  .cover {
+    max-width: none;
+    padding: 0;
+  }
+  .cover .quiet {
+    max-width: 62em;
+    margin-top: 8px;
+  }
+  .list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 8mm;
+    margin-top: 8mm;
+  }
+  .list .first i {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .list a {
+    padding: 6px 0;
+  }
+  .list span span {
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .sheet {
+    display: grid;
+    grid-template-columns: 318mm minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0 6mm;
+    max-width: none;
+    height: 280mm;
+    padding: 0;
+    break-before: page;
+    break-inside: avoid;
+  }
+  .sheet header {
+    grid-column: 1 / -1;
+    margin-bottom: 3mm;
+  }
+  .paper {
+    overflow: visible;
+  }
+  .paper svg {
+    min-width: 0;
+    max-height: 264mm;
+  }
+  .under {
+    display: block;
+    padding-top: 0;
+    font-size: 11.5px;
+  }
+  .under h3 {
+    font-size: 12px;
+  }
+  .notes {
+    columns: auto;
+    margin-bottom: 5mm;
+  }
+  .notes li {
+    grid-template-columns: 50px 1fr;
+  }
+  .notes i,
+  .files {
+    font-size: 11px;
+  }
+}

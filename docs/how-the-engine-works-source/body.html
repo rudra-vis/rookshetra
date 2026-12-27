@@ -1,0 +1,308 @@
+<div class="page">
+  <header>
+    <div class="top"><b>Rookshetra</b> <span class="soft">How the engine works</span></div>
+    <button id="theme" class="plain" type="button">Light</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>How the bot picks its move</h1>
+      <p class="lead">Stockfish looks at every legal move. A formula gives each one a chance, the way your opponents would have played. Then the bot rolls the dice.</p>
+      <ul class="jump" aria-label="On this page">
+        <li><a href="#formula">The formula</a></li>
+        <li><a href="#steps">The seven steps</a></li>
+        <li><a href="#around">Special cases</a></li>
+        <li><a href="#weights">Where the weights come from</a></li>
+        <li><a href="#good">Does it play like people?</a></li>
+        <li><a href="#folds">Every constant, and the code</a></li>
+      </ul>
+    </div>
+
+    <div class="with">
+      <aside class="stay" aria-label="Try the engine">
+        <div class="pick" id="positions" role="group" aria-label="Position"></div>
+        <p class="said" id="said"></p>
+        <div class="board" id="board" role="img"></div>
+        <div class="strip" id="strip" aria-hidden="true"></div>
+        <ul class="key"><li><i></i>good move</li><li><i class="bad"></i>mistake</li></ul>
+        <div class="pick" id="levels" role="group" aria-label="Level" style="margin-top: 0.9rem"></div>
+        <div class="rolls">
+          <button class="main" id="one" type="button">Roll the dice</button>
+          <button class="plain" id="many" type="button">Roll 1,000 times</button>
+        </div>
+        <p class="out" id="out" aria-live="polite"></p>
+      </aside>
+
+      <div class="text">
+        <section id="formula">
+          <h2>The whole engine is one formula</h2>
+          <div class="formula">
+            <div><b>chance of a move</b> = <span class="frac"><span>e<sup>score of this move</sup></span><span>e<sup>score</sup> of every legal move, added up</span></span></div>
+            <div><b>score</b> = weight 1 × fact 1 + weight 2 × fact 2 + … + weight 43 × fact 43</div>
+          </div>
+          <p>A <b>fact</b> is something true about the move: it takes something, it gives check, it hangs a piece. A <b>weight</b> says how much your opponents were drawn to that fact, or put off by it.</p>
+          <p>The part with e turns scores into chances. They are never below zero and always add up to 100%. One point more of score makes a move 2.7 times as likely.</p>
+
+          <h3 id="table-title"></h3>
+          <div class="scroll">
+            <table class="moves" id="moves">
+              <thead><tr><th>Move</th><th class="num">Stockfish</th><th>Grade</th><th class="num hide-s">Habit</th><th class="bar">Chance</th><th class="num" id="rolled" hidden>Rolled</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button class="plain more-moves" id="all" type="button"></button>
+          <p class="soft small">Stockfish: in pawns, from the side to move. Click a move to follow it through the seven steps.</p>
+        </section>
+
+        <section id="steps">
+          <h2>1. Stockfish looks</h2>
+          <p>Stockfish searches <b>every</b> legal move, 12 half-moves deep, and stops at 2,000,000 positions. For each move it gives a score in centipawns, where 100 is one pawn, and the line it expects next.</p>
+          <p>This is the only strong player in the engine. It never chooses the move. It only says what each move is worth.</p>
+        </section>
+
+        <section id="judge">
+          <h2>2. The score becomes a grade</h2>
+          <p>Being a pawn ahead means a lot in a level game and little in a won one. So the score is first turned into a win chance.</p>
+          <div class="formula">
+            <div><b>win chance</b> = 50 + 50 × ( <span class="frac"><span>2</span><span>1 + e<sup>−0.00368208 × centipawns</sup></span></span> − 1 )</div>
+            <div><b>loss</b> = win chance of the best move − win chance of this move</div>
+          </div>
+          <svg class="curve" id="curve" viewBox="0 0 600 250" role="img" aria-label="Win chance against Stockfish’s score, with every move of this position on it"></svg>
+          <div class="live" id="judged"></div>
+          <details>
+            <summary>What loss gets which grade</summary>
+            <div class="inside">
+              <div class="scroll"><table>
+                <thead><tr><th>Grade</th><th>When</th></tr></thead>
+                <tbody>
+                  <tr><th>Best</th><td>Stockfish’s own move, or a mate just as fast</td></tr>
+                  <tr><th>Great</th><td>The best move, when the second best is 10 or more worse</td></tr>
+                  <tr><th>Brilliant</th><td>The best move, and it leaves 2 or more points of material to be taken</td></tr>
+                  <tr><th>Excellent</th><td>Loses less than 2</td></tr>
+                  <tr><th>Good</th><td>Loses 2 to 5</td></tr>
+                  <tr><th>Inaccuracy</th><td>Loses 5 to 10</td></tr>
+                  <tr><th>Mistake</th><td>Loses 10 to 20</td></tr>
+                  <tr><th>Blunder</th><td>Loses 20 or more</td></tr>
+                  <tr><th>Miss</th><td>Lets a short mate or a clear win of material go</td></tr>
+                </tbody>
+              </table></div>
+              <p class="small soft">When the win chance is already above 90 or below 10, material lost counts instead. A forced mate counts as 100, or 0 for the side that gets mated.</p>
+            </div>
+          </details>
+          <details>
+            <summary>The ten kinds of mistake</summary>
+            <div class="inside">
+              <p style="margin-top: 0">Every Inaccuracy, Mistake, Miss and Blunder also gets a kind. The first one that fits is taken.</p>
+              <div class="scroll"><table>
+                <tbody>
+                  <tr><th>A pawn can take it (2 kinds)</th><td>A knight, bishop, rook or queen lands where a pawn can take it: after a capture, or with a quiet move</td></tr>
+                  <tr><th>Missed a mate</th><td>There was a forced mate, and this lets it go or makes it much slower</td></tr>
+                  <tr><th>Greedy capture</th><td>Takes something and loses more on that square</td></tr>
+                  <tr><th>Hung a piece</th><td>Leaves a piece that can now be won</td></tr>
+                  <tr><th>Ignored a threat</th><td>Something could already be taken, and it still can</td></tr>
+                  <tr><th>Missed the only good move</th><td>The second-best move was already 20 or more worse than the best</td></tr>
+                  <tr><th>Missed a win</th><td>Gives back what the other side just gave, or misses winning material</td></tr>
+                  <tr><th>Slip (2 kinds)</th><td>Everything else. It counts as better or worse by whether Stockfish ranks it in the top or bottom half of all moves</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="facts">
+          <h2>3. Each move gets 43 facts</h2>
+          <p>Most facts are 0 or 1: true or not. A few are counts, such as how many more squares you control after the move. Each fact has one weight for each level.</p>
+          <p>The last column is the easy way to read a weight: how many times as likely a move becomes when the fact is true and nothing else changes.</p>
+          <h3 id="strong-title"></h3>
+          <div class="scroll"><table id="strong"><thead><tr><th>Fact</th><th class="num">Weight</th><th class="pm"><span class="hide-s">less likely · more likely</span></th><th class="num">Times as likely</th></tr></thead><tbody></tbody></table></div>
+          <details>
+            <summary>All 43 facts and their weights</summary>
+            <div class="inside"><div class="scroll"><table id="every"><thead><tr><th>Fact</th><th class="num">Easy</th><th class="num">Mid</th><th class="num">Best</th></tr></thead><tbody></tbody></table></div>
+            <p class="small soft">The best move, a pawn move and moves 1 to 10 have no weight of their own: they are what the others are compared with.</p></div>
+          </details>
+        </section>
+
+        <section id="habit">
+          <h2>4. The habit score: do people play this?</h2>
+          <p>This fact does most of the work. On its own it guesses real opponents’ moves almost as well as all 43 facts together. It knows nothing about good or bad. It only says how usual a move is for players of one rating.</p>
+          <p>It starts from counts in 19,771 Lichess games between players rated 600 to 700. White and Black are counted together, with the board turned round.</p>
+          <div class="formula">
+            <div><b>rate</b> = <span class="frac"><span>times this piece made this move</span><span>times it could have</span></span></div>
+            <div><b>rate as a reply</b> = <span class="frac"><span>times made after their last move + 20 × rate</span><span>times it could have been + 20</span></span></div>
+            <div><b>goes into the total</b> = 0.70 × ln(rate) + 0.45 × ln(rate as a reply ÷ rate) + …</div>
+          </div>
+          <p>The 20 protects against small numbers. With 3 cases the answer stays close to the plain rate; with 3,000 cases the count decides. The same is done for your own last move, and for the exact pair of moves when it was seen often enough.</p>
+          <div class="live" id="counted"></div>
+          <p>The counts are 5 of 2,665 numbers a move can have. The others describe what a person sees on the board. Each has its own weight, and they are added up. Last, the highest total of the turn is taken away, so the most usual move always has habit 0 and the rest are below it.</p>
+          <div class="formula"><div><b>habit</b> = total of this move − highest total of any move this turn</div></div>
+          <h3 id="habit-title"></h3>
+          <div class="scroll"><table id="parts"><thead><tr><th>What it looks at</th><th class="num hide-s">Numbers</th><th class="pm"></th><th class="num">Adds</th></tr></thead><tbody></tbody></table></div>
+          <h3>Try it: how much should habit count?</h3>
+          <p>At 0 the bot forgets what people usually do. Watch the strip beside the board, or the table above.</p>
+          <div class="knob">
+            <input id="knob" type="range" min="0" max="2" step="0.01" aria-label="Weight of the habit score">
+            <output id="knob-is" for="knob"></output>
+            <button class="plain" id="back" type="button">Put it back</button>
+          </div>
+        </section>
+
+        <section id="finish">
+          <h2>5. Far ahead, it also looks at how to finish</h2>
+          <p>When the side to move is 5 or more points of material ahead, 44 more facts are added to the habit score: does it mate, is it stalemate, how much room has their king left. On every other turn nothing changes.</p>
+          <div class="formula"><div><b>habit when far ahead</b> = habit + finishing weight 1 × fact 1 + … + finishing weight 44 × fact 44</div></div>
+          <p>This is the one difference between the two bots. Natural has this step, Unpredictable does not. In the third position, <b>A won game</b>, there is a mate in one:</p>
+          <div class="scroll"><table id="two"><thead><tr><th>Chance to play the mate</th><th class="bar"></th></tr></thead><tbody></tbody></table></div>
+          <h3>What it adds to two moves there</h3>
+          <div class="scroll"><table id="fins"><thead></thead><tbody></tbody></table></div>
+          <details>
+            <summary>All 44 finishing facts and their weights</summary>
+            <div class="inside">
+              <p style="margin-top: 0">There are three sets, chosen by what the other side has left besides pawns.</p>
+              <div class="scroll"><table id="fin-all"><thead><tr><th>Fact</th><th class="num">Nothing</th><th class="num">Up to 5 points</th><th class="num">More</th></tr></thead><tbody></tbody></table></div>
+              <p class="small soft">A single weight can look odd, such as a minus for mating with a rook. It works on top of the habit score, which already likes checks and mates, so only the total means something.</p>
+            </div>
+          </details>
+        </section>
+
+        <section id="add">
+          <h2>6. Add it up, turn it into a chance</h2>
+          <p>Here is the complete sum for one move. Nothing is left out.</p>
+          <h3 id="sum-title"></h3>
+          <div class="scroll"><table id="sum"><thead><tr><th>Fact</th><th class="num">Fact × weight</th><th class="pm"></th><th class="num">Adds</th></tr></thead><tbody></tbody></table></div>
+          <div class="formula" id="last-sum"></div>
+        </section>
+
+        <section id="roll">
+          <h2>7. Roll the dice</h2>
+          <p>All moves lie in a row, each as wide as its chance, with Stockfish’s best move first. That is the strip under the board. The bot draws a random number from 0 to 1 and plays the move it lands on.</p>
+          <p>So it does not always play its favourite move, and two games are never the same. No rule says “play well when winning” or “blunder now”. Mistakes come out of the same roll as good moves.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="wide">
+      <section id="around">
+        <h2>When the formula is not used</h2>
+        <ul class="list">
+          <li><b>Only one legal move:</b> it is played at once.</li>
+          <li><b>Book moves:</b> in the first moves the bot often plays a known opening move, as often as your opponents did at that move number. Which one is drawn by habit, so 1.e4 is common. It must also be graded Good or better; if not, the formula takes over.</li>
+          <li><b>Move 1:</b> a slip from the worse half gets no chance, so no 1.g4.</li>
+        </ul>
+        <div class="scroll" style="max-width: 34rem"><table>
+          <thead><tr><th>Chance of a book move</th><th class="num">Move 1</th><th class="num">Move 2</th><th class="num">Move 3</th><th class="num">Move 4</th></tr></thead>
+          <tbody>
+            <tr><th>Easy</th><td class="num">82%</td><td class="num">28%</td><td class="num">10%</td><td class="num">0%</td></tr>
+            <tr><th>Mid</th><td class="num">88%</td><td class="num">32%</td><td class="num">13%</td><td class="num">0%</td></tr>
+            <tr><th>Best</th><td class="num">92%</td><td class="num">30%</td><td class="num">8%</td><td class="num">3%</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>How long it thinks</h3>
+        <p style="margin-top: 0.6rem">It takes one real thinking time of your opponents at random and brings it to the clock of this game.</p>
+        <div class="formula">
+          <div><b>think</b> = real think × <span class="frac"><span>pace of this clock</span><span>pace of the clock it was made on</span></span></div>
+          <div><b>pace</b> = <span class="frac"><span>length</span><span>600 seconds</span></span> to the power 0.2, or 0.45 for clocks under 10 minutes</div>
+          <div><b>length</b> = starting time + 40 × increment</div>
+        </div>
+        <p>For example, 7.7 seconds in a 30-minute game becomes 6.2 seconds in a 10-minute game. It never uses more than a tenth of the time it has left.</p>
+      </section>
+
+      <section id="weights">
+        <h2>Where the weights come from</h2>
+        <p>Nobody typed them in. They are counted from games.</p>
+
+        <h3>Your last 100 games make the three levels</h3>
+        <p style="margin-top: 0.6rem">The games are sorted by how accurately your opponent played. Each level learns from 60 of them.</p>
+        <div class="ranks">
+          <span>Easy</span><div><i style="left: 0; width: 60%">games 1 to 60</i></div>
+          <span>Mid</span><div><i style="left: 20%; width: 60%">games 21 to 80</i></div>
+          <span>Best</span><div><i style="left: 40%; width: 60%">games 41 to 100</i></div>
+        </div>
+        <p class="ends soft small"><span>least accurate opponent</span><span>most accurate</span></p>
+        <p>In the levels that come with the app, the Easy opponents played 57 good moves out of 100, Mid 64 and Best 69.</p>
+
+        <h3>The 43 weights are the ones that explain those games best</h3>
+        <div class="formula"><div>make this as large as possible: <b>sum of ln(chance given to the move really played)</b> − 0.05 × sum of weights²</div></div>
+        <p>All weights start at 0. They are moved until the formula captures, checks, castles and slips as often as your opponents did. The last part keeps a weight near 0 when there is little evidence for it. This is called a conditional logit, solved with Newton’s method in at most 30 rounds. Remake in the app does it again with your newest games.</p>
+
+        <h3>The rating group is picked by fit</h3>
+        <p style="margin-top: 0.6rem">There are habits for six rating groups, from 583,891 Lichess games. Each one is asked how well it guesses your opponents’ moves, and the best one is kept.</p>
+        <div class="scroll" style="max-width: 38rem"><table id="bands"><thead><tr><th>Lichess group</th><th class="bar">Typical chance it gave the real move</th></tr></thead><tbody></tbody></table></div>
+        <p class="small soft">The table is for the levels that come with the app. The app does not convert ratings: it only looks at which habits fit best. With all 43 facts together the chance becomes 1 in 8.35.</p>
+
+        <h3>The habit and finishing weights</h3>
+        <p style="margin-top: 0.6rem">They were found the same way, but on Lichess games and once, before the app shipped: the 2,665 habit weights of this group on 55,926 positions, its finishing weights on 14,121 turns that were far ahead.</p>
+      </section>
+
+      <section id="good">
+        <h2>Does it play like people?</h2>
+        <p>Closer than before, but not the same. For the first two numbers the weights were learned on half of the author’s 100 games and tested on the other half, then the other way round. The third comes from 192 positions played to the end.</p>
+        <dl class="facts">
+          <div><dt><b>36 in 100</b></dt><dd>times its favourite move was the move the opponent really played. Before habits it was 33. Guessing blindly: 7.</dd></div>
+          <div><dt><b>1 in 8.35</b></dt><dd>is the chance it typically gave the real move. Before habits it was 1 in 9.86. Guessing blindly: 1 in 22.</dd></div>
+          <div><dt><b>57 in 100</b></dt><dd>games won once far ahead. Before the finishing step it was 46. People: 69.</dd></div>
+        </dl>
+        <h3>Where it falls short</h3>
+        <ul class="list">
+          <li><b>It has no plan.</b> Each move is a new roll. It remembers only the last move of each side and whether its own last move was a mistake.</li>
+          <li><b>It never resigns,</b> so its games run longer than real ones.</li>
+          <li><b>Easy is not weaker on every turn.</b> In the first position here, Easy walks into the mate 21 times in 100 and Best 28. The levels differ over many moves, not on each one.</li>
+          <li><b>Mistake kinds look at material.</b> Walking into mate counts as a slip.</li>
+          <li><b>It still loses big leads</b> more often than people do: 37 in 100 against 28.</li>
+        </ul>
+        <h3>What it does not use</h3>
+        <p style="margin-top: 0.6rem">No neural network and no Maia. Apart from the three special cases above, no hand-written rule picks a move. The only numbers chosen by hand are the limits and constants on this page.</p>
+      </section>
+
+      <section id="folds">
+        <h2>Every constant, and the code</h2>
+        <div class="folds" style="margin-top: 1.4rem">
+          <details>
+            <summary>Every constant</summary>
+            <div class="inside"><div class="scroll"><table>
+              <tbody>
+                <tr><th>Search depth</th><td>12 half-moves, every legal move</td></tr>
+                <tr><th>Search stops at</th><td>2,000,000 positions</td></tr>
+                <tr><th>Win chance curve</th><td>0.00368208 (Lichess’s formula)</td></tr>
+                <tr><th>Grade limits</th><td>2, 5, 10 and 20 points of win chance</td></tr>
+                <tr><th>Piece values</th><td>pawn 1, knight and bishop 3, rook 5, queen 9</td></tr>
+                <tr><th>Parts of the game (facts)</th><td>moves 1 to 10, 11 to 20, 21 and later</td></tr>
+                <tr><th>Parts of the game (habit)</th><td>ending: 26 points of pieces or fewer on the board, both sides together; opening: up to move 12; else middlegame</td></tr>
+                <tr><th>Drops 3 or 5 points</th><td>still that far down after 2 and after 4 half-moves of Stockfish’s line</td></tr>
+                <tr><th>“Already well ahead” for captures</th><td>best move is worth 3 pawns or more</td></tr>
+                <tr><th>Protection in the habit counts</th><td>20 extra cases at the plain rate</td></tr>
+                <tr><th>Finishing step starts at</th><td>5 points of material ahead</td></tr>
+                <tr><th>Pull towards 0 in the fit</th><td>0.1 for the 43 weights, 30 for the finishing weights</td></tr>
+                <tr><th>Games for a profile</th><td>the newest 100 analysed; 60 for each level</td></tr>
+                <tr><th>Thinking time</th><td>powers 0.2 and 0.45, at most a tenth of the time left; a clock needs 200 real thinks to be used directly</td></tr>
+              </tbody>
+            </table></div></div>
+          </details>
+          <details>
+            <summary>Where each step is in the code</summary>
+            <div class="inside"><p style="margin-top: 0" class="soft">All in <code>crates/coach-core/src/</code></p><div class="scroll"><table>
+              <tbody>
+                <tr><th>1. Search</th><td><code>human.rs</code>: <code>search_limits</code>, <code>search</code></td></tr>
+                <tr><th>2. Win chance and grade</th><td><code>winchance.rs</code>, <code>grades.rs</code>; kinds in <code>movefacts.rs</code>: <code>reason</code>, and <code>human2.rs</code>: <code>turn</code></td></tr>
+                <tr><th>3. The 43 facts</th><td><code>human2/pick1.rs</code>: <code>TAGS</code>, <code>HABIT_TAGS</code>, <code>rows_of</code></td></tr>
+                <tr><th>4. Habit score</th><td><code>human2/habits.rs</code>: <code>scores</code>; its numbers in <code>human2/habits/feats.rs</code></td></tr>
+                <tr><th>5. Finishing</th><td><code>human2/habits/finish.rs</code></td></tr>
+                <tr><th>6 and 7. Chance and roll</th><td><code>human2/pick1.rs</code>: <code>softmax</code>, <code>chances</code>, <code>draw</code></td></tr>
+                <tr><th>Everything in order</th><td><code>human2/roll.rs</code>: <code>play</code>, <code>pick_drawn</code></td></tr>
+                <tr><th>Finding the weights</th><td><code>human2/pick1.rs</code>: <code>fit</code>, <code>level_weights</code>; the group in <code>human2/habits.rs</code>: <code>choose</code></td></tr>
+                <tr><th>Thinking time</th><td><code>human.rs</code>: <code>think_of</code></td></tr>
+                <tr><th>Which speed’s bot plays</th><td><code>human2/speeds.rs</code>: <code>who_plays</code></td></tr>
+              </tbody>
+            </table></div></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wide">
+    <p>Describes version 1.0.0. The weights are the ones that come with the app, made from 100 games of its author on 15 December 2026. After you press Remake, yours come from your own games and are different. The three positions were worked out by the app’s own code.</p>
+    <p style="margin-top: 0.6rem">Habit counts: Lichess open database, November 2026, CC0. Chess pieces by Cburnett and Rfc1394, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, colours changed. Typeface: Archivo.</p>
+  </footer>
+</div>
+<div id="tip" hidden></div>

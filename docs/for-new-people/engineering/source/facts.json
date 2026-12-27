@@ -1,0 +1,4087 @@
+{
+ "date": "2026-12-27",
+ "version": "1.0.0",
+ "commands": [
+  {
+   "name": "get_settings",
+   "args": [],
+   "back": "Settings",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "save_settings",
+   "args": [
+    "settings: Settings"
+   ],
+   "back": "Settings",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "list_games",
+   "args": [
+    "page: GamePage"
+   ],
+   "back": "GameList",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "list_game_cards",
+   "args": [
+    "page: GamePage"
+   ],
+   "back": "GameCardList",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "list_study_cards",
+   "args": [
+    "page: GamePage"
+   ],
+   "back": "GameCardList",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "search_games",
+   "args": [
+    "text: String",
+    "page: GamePage",
+    "utc_offset_minutes: i32",
+    "sort: Option<String>"
+   ],
+   "back": "GameSearchResult",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "search_facets",
+   "args": [
+    "text: String",
+    "utc_offset_minutes: i32"
+   ],
+   "back": "SearchFacets",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "import_pgn_file",
+   "args": [
+    "text: String"
+   ],
+   "back": "PgnImportResult",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "open_game_link",
+   "args": [
+    "url: String"
+   ],
+   "back": "()",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "open_site_link",
+   "args": [
+    "url: String"
+   ],
+   "back": "()",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "toggle_full_screen",
+   "args": [],
+   "back": "()",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "start_import",
+   "args": [],
+   "back": "()",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "get_app_info",
+   "args": [],
+   "back": "AppInfo",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "review_game",
+   "args": [
+    "game_id: i64"
+   ],
+   "back": "GameReview",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "can_take",
+   "args": [
+    "game_id: i64",
+    "ply: u32"
+   ],
+   "back": "Option<Trap>",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "save_pgn",
+   "args": [
+    "game_id: i64"
+   ],
+   "back": "String",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "delete_game",
+   "args": [
+    "game_id: i64"
+   ],
+   "back": "()",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "legal_moves",
+   "args": [
+    "fen: String"
+   ],
+   "back": "Vec<LegalMove>",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "move_map",
+   "args": [
+    "fen: String",
+    "context: Option<MapContext>",
+    "history: Option<MoveHistory>"
+   ],
+   "back": "MoveMapView",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "cancel_move_map",
+   "args": [],
+   "back": "()",
+   "fails": false,
+   "waits": false
+  },
+  {
+   "name": "explore_steps",
+   "args": [
+    "fen: String",
+    "line: Vec<String>"
+   ],
+   "back": "Vec<ExploreStep>",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "open_explore",
+   "args": [
+    "start: ExploreStart"
+   ],
+   "back": "()",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_state",
+   "args": [],
+   "back": "Option<PlayState>",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_suggestion",
+   "args": [],
+   "back": "PlaySuggestion",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "human_status",
+   "args": [],
+   "back": "HumanStatus",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "human_remake",
+   "args": [
+    "speed: String"
+   ],
+   "back": "()",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "play_new",
+   "args": [
+    "start: PlayStart"
+   ],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_move",
+   "args": [
+    "uci: String"
+   ],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_engine_move",
+   "args": [],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_resign",
+   "args": [],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_save",
+   "args": [],
+   "back": "i64",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_discard",
+   "args": [],
+   "back": "()",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_set_assist",
+   "args": [
+    "assist: String",
+    "custom: Vec<String>"
+   ],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_set_pace",
+   "args": [
+    "on: bool"
+   ],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_undo",
+   "args": [],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "drill_back",
+   "args": [],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_card",
+   "args": [],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_hint",
+   "args": [],
+   "back": "PlayHint",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_threats",
+   "args": [],
+   "back": "Option<PlayThreat>",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "tablebase_status",
+   "args": [],
+   "back": "TablebaseStatus",
+   "fails": false,
+   "waits": false
+  },
+  {
+   "name": "tablebase_download",
+   "args": [],
+   "back": "TablebaseStatus",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "tablebase_cancel",
+   "args": [],
+   "back": "TablebaseStatus",
+   "fails": false,
+   "waits": false
+  },
+  {
+   "name": "tablebase_remove",
+   "args": [],
+   "back": "TablebaseStatus",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "square_control",
+   "args": [
+    "fen: String",
+    "side: String"
+   ],
+   "back": "SquareControl",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_pause",
+   "args": [],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "play_resume",
+   "args": [],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "drills_list",
+   "args": [],
+   "back": "DrillList",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "drill_start",
+   "args": [
+    "start: DrillStart"
+   ],
+   "back": "PlayState",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "book_lines",
+   "args": [
+    "text: String"
+   ],
+   "back": "Vec<BookLineView>",
+   "fails": false,
+   "waits": false
+  },
+  {
+   "name": "book_openings",
+   "args": [],
+   "back": "Vec<OwnOpeningView>",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "start_analysis",
+   "args": [
+    "game_id: i64"
+   ],
+   "back": "()",
+   "fails": true,
+   "waits": false
+  },
+  {
+   "name": "queue_status",
+   "args": [],
+   "back": "QueueStatus",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "queue_pause",
+   "args": [],
+   "back": "QueueStatus",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "queue_resume",
+   "args": [],
+   "back": "QueueStatus",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "queue_retry",
+   "args": [],
+   "back": "QueueStatus",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "analyse_more",
+   "args": [],
+   "back": "QueueStatus",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "list_puzzles",
+   "args": [],
+   "back": "PuzzleList",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "get_puzzle",
+   "args": [
+    "id: i64"
+   ],
+   "back": "PuzzleView",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "puzzle_hint",
+   "args": [
+    "id: i64",
+    "step: u32",
+    "look: Option<String>"
+   ],
+   "back": "PuzzleHint",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "puzzle_solution",
+   "args": [
+    "id: i64",
+    "look: Option<String>"
+   ],
+   "back": "PuzzleSolution",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "practice_hub",
+   "args": [],
+   "back": "PracticeHub",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "practice_next",
+   "args": [
+    "theme: String"
+   ],
+   "back": "String",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "get_practice_puzzle",
+   "args": [
+    "id: String",
+    "theme: String"
+   ],
+   "back": "PracticeView",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "practice_hint",
+   "args": [
+    "id: String",
+    "step: u32"
+   ],
+   "back": "PuzzleHint",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "practice_solution",
+   "args": [
+    "id: String"
+   ],
+   "back": "PuzzleSolution",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "answer_practice",
+   "args": [
+    "id: String",
+    "theme: String",
+    "mv: String",
+    "step: u32",
+    "misses: u32"
+   ],
+   "back": "PuzzleAnswer",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "more_like_this",
+   "args": [
+    "id: i64"
+   ],
+   "back": "Option<PracticeLink>",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "answer_puzzle",
+   "args": [
+    "id: i64",
+    "mv: String",
+    "step: u32",
+    "look: Option<String>",
+    "try_id: Option<i64>"
+   ],
+   "back": "PuzzleAnswer",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "openings_report",
+   "args": [],
+   "back": "Vec<OpeningRow>",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "weakness_profile",
+   "args": [
+    "all: bool"
+   ],
+   "back": "WeaknessProfile",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "progress_page",
+   "args": [
+    "all: bool"
+   ],
+   "back": "ProgressPage",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "today_page",
+   "args": [],
+   "back": "TodayPage",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "mark_reviewed",
+   "args": [
+    "game: i64"
+   ],
+   "back": "()",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "set_star",
+   "args": [
+    "game: i64",
+    "on: bool"
+   ],
+   "back": "()",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "search_moments",
+   "args": [
+    "text: String",
+    "page: GamePage"
+   ],
+   "back": "MomentList",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "moment_facets",
+   "args": [
+    "text: String"
+   ],
+   "back": "MomentFacets",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "opening_families",
+   "args": [],
+   "back": "OpeningFamilies",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "opening_page",
+   "args": [
+    "family: String",
+    "side: String"
+   ],
+   "back": "OpeningPage",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "opening_find",
+   "args": [
+    "text: String",
+    "side: String"
+   ],
+   "back": "Vec<OpeningHit>",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "opening_tree",
+   "args": [
+    "family: String",
+    "side: String"
+   ],
+   "back": "OpeningTree",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "drill_lines",
+   "args": [],
+   "back": "DrillLines",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "drill_line",
+   "args": [
+    "id: String"
+   ],
+   "back": "DrillLineView",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "answer_drill",
+   "args": [
+    "id: String",
+    "misses: u32"
+   ],
+   "back": "DrillAnswer",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "lessons",
+   "args": [],
+   "back": "Vec<LessonRow>",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "lesson",
+   "args": [
+    "id: String"
+   ],
+   "back": "LessonView",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "finish_lesson",
+   "args": [
+    "id: String",
+    "misses: u32"
+   ],
+   "back": "DrillAnswer",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "dashboard",
+   "args": [],
+   "back": "Dashboard",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "check_update",
+   "args": [],
+   "back": "UpdateInfo",
+   "fails": true,
+   "waits": true
+  },
+  {
+   "name": "install_update",
+   "args": [],
+   "back": "()",
+   "fails": true,
+   "waits": true
+  }
+ ],
+ "events": [
+  "import-progress",
+  "analysis-progress",
+  "queue-progress"
+ ],
+ "methods": {
+  "getSettings": [
+   "get_settings"
+  ],
+  "saveSettings": [
+   "save_settings"
+  ],
+  "listGames": [
+   "list_games"
+  ],
+  "listGameCards": [
+   "list_game_cards"
+  ],
+  "searchGames": [
+   "search_games"
+  ],
+  "searchFacets": [
+   "search_facets"
+  ],
+  "searchMoments": [
+   "search_moments"
+  ],
+  "momentFacets": [
+   "moment_facets"
+  ],
+  "listStudyCards": [
+   "list_study_cards"
+  ],
+  "importPgnFile": [
+   "import_pgn_file"
+  ],
+  "openGameLink": [
+   "open_game_link"
+  ],
+  "toggleFullScreen": [
+   "toggle_full_screen"
+  ],
+  "openSiteLink": [
+   "open_site_link"
+  ],
+  "checkUpdate": [
+   "check_update"
+  ],
+  "installUpdate": [
+   "install_update"
+  ],
+  "getAppInfo": [
+   "get_app_info"
+  ],
+  "reviewGame": [
+   "review_game"
+  ],
+  "canTake": [
+   "can_take"
+  ],
+  "savePgn": [
+   "save_pgn"
+  ],
+  "deleteGame": [
+   "delete_game"
+  ],
+  "legalMoves": [
+   "legal_moves"
+  ],
+  "moveMap": [
+   "move_map"
+  ],
+  "cancelMoveMap": [
+   "cancel_move_map"
+  ],
+  "exploreSteps": [
+   "explore_steps"
+  ],
+  "openExplore": [
+   "open_explore"
+  ],
+  "playState": [
+   "play_state"
+  ],
+  "playSuggestion": [
+   "play_suggestion"
+  ],
+  "humanStatus": [
+   "human_status"
+  ],
+  "humanRemake": [
+   "human_remake"
+  ],
+  "playNew": [
+   "play_new"
+  ],
+  "playMove": [
+   "play_move"
+  ],
+  "playEngineMove": [
+   "play_engine_move"
+  ],
+  "playSetAssist": [
+   "play_set_assist"
+  ],
+  "playSetPace": [
+   "play_set_pace"
+  ],
+  "playUndo": [
+   "play_undo"
+  ],
+  "drillBack": [
+   "drill_back"
+  ],
+  "playCard": [
+   "play_card"
+  ],
+  "playHint": [
+   "play_hint"
+  ],
+  "playThreats": [
+   "play_threats"
+  ],
+  "tablebaseStatus": [
+   "tablebase_status"
+  ],
+  "tablebaseDownload": [
+   "tablebase_download"
+  ],
+  "tablebaseCancel": [
+   "tablebase_cancel"
+  ],
+  "tablebaseRemove": [
+   "tablebase_remove"
+  ],
+  "squareControl": [
+   "square_control"
+  ],
+  "drillsList": [
+   "drills_list"
+  ],
+  "drillStart": [
+   "drill_start"
+  ],
+  "bookLines": [
+   "book_lines"
+  ],
+  "bookOpenings": [
+   "book_openings"
+  ],
+  "playPause": [
+   "play_pause"
+  ],
+  "playResume": [
+   "play_resume"
+  ],
+  "playResign": [
+   "play_resign"
+  ],
+  "playSave": [
+   "play_save"
+  ],
+  "playDiscard": [
+   "play_discard"
+  ],
+  "listPuzzles": [
+   "list_puzzles"
+  ],
+  "getPuzzle": [
+   "get_puzzle"
+  ],
+  "puzzleHint": [
+   "puzzle_hint"
+  ],
+  "puzzleSolution": [
+   "puzzle_solution"
+  ],
+  "answerPuzzle": [
+   "answer_puzzle"
+  ],
+  "practiceHub": [
+   "practice_hub"
+  ],
+  "practiceNext": [
+   "practice_next"
+  ],
+  "getPracticePuzzle": [
+   "get_practice_puzzle"
+  ],
+  "practiceHint": [
+   "practice_hint"
+  ],
+  "practiceSolution": [
+   "practice_solution"
+  ],
+  "answerPractice": [
+   "answer_practice"
+  ],
+  "moreLikeThis": [
+   "more_like_this"
+  ],
+  "queueStatus": [
+   "queue_status"
+  ],
+  "queuePause": [
+   "queue_pause"
+  ],
+  "queueResume": [
+   "queue_resume"
+  ],
+  "queueRetry": [
+   "queue_retry"
+  ],
+  "analyseMore": [
+   "analyse_more"
+  ],
+  "openingsReport": [
+   "openings_report"
+  ],
+  "openingFamilies": [
+   "opening_families"
+  ],
+  "openingPage": [
+   "opening_page"
+  ],
+  "openingFind": [
+   "opening_find"
+  ],
+  "openingTree": [
+   "opening_tree"
+  ],
+  "drillLines": [
+   "drill_lines"
+  ],
+  "drillLine": [
+   "drill_line"
+  ],
+  "answerDrill": [
+   "answer_drill"
+  ],
+  "lessons": [
+   "lessons"
+  ],
+  "lesson": [
+   "lesson"
+  ],
+  "finishLesson": [
+   "finish_lesson"
+  ],
+  "dashboard": [
+   "dashboard"
+  ],
+  "todayPage": [
+   "today_page"
+  ],
+  "markReviewed": [
+   "mark_reviewed"
+  ],
+  "setStar": [
+   "set_star"
+  ],
+  "progressPage": [
+   "progress_page"
+  ],
+  "analyseGame": [
+   "start_analysis"
+  ],
+  "importGames": [
+   "start_import"
+  ]
+ },
+ "screens": [
+  {
+   "path": "/",
+   "component": "Welcome",
+   "file": "screens/Welcome.tsx",
+   "files": [
+    "look/Banner.tsx",
+    "look/Sprite.tsx",
+    "screens/Feedback.tsx",
+    "screens/FetchGames.tsx",
+    "screens/ImportFile.tsx",
+    "screens/ImportRun.tsx",
+    "screens/QueueLine.tsx",
+    "screens/Today.tsx",
+    "screens/Welcome.tsx",
+    "screens/grades.ts",
+    "screens/todaySession.ts",
+    "screens/useLoad.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "get_settings",
+    "import_pgn_file",
+    "queue_pause",
+    "queue_resume",
+    "queue_retry",
+    "queue_status",
+    "save_settings",
+    "start_import",
+    "today_page"
+   ]
+  },
+  {
+   "path": "/games",
+   "component": "Games",
+   "file": "screens/Games.tsx",
+   "files": [
+    "board/miniBoard.tsx",
+    "look/Pop.tsx",
+    "look/Sprite.tsx",
+    "look/icons.tsx",
+    "screens/Feedback.tsx",
+    "screens/FetchGames.tsx",
+    "screens/FilterPanel.tsx",
+    "screens/Games.tsx",
+    "screens/GradeMark.tsx",
+    "screens/ImportRun.tsx",
+    "screens/Moments.tsx",
+    "screens/Paging.tsx",
+    "screens/QueueLine.tsx",
+    "screens/SearchBar.tsx",
+    "screens/SearchResults.tsx",
+    "screens/clocks.tsx",
+    "screens/grades.ts",
+    "screens/pageSize.ts",
+    "screens/removeChip.ts",
+    "screens/searchStore.ts",
+    "screens/starWord.ts",
+    "screens/useLoad.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "analyse_more",
+    "delete_game",
+    "get_settings",
+    "list_game_cards",
+    "list_study_cards",
+    "moment_facets",
+    "open_game_link",
+    "queue_pause",
+    "queue_resume",
+    "queue_retry",
+    "queue_status",
+    "save_pgn",
+    "search_facets",
+    "search_games",
+    "search_moments",
+    "set_star",
+    "start_import"
+   ]
+  },
+  {
+   "path": "/games/:id",
+   "component": "Review",
+   "file": "screens/Review.tsx",
+   "files": [
+    "board/Board.tsx",
+    "board/chessboard.ts",
+    "board/marks.ts",
+    "look/Captured.tsx",
+    "look/Deck.tsx",
+    "look/MovesLine.tsx",
+    "look/Pop.tsx",
+    "look/Shows.tsx",
+    "look/Sprite.tsx",
+    "look/captured.ts",
+    "look/icons.tsx",
+    "look/pointedAt.ts",
+    "screens/CardHelp.tsx",
+    "screens/CardInfo.tsx",
+    "screens/EvalBar.tsx",
+    "screens/EvalGraph.tsx",
+    "screens/Feedback.tsx",
+    "screens/GameStats.tsx",
+    "screens/GradeLegend.tsx",
+    "screens/GradeMark.tsx",
+    "screens/MoveBox.tsx",
+    "screens/MoveMapLayer.tsx",
+    "screens/MoveRoom.tsx",
+    "screens/MoveTiles.tsx",
+    "screens/Paging.tsx",
+    "screens/PlayBoard.tsx",
+    "screens/Review.tsx",
+    "screens/ReviewCard.tsx",
+    "screens/ReviewSummary.tsx",
+    "screens/ReviewWhy.tsx",
+    "screens/SearchResults.tsx",
+    "screens/analysisRun.ts",
+    "screens/cardChoice.ts",
+    "screens/cardExample.ts",
+    "screens/cardFacts.ts",
+    "screens/cardLines.ts",
+    "screens/clocks.tsx",
+    "screens/grades.ts",
+    "screens/moveSets.ts",
+    "screens/pageSize.ts",
+    "screens/removeChip.ts",
+    "screens/reviewMemory.ts",
+    "screens/searchStore.ts",
+    "screens/squareControl.tsx",
+    "screens/useGameOrder.ts",
+    "screens/useLoad.ts",
+    "screens/useMoveMap.ts",
+    "screens/usePointing.ts",
+    "screens/useTraps.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "can_take",
+    "cancel_move_map",
+    "legal_moves",
+    "mark_reviewed",
+    "move_map",
+    "open_explore",
+    "open_game_link",
+    "opening_families",
+    "queue_status",
+    "review_game",
+    "save_pgn",
+    "search_games",
+    "set_star",
+    "square_control",
+    "start_analysis"
+   ]
+  },
+  {
+   "path": "/play",
+   "component": "Play",
+   "file": "screens/Play.tsx",
+   "files": [
+    "board/Board.tsx",
+    "board/chessboard.ts",
+    "board/marks.ts",
+    "board/miniBoard.tsx",
+    "look/Banner.tsx",
+    "look/Captured.tsx",
+    "look/Choose.tsx",
+    "look/Deck.tsx",
+    "look/MovesLine.tsx",
+    "look/Pop.tsx",
+    "look/Shows.tsx",
+    "look/Sprite.tsx",
+    "look/Tour.tsx",
+    "look/captured.ts",
+    "look/icons.tsx",
+    "look/pointedAt.ts",
+    "screens/CardAbout.tsx",
+    "screens/DrillCard.tsx",
+    "screens/Drills.tsx",
+    "screens/EvalBar.tsx",
+    "screens/Feedback.tsx",
+    "screens/GradeMark.tsx",
+    "screens/MoveMapLayer.tsx",
+    "screens/Play.tsx",
+    "screens/PlayBoard.tsx",
+    "screens/PlayGame.tsx",
+    "screens/PlaySetup.tsx",
+    "screens/assist.tsx",
+    "screens/clocks.tsx",
+    "screens/engines.ts",
+    "screens/grades.ts",
+    "screens/scrollWithin.ts",
+    "screens/session.ts",
+    "screens/squareControl.tsx",
+    "screens/useLoad.ts",
+    "screens/useMoveMap.ts",
+    "screens/usePlayHelpers.ts",
+    "screens/useShowLegal.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "book_lines",
+    "book_openings",
+    "cancel_move_map",
+    "drill_back",
+    "drill_start",
+    "drills_list",
+    "get_settings",
+    "human_remake",
+    "human_status",
+    "legal_moves",
+    "move_map",
+    "open_explore",
+    "play_card",
+    "play_discard",
+    "play_engine_move",
+    "play_hint",
+    "play_move",
+    "play_new",
+    "play_pause",
+    "play_resign",
+    "play_resume",
+    "play_save",
+    "play_set_assist",
+    "play_set_pace",
+    "play_state",
+    "play_suggestion",
+    "play_threats",
+    "play_undo",
+    "save_settings",
+    "square_control"
+   ]
+  },
+  {
+   "path": "/puzzles/:id?",
+   "component": "Puzzles",
+   "file": "screens/Puzzles.tsx",
+   "files": [
+    "board/Board.tsx",
+    "board/chessboard.ts",
+    "board/marks.ts",
+    "board/miniBoard.tsx",
+    "look/Banner.tsx",
+    "look/Choose.tsx",
+    "look/Deck.tsx",
+    "look/Pop.tsx",
+    "look/Sprite.tsx",
+    "look/Tour.tsx",
+    "look/icons.tsx",
+    "screens/CardAbout.tsx",
+    "screens/Drills.tsx",
+    "screens/Feedback.tsx",
+    "screens/GradeMark.tsx",
+    "screens/Paging.tsx",
+    "screens/PuzzleHub.tsx",
+    "screens/PuzzleList.tsx",
+    "screens/PuzzleSolve.tsx",
+    "screens/Puzzles.tsx",
+    "screens/assist.tsx",
+    "screens/clocks.tsx",
+    "screens/goal.tsx",
+    "screens/grades.ts",
+    "screens/pageSize.ts",
+    "screens/puzzleFilter.ts",
+    "screens/puzzleHistory.ts",
+    "screens/puzzleTen.ts",
+    "screens/scrollWithin.ts",
+    "screens/session.ts",
+    "screens/useLoad.ts",
+    "screens/useShowLegal.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "answer_puzzle",
+    "drill_lines",
+    "drill_start",
+    "drills_list",
+    "get_puzzle",
+    "get_settings",
+    "legal_moves",
+    "lessons",
+    "list_puzzles",
+    "more_like_this",
+    "play_discard",
+    "play_state",
+    "practice_hub",
+    "puzzle_hint",
+    "puzzle_solution",
+    "today_page"
+   ]
+  },
+  {
+   "path": "/practice/:theme/:id?",
+   "component": "Practice",
+   "file": "screens/Practice.tsx",
+   "files": [
+    "board/Board.tsx",
+    "board/chessboard.ts",
+    "board/marks.ts",
+    "look/Banner.tsx",
+    "look/Deck.tsx",
+    "look/Sprite.tsx",
+    "look/Tour.tsx",
+    "look/icons.tsx",
+    "screens/CardAbout.tsx",
+    "screens/Feedback.tsx",
+    "screens/GradeMark.tsx",
+    "screens/Practice.tsx",
+    "screens/goal.tsx",
+    "screens/grades.ts",
+    "screens/useLoad.ts",
+    "screens/useShowLegal.ts"
+   ],
+   "calls": [
+    "answer_practice",
+    "get_practice_puzzle",
+    "get_settings",
+    "legal_moves",
+    "practice_hint",
+    "practice_hub",
+    "practice_next",
+    "practice_solution"
+   ]
+  },
+  {
+   "path": "/openings",
+   "component": "Openings",
+   "file": "screens/Openings.tsx",
+   "files": [
+    "board/miniBoard.tsx",
+    "board/start.ts",
+    "look/icons.tsx",
+    "screens/Feedback.tsx",
+    "screens/Openings.tsx",
+    "screens/useLoad.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "drill_lines",
+    "lessons",
+    "opening_families",
+    "opening_find"
+   ]
+  },
+  {
+   "path": "/openings/:family",
+   "component": "OpeningTreeScreen",
+   "file": "screens/OpeningTree.tsx",
+   "files": [
+    "board/Board.tsx",
+    "board/chessboard.ts",
+    "board/marks.ts",
+    "board/start.ts",
+    "look/Deck.tsx",
+    "look/MovesLine.tsx",
+    "look/Sprite.tsx",
+    "look/icons.tsx",
+    "screens/EvalBar.tsx",
+    "screens/Feedback.tsx",
+    "screens/GradeMark.tsx",
+    "screens/OpeningTree.tsx",
+    "screens/PlayBoard.tsx",
+    "screens/grades.ts",
+    "screens/useLoad.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "lessons",
+    "opening_families",
+    "opening_page",
+    "opening_tree"
+   ]
+  },
+  {
+   "path": "/drill/:id",
+   "component": "OpeningDrillScreen",
+   "file": "screens/OpeningDrill.tsx",
+   "files": [
+    "board/Board.tsx",
+    "board/chessboard.ts",
+    "board/marks.ts",
+    "board/start.ts",
+    "look/Deck.tsx",
+    "look/Sprite.tsx",
+    "look/Tour.tsx",
+    "look/icons.tsx",
+    "screens/Breadcrumb.tsx",
+    "screens/CardAbout.tsx",
+    "screens/Feedback.tsx",
+    "screens/GradeMark.tsx",
+    "screens/OpeningDrill.tsx",
+    "screens/drillRun.ts",
+    "screens/grades.ts",
+    "screens/useLoad.ts",
+    "screens/useShowLegal.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "answer_drill",
+    "drill_line",
+    "get_settings",
+    "legal_moves"
+   ]
+  },
+  {
+   "path": "/learn/:id",
+   "component": "LearnScreen",
+   "file": "screens/Learn.tsx",
+   "files": [
+    "board/Board.tsx",
+    "board/chessboard.ts",
+    "board/marks.ts",
+    "board/start.ts",
+    "look/Deck.tsx",
+    "look/MovesLine.tsx",
+    "look/Sprite.tsx",
+    "look/Tour.tsx",
+    "look/icons.tsx",
+    "screens/CardAbout.tsx",
+    "screens/EvalBar.tsx",
+    "screens/Feedback.tsx",
+    "screens/GradeMark.tsx",
+    "screens/Learn.tsx",
+    "screens/PlayBoard.tsx",
+    "screens/drillRun.ts",
+    "screens/grades.ts",
+    "screens/learnRun.ts",
+    "screens/useLoad.ts",
+    "screens/useShowLegal.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "finish_lesson",
+    "get_settings",
+    "legal_moves",
+    "lesson",
+    "move_map",
+    "opening_families"
+   ]
+  },
+  {
+   "path": "/dashboard",
+   "component": "Progress",
+   "file": "screens/Progress.tsx",
+   "files": [
+    "board/miniBoard.tsx",
+    "look/Choose.tsx",
+    "look/Pop.tsx",
+    "look/icons.tsx",
+    "screens/Feedback.tsx",
+    "screens/Progress.tsx",
+    "screens/ProgressChart.tsx",
+    "screens/ProgressNumbers.tsx",
+    "screens/months.ts",
+    "screens/scrollWithin.ts",
+    "screens/useLoad.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "analyse_more",
+    "get_settings",
+    "opening_families",
+    "progress_page",
+    "save_settings"
+   ]
+  },
+  {
+   "path": "/settings",
+   "component": "Settings",
+   "file": "screens/Settings.tsx",
+   "files": [
+    "look/Choose.tsx",
+    "look/Pop.tsx",
+    "look/Sprite.tsx",
+    "look/icons.tsx",
+    "look/theme.ts",
+    "screens/AboutMe.tsx",
+    "screens/Feedback.tsx",
+    "screens/Settings.tsx",
+    "screens/Tablebases.tsx",
+    "screens/scrollWithin.ts",
+    "screens/useLoad.ts"
+   ],
+   "calls": [
+    "check_update",
+    "get_app_info",
+    "get_settings",
+    "install_update",
+    "save_settings",
+    "tablebase_cancel",
+    "tablebase_download",
+    "tablebase_remove",
+    "tablebase_status"
+   ]
+  },
+  {
+   "path": "/about",
+   "component": "About",
+   "file": "screens/About.tsx",
+   "files": [
+    "look/Sprite.tsx",
+    "look/icons.tsx",
+    "screens/About.tsx",
+    "screens/AboutMe.tsx"
+   ],
+   "calls": []
+  },
+  {
+   "path": "/about/numbers",
+   "component": "Numbers",
+   "file": "screens/Numbers.tsx",
+   "files": [
+    "screens/Numbers.tsx",
+    "screens/markdown.tsx"
+   ],
+   "calls": []
+  },
+  {
+   "path": "/explore",
+   "component": "Explore",
+   "file": "screens/Explore.tsx",
+   "files": [
+    "board/Board.tsx",
+    "board/chessboard.ts",
+    "board/marks.ts",
+    "look/Captured.tsx",
+    "look/Deck.tsx",
+    "look/MovesLine.tsx",
+    "look/Pop.tsx",
+    "look/Shows.tsx",
+    "look/Sprite.tsx",
+    "look/Tour.tsx",
+    "look/captured.ts",
+    "look/icons.tsx",
+    "look/pointedAt.ts",
+    "screens/CardInfo.tsx",
+    "screens/EvalBar.tsx",
+    "screens/Explore.tsx",
+    "screens/Feedback.tsx",
+    "screens/GradeMark.tsx",
+    "screens/MoveMapLayer.tsx",
+    "screens/PlayBoard.tsx",
+    "screens/ReviewCard.tsx",
+    "screens/cardChoice.ts",
+    "screens/cardFacts.ts",
+    "screens/cardLines.ts",
+    "screens/grades.ts",
+    "screens/moveSets.ts",
+    "screens/squareControl.tsx",
+    "screens/useLoad.ts",
+    "screens/useMoveMap.ts",
+    "screens/useShowLegal.ts",
+    "screens/words.ts"
+   ],
+   "calls": [
+    "cancel_move_map",
+    "explore_steps",
+    "get_settings",
+    "legal_moves",
+    "move_map",
+    "open_game_link",
+    "square_control"
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "name": "day_puzzles",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "day",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "position",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "puzzle_id",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": [
+    {
+     "from": "puzzle_id",
+     "to": "puzzles",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "deleted_games",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "source_game_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "deleted_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "endgame_attempts",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "ply",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "moves",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "played_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": [
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "engine_games",
+   "columns": [
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "level",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "mode",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "start_fen",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "ended_by",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "helpers",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "hints",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "undos",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "book_line",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "book_moves",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "human_engine",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "from_game",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "from_ply",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    }
+   ],
+   "links": [
+    {
+     "from": "from_game",
+     "to": "games",
+     "on_delete": "SET NULL"
+    },
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "game_stats",
+   "columns": [
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "rules_version",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "white_accuracy",
+     "type": "REAL",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "black_accuracy",
+     "type": "REAL",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "white_counts",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "black_counts",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "white_has",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "black_has",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "white_mistakes",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "black_mistakes",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": [
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "games",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "source_game_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "white",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "black",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "my_color",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "time_control",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "my_rating",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "played_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "pgn",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "opening_eco",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "analysis_version",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "white_elo",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "black_elo",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "termination",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "speed",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "opening_family",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "origin",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "eco_checked",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "human2_profiles",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "speed",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "profile",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "updated_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "human_profiles",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "profile",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "updated_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "human_searches",
+   "columns": [
+    {
+     "name": "position",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "depth",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "nodes",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "lines",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "live_game",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "state",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "updated_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "move_facts",
+   "columns": [
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "ply",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "facts_version",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "piece",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "kinds",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "phase",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "clock_share",
+     "type": "REAL",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "gap",
+     "type": "REAL",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "difficulty",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "only_move",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "reason",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "turning_point",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "themes",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": [
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "move_maps",
+   "columns": [
+    {
+     "name": "position",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "depth",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "idx",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "uci",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "eval_white_cp",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "mate_white",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "pv",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "openings",
+   "columns": [
+    {
+     "name": "eco",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "epd",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "moves",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "outside_answers",
+   "columns": [
+    {
+     "name": "seq",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "puzzle_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "theme",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "band",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "day",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "solved",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "outside_level",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "theme",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "band",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "since",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "plies",
+   "columns": [
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "ply",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "fen_before",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "san",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "uci",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "clock_ms",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    }
+   ],
+   "links": [
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "ply_evals",
+   "columns": [
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "ply",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "eval_white_cp",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "mate_white",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "best_uci",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "pv",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "second_best_uci",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "depth",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "second_cp",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "second_mate",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "grade",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "with_history",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": [
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "puzzle_answers",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "item_type",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "item_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "day",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "quality",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "puzzle_looks",
+   "columns": [
+    {
+     "name": "puzzle_id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "look",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "kept",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "fen",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "best_uci",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "line",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "best_cp",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "best_mate",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    }
+   ],
+   "links": [
+    {
+     "from": "puzzle_id",
+     "to": "puzzles",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "puzzle_tries",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "item_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "day",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "solved",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "misses",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "practice",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "puzzles",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "ply",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "fen",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "best_uci",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "line",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "best_cp",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "best_mate",
+     "type": "INTEGER",
+     "key": false,
+     "empty": true
+    },
+    {
+     "name": "kind",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": [
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "reviewed_games",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "day",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": [
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "reviews",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "item_type",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "item_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "due_on",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "interval_days",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "ease",
+     "type": "REAL",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "reps",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "misses",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "last_look",
+     "type": "TEXT",
+     "key": false,
+     "empty": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "starred_games",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "game_id",
+     "type": "INTEGER",
+     "key": true,
+     "empty": false
+    }
+   ],
+   "links": [
+    {
+     "from": "game_id",
+     "to": "games",
+     "on_delete": "CASCADE"
+    }
+   ]
+  },
+  {
+   "name": "sync_state",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "key": true,
+     "empty": false
+    },
+    {
+     "name": "username",
+     "type": "TEXT",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "last_played_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "key": false,
+     "empty": false
+    }
+   ],
+   "links": []
+  }
+ ],
+ "modules": {
+  "analysis": {
+   "lines": 333,
+   "says": "Analyse a stored game (Analysis v2, Step 10b): ask the engine for two lines at every position,",
+   "uses": [
+    "cards",
+    "error",
+    "grades",
+    "history",
+    "labels",
+    "model",
+    "movefacts",
+    "ports",
+    "winchance"
+   ]
+  },
+  "assist": {
+   "lines": 536,
+   "says": "Assist levels (Step 10af): which helpers a game against the engine gets, and the two pure",
+   "uses": [
+    "material",
+    "model",
+    "winchance"
+   ]
+  },
+  "bait": {
+   "lines": 804,
+   "says": "A capture that looks free and is not (Step 10bq): \"Can you take the knight? No: fxe5 wins it,",
+   "uses": [
+    "because",
+    "explain",
+    "grades",
+    "material",
+    "model",
+    "plain",
+    "route"
+   ]
+  },
+  "because": {
+   "lines": 1103,
+   "says": "Why a weak move is weak (Step 10bl), for the card's vague main lines. Rules on the board and on",
+   "uses": [
+    "bait",
+    "explain",
+    "material",
+    "move_says"
+   ]
+  },
+  "book": {
+   "lines": 725,
+   "says": "Book practice (Step 10ae): the lines of the opening book by name, the engine's book replies and",
+   "uses": [
+    "details",
+    "levels",
+    "model",
+    "openings"
+   ]
+  },
+  "book_eval": {
+   "lines": 334,
+   "says": "The engine's word on every line of the opening book (Step 10ax). One look at each book line,",
+   "uses": [
+    "details",
+    "material",
+    "model",
+    "openings"
+   ]
+  },
+  "cards": {
+   "lines": 592,
+   "says": "What a game card shows: each side's accuracy and a count per grade, stored once when a game's",
+   "uses": [
+    "assist",
+    "details",
+    "error",
+    "grades",
+    "model",
+    "movefacts",
+    "ports",
+    "search",
+    "themes",
+    "winchance"
+   ]
+  },
+  "clock": {
+   "lines": 174,
+   "says": "The chess clock of a game against the engine (Step 10ad). Pure: the caller gives the time in",
+   "uses": [
+    "model"
+   ]
+  },
+  "compare": {
+   "lines": 387,
+   "says": "Compare our move labels with Lichess's own computer analysis. Lichess writes its engine score",
+   "uses": [
+    "labels",
+    "model",
+    "winchance"
+   ]
+  },
+  "config": {
+   "lines": 236,
+   "says": "Settings shared by every shell. Core defines and validates them; the",
+   "uses": [
+    "error",
+    "winchance"
+   ]
+  },
+  "control": {
+   "lines": 473,
+   "says": "Square control (Step 10ah): who covers each square more, which of his pieces can be taken for a",
+   "uses": [
+    "explain",
+    "material",
+    "model"
+   ]
+  },
+  "dates": {
+   "lines": 22,
+   "says": "One way to write a date in a sentence: `14 Nov 2026`, as the screens write it (Step 10bi).",
+   "uses": []
+  },
+  "details": {
+   "lines": 752,
+   "says": "What a game knows about itself beyond its moves: how it ended, its speed, its opening",
+   "uses": [
+    "error",
+    "model",
+    "openings",
+    "pgn",
+    "ports"
+   ]
+  },
+  "endgame_plan": {
+   "lines": 1376,
+   "says": "What an endgame drill tells the player (Step 10bs): what each side has more of, what to do in up",
+   "uses": [
+    "details",
+    "endgames",
+    "explain",
+    "levels",
+    "material",
+    "model",
+    "plain",
+    "show",
+    "stuck"
+   ]
+  },
+  "endgames": {
+   "lines": 700,
+   "says": "Endgame drills (Step 10l): the endgames of his own games come back, the spoiled ones first.",
+   "uses": [
+    "levels",
+    "model",
+    "review",
+    "winchance"
+   ]
+  },
+  "error": {
+   "lines": 70,
+   "says": "One error type per port, plus config errors.",
+   "uses": []
+  },
+  "explain": {
+   "lines": 3551,
+   "says": "Explanation cards (Step 10z): a few lines in plain words about one move, made only from facts",
+   "uses": [
+    "bait",
+    "because",
+    "grades",
+    "material",
+    "model",
+    "move_says",
+    "movefacts",
+    "movemap",
+    "plain",
+    "route",
+    "show",
+    "why"
+   ]
+  },
+  "fakes": {
+   "lines": 1409,
+   "says": "In-memory fakes for the four ports. They back the contract suites and",
+   "uses": [
+    "cards",
+    "details",
+    "endgames",
+    "error",
+    "history",
+    "human2",
+    "model",
+    "movefacts",
+    "outside",
+    "pgn",
+    "play",
+    "ports",
+    "search"
+   ]
+  },
+  "goal": {
+   "lines": 150,
+   "says": "What a puzzle asks for, in words (Step 10aw, \"Show the goal\"). The rule is Lichess's",
+   "uses": [
+    "material",
+    "model"
+   ]
+  },
+  "grades": {
+   "lines": 1370,
+   "says": "Move grades and accuracy (Step 10a). Pure: engine rows and plies in, one grade per ply out.",
+   "uses": [
+    "labels",
+    "material",
+    "model",
+    "openings",
+    "winchance"
+   ]
+  },
+  "history": {
+   "lines": 112,
+   "says": "When a search must see the moves before a position (Step 10am, B-124). An engine given one",
+   "uses": [
+    "error",
+    "model",
+    "ports"
+   ]
+  },
+  "human": {
+   "lines": 1653,
+   "says": "Human-like levels (Step 10aj): Easy, Mid and Best play like the opponents a player met in",
+   "uses": [
+    "book",
+    "cards",
+    "details",
+    "error",
+    "grades",
+    "history",
+    "human2",
+    "labels",
+    "levels",
+    "material",
+    "model",
+    "movefacts",
+    "movemap",
+    "ports",
+    "winchance"
+   ]
+  },
+  "human2": {
+   "lines": 7119,
+   "says": "Human play v2 (Step 10as): Easy, Mid and Best play like the opponents in a player's last 100",
+   "uses": [
+    "book",
+    "cards",
+    "dates",
+    "details",
+    "error",
+    "grades",
+    "history",
+    "human",
+    "levels",
+    "material",
+    "model",
+    "movefacts",
+    "movemap",
+    "openings",
+    "ports",
+    "winchance"
+   ]
+  },
+  "labels": {
+   "lines": 315,
+   "says": "Move labels for a whole game. Pure: White-view evals in, judgements out.",
+   "uses": [
+    "model",
+    "winchance"
+   ]
+  },
+  "learn": {
+   "lines": 518,
+   "says": "\"Learn it\" (Step 10br): a lesson on one opening with one colour. The user watches it, plays it",
+   "uses": [
+    "details",
+    "explain",
+    "material",
+    "model",
+    "move_says",
+    "openings_played"
+   ]
+  },
+  "levels": {
+   "lines": 767,
+   "says": "The levels you can play against (Step 10ac, remade in Step 10aj): Easy, Mid and Best play",
+   "uses": [
+    "error",
+    "history",
+    "human",
+    "human2",
+    "model",
+    "play",
+    "ports"
+   ]
+  },
+  "material": {
+   "lines": 603,
+   "says": "Material, static exchange and the facts the grade rules read from an engine line (Step 10x).",
+   "uses": [
+    "model"
+   ]
+  },
+  "model": {
+   "lines": 1023,
+   "says": "Plain data types shared by every crate.",
+   "uses": [
+    "details",
+    "grades"
+   ]
+  },
+  "moments": {
+   "lines": 1270,
+   "says": "Moment search (Step 10ar): \"where I lost huge due to wrong castle\" finds his moves, not his",
+   "uses": [
+    "details",
+    "grades",
+    "model",
+    "movefacts",
+    "profile",
+    "themes",
+    "winchance"
+   ]
+  },
+  "move_says": {
+   "lines": 455,
+   "says": "What a move does, in a few words, read off the board (Step 10ax). The Openings screen puts one",
+   "uses": [
+    "explain",
+    "material",
+    "model"
+   ]
+  },
+  "movefacts": {
+   "lines": 1543,
+   "says": "Move facts (Step 10an): for every move of an analysed game, what kind of move it was, in what",
+   "uses": [
+    "cards",
+    "control",
+    "details",
+    "endgames",
+    "error",
+    "explain",
+    "grades",
+    "labels",
+    "material",
+    "model",
+    "ports",
+    "themes",
+    "winchance"
+   ]
+  },
+  "movemap": {
+   "lines": 689,
+   "says": "The move map (Step 10d): every legal move of a position graded from one multi-line search,",
+   "uses": [
+    "error",
+    "grades",
+    "history",
+    "labels",
+    "material",
+    "model",
+    "openings",
+    "ports",
+    "winchance"
+   ]
+  },
+  "opening_drills": {
+   "lines": 775,
+   "says": "Opening drills (Step 10q): where he slips in his own openings, and the better move there.",
+   "uses": [
+    "book",
+    "details",
+    "grades",
+    "model",
+    "openings",
+    "review",
+    "tree"
+   ]
+  },
+  "opening_ideas": {
+   "lines": 115,
+   "says": "One line on the idea of an opening (Step 10br), shortened from its page in the Wikibooks book",
+   "uses": []
+  },
+  "opening_pages": {
+   "lines": 1165,
+   "says": "What the Openings screen shows about one opening (Step 10ax): the line that plays on the board,",
+   "uses": [
+    "book_eval",
+    "details",
+    "learn",
+    "model",
+    "move_says",
+    "opening_ideas",
+    "openings",
+    "openings_played",
+    "winchance"
+   ]
+  },
+  "openings": {
+   "lines": 849,
+   "says": "Opening names and the per-opening report.",
+   "uses": [
+    "details",
+    "labels",
+    "model",
+    "winchance"
+   ]
+  },
+  "openings_count": {
+   "lines": 521,
+   "says": "Counts what players play in the openings (Step 10br), for the tool that makes",
+   "uses": [
+    "details",
+    "model",
+    "openings_played"
+   ]
+  },
+  "openings_played": {
+   "lines": 384,
+   "says": "What players really play in the openings (Step 10br): how common each opening is and what the",
+   "uses": [
+    "model"
+   ]
+  },
+  "outside": {
+   "lines": 1014,
+   "says": "Lichess puzzles for practice (Step 10aq): the shipped set, its themes and bands, the rule that",
+   "uses": [
+    "error",
+    "goal",
+    "model",
+    "ports",
+    "themes",
+    "winchance"
+   ]
+  },
+  "pgn": {
+   "lines": 623,
+   "says": "PGN text to `Game`: tags, moves, clocks and the position before every move.",
+   "uses": [
+    "details",
+    "model"
+   ]
+  },
+  "plain": {
+   "lines": 2650,
+   "says": "Plain sentences (Step 10av): every sentence the app writes about a move comes from a fixed",
+   "uses": [
+    "bait",
+    "because",
+    "explain",
+    "model",
+    "movefacts",
+    "profile",
+    "route",
+    "why"
+   ]
+  },
+  "play": {
+   "lines": 1689,
+   "says": "The live game against the engine (Step 10k): moves, the end of the game, and the PGN it is",
+   "uses": [
+    "assist",
+    "book",
+    "clock",
+    "details",
+    "endgame_plan",
+    "endgames",
+    "human2",
+    "levels",
+    "model"
+   ]
+  },
+  "ports": {
+   "lines": 671,
+   "says": "The five ports. Backends implement these; core and the shells depend only on them.",
+   "uses": [
+    "cards",
+    "details",
+    "endgames",
+    "error",
+    "human2",
+    "model",
+    "moments",
+    "movefacts",
+    "outside",
+    "play",
+    "profile",
+    "search"
+   ]
+  },
+  "profile": {
+   "lines": 1540,
+   "says": "The weakness profile (Step 10r): what the stored move facts say about a person's own games,",
+   "uses": [
+    "details",
+    "error",
+    "grades",
+    "labels",
+    "model",
+    "moments",
+    "movefacts",
+    "plain",
+    "ports",
+    "themes",
+    "winchance"
+   ]
+  },
+  "progress": {
+   "lines": 960,
+   "says": "What the Progress page adds to the weakness profile (Step 10s). Pure, no I/O.",
+   "uses": [
+    "movefacts",
+    "outside",
+    "plain",
+    "profile",
+    "themes"
+   ]
+  },
+  "progress_chart": {
+   "lines": 595,
+   "says": "The Progress chart (Step 10bb): one point per analysed game, the newest N games and the N",
+   "uses": [
+    "details",
+    "model",
+    "movefacts",
+    "profile"
+   ]
+  },
+  "puzzles": {
+   "lines": 2040,
+   "says": "Puzzles: a mistake or blunder position where the best move is clearly better than the",
+   "uses": [
+    "config",
+    "dates",
+    "details",
+    "error",
+    "grades",
+    "material",
+    "model",
+    "ports",
+    "review",
+    "variants",
+    "winchance"
+   ]
+  },
+  "queue": {
+   "lines": 368,
+   "says": "The analysis queue (Step 10b): every game below analysis version 2, newest first, one after",
+   "uses": [
+    "analysis",
+    "error",
+    "model",
+    "ports"
+   ]
+  },
+  "report": {
+   "lines": 316,
+   "says": "The user's worst moves across analysed games. Pure: games and their saved evals in, rows out.",
+   "uses": [
+    "labels",
+    "model",
+    "winchance"
+   ]
+  },
+  "review": {
+   "lines": 309,
+   "says": "Spaced repetition with SM-2. Pure functions: the caller passes",
+   "uses": [
+    "model"
+   ]
+  },
+  "route": {
+   "lines": 303,
+   "says": "Where the better move leads (Step 10bl): what stands on the board after the first moves of the",
+   "uses": [
+    "because",
+    "material",
+    "model",
+    "move_says"
+   ]
+  },
+  "search": {
+   "lines": 2798,
+   "says": "Search words become game filters (Step 10h, `docs/search.md`). Plain words such as",
+   "uses": [
+    "assist",
+    "cards",
+    "details",
+    "model",
+    "openings"
+   ]
+  },
+  "show": {
+   "lines": 515,
+   "says": "What a sentence of a card means, as a position with arrows (Step 10bq): the board shows it while",
+   "uses": [
+    "bait",
+    "because",
+    "explain",
+    "material",
+    "model",
+    "route"
+   ]
+  },
+  "stuck": {
+   "lines": 301,
+   "says": "Check, and why a piece cannot move (Step 10bs): the rules a player runs into on the board, in",
+   "uses": [
+    "material",
+    "model"
+   ]
+  },
+  "study": {
+   "lines": 474,
+   "says": "Study games (Step 10w): any PGN file the user opens, kept apart from their own games.",
+   "uses": [
+    "details",
+    "error",
+    "model",
+    "pgn",
+    "ports"
+   ]
+  },
+  "sync": {
+   "lines": 129,
+   "says": "Importing games from a site into the store, shared by the CLI and the desktop app.",
+   "uses": [
+    "error",
+    "model",
+    "ports"
+   ]
+  },
+  "testing": {
+   "lines": 10224,
+   "says": "",
+   "uses": [
+    "analysis",
+    "assist",
+    "book",
+    "cards",
+    "control",
+    "details",
+    "endgames",
+    "error",
+    "explain",
+    "fakes",
+    "grades",
+    "human",
+    "human2",
+    "levels",
+    "material",
+    "model",
+    "moments",
+    "movefacts",
+    "outside",
+    "play",
+    "ports",
+    "puzzles",
+    "search",
+    "study",
+    "themes",
+    "uci",
+    "variants",
+    "why",
+    "winchance"
+   ]
+  },
+  "themes": {
+   "lines": 531,
+   "says": "Puzzle themes (Step 10o): five written rules read from a stored line and its score. Pure and",
+   "uses": [
+    "explain",
+    "material",
+    "model",
+    "puzzles"
+   ]
+  },
+  "today": {
+   "lines": 379,
+   "says": "Step 10t: what to do today, worked out from what is already stored: five new puzzles from the",
+   "uses": [
+    "model",
+    "profile",
+    "progress"
+   ]
+  },
+  "tree": {
+   "lines": 427,
+   "says": "The opening tree (Step 10p): the moves of his own games in one opening family, merged by move",
+   "uses": [
+    "details",
+    "model",
+    "openings"
+   ]
+  },
+  "uci": {
+   "lines": 423,
+   "says": "UCI text to engine facts. Pure functions on lines of text: no process, no I/O.",
+   "uses": [
+    "error",
+    "model"
+   ]
+  },
+  "variants": {
+   "lines": 348,
+   "says": "Variants of a puzzle (Step 10ap): the same position seen with the colours swapped or mirrored,",
+   "uses": [
+    "model"
+   ]
+  },
+  "why": {
+   "lines": 889,
+   "says": "Why the better move is better (Step 10ai): at most two reasons, each a fact the board or the",
+   "uses": [
+    "control",
+    "material",
+    "model"
+   ]
+  },
+  "winchance": {
+   "lines": 238,
+   "says": "Win chance and move labels.",
+   "uses": [
+    "model"
+   ]
+  }
+ },
+ "crates": {
+  "coach-adapters": {
+   "source": 5075,
+   "tests": 3599,
+   "test_count": 137
+  },
+  "coach-api": {
+   "source": 6537,
+   "tests": 617,
+   "test_count": 53
+  },
+  "coach-cli": {
+   "source": 14778,
+   "tests": 2517,
+   "test_count": 171
+  },
+  "coach-core": {
+   "source": 65704,
+   "tests": 15506,
+   "test_count": 1418
+  },
+  "coach-desktop": {
+   "source": 9014,
+   "tests": 10406,
+   "test_count": 289
+  }
+ },
+ "other_tests": {
+  "xtask": 23,
+  "live": 25,
+  "ui": 931,
+  "e2e": 163
+ },
+ "files": {
+  "screens": [
+   "About.tsx",
+   "AboutMe.tsx",
+   "Breadcrumb.tsx",
+   "CardAbout.tsx",
+   "CardHelp.tsx",
+   "CardInfo.tsx",
+   "DrillCard.tsx",
+   "Drills.tsx",
+   "EvalBar.tsx",
+   "EvalGraph.tsx",
+   "Explore.tsx",
+   "Feedback.tsx",
+   "FetchGames.tsx",
+   "FilterPanel.tsx",
+   "GameStats.tsx",
+   "Games.tsx",
+   "GradeLegend.tsx",
+   "GradeMark.tsx",
+   "ImportFile.tsx",
+   "ImportRun.tsx",
+   "Learn.tsx",
+   "Moments.tsx",
+   "MoveBox.tsx",
+   "MoveMapLayer.tsx",
+   "MoveRoom.tsx",
+   "MoveTiles.tsx",
+   "Numbers.tsx",
+   "OpeningDrill.tsx",
+   "OpeningTree.tsx",
+   "Openings.tsx",
+   "Paging.tsx",
+   "Play.tsx",
+   "PlayBoard.tsx",
+   "PlayGame.tsx",
+   "PlaySetup.tsx",
+   "Practice.tsx",
+   "Progress.tsx",
+   "ProgressChart.tsx",
+   "ProgressNumbers.tsx",
+   "PuzzleHub.tsx",
+   "PuzzleList.tsx",
+   "PuzzleSolve.tsx",
+   "Puzzles.tsx",
+   "QueueLine.tsx",
+   "Review.tsx",
+   "ReviewCard.tsx",
+   "ReviewSummary.tsx",
+   "ReviewWhy.tsx",
+   "SearchBar.tsx",
+   "SearchResults.tsx",
+   "Settings.tsx",
+   "Tablebases.tsx",
+   "Today.tsx",
+   "Welcome.tsx",
+   "analysisRun.ts",
+   "assist.tsx",
+   "cardChoice.ts",
+   "cardExample.ts",
+   "cardFacts.ts",
+   "cardLines.ts",
+   "clocks.tsx",
+   "drillRun.ts",
+   "engines.ts",
+   "goal.tsx",
+   "grades.ts",
+   "learnRun.ts",
+   "markdown.tsx",
+   "months.ts",
+   "moveSets.ts",
+   "pageSize.ts",
+   "puzzleFilter.ts",
+   "puzzleHistory.ts",
+   "puzzleTen.ts",
+   "removeChip.ts",
+   "reviewMemory.ts",
+   "scrollWithin.ts",
+   "searchStore.ts",
+   "session.ts",
+   "squareControl.tsx",
+   "starWord.ts",
+   "todaySession.ts",
+   "useGameOrder.ts",
+   "useLoad.ts",
+   "useMoveMap.ts",
+   "usePlayHelpers.ts",
+   "usePointing.ts",
+   "useShowLegal.ts",
+   "useTraps.ts",
+   "words.ts"
+  ],
+  "desktop": [
+   "browser.rs",
+   "commands.rs",
+   "drawing.rs",
+   "drills.rs",
+   "engine.rs",
+   "explore.rs",
+   "human.rs",
+   "lib.rs",
+   "main.rs",
+   "play.rs",
+   "practice.rs",
+   "queue.rs",
+   "settings.rs",
+   "smoke.rs",
+   "state.rs",
+   "tables.rs"
+  ],
+  "core/": [
+   "analysis.rs",
+   "contracts_bite.rs",
+   "details_backfill.rs",
+   "details_fixtures.rs",
+   "fakes.rs",
+   "finish.rs",
+   "grades.rs",
+   "grades_recorded.rs",
+   "habits.rs",
+   "human.rs",
+   "human2.rs",
+   "human2_picks.rs",
+   "human2_twin.rs",
+   "levels.rs",
+   "oracle_counting.rs",
+   "oracle_engine.rs",
+   "oracle_facts.rs",
+   "oracle_human.rs",
+   "oracle_lichess.rs",
+   "oracle_scores.rs",
+   "oracle_why.rs",
+   "outside.rs",
+   "pgn_fixtures.rs",
+   "pgn_props.rs",
+   "pick1.rs",
+   "puzzles.rs",
+   "queue.rs",
+   "speed_bots.rs",
+   "study_import.rs",
+   "sync.rs",
+   "uci_recorded.rs",
+   "variants.rs"
+  ],
+  "adapters/": [
+   "levels_live.rs",
+   "sources.rs",
+   "sqlite.rs",
+   "stockfish.rs",
+   "syzygy.rs"
+  ],
+  "desktop/": [
+   "big_import.rs",
+   "commands.rs",
+   "engine.rs",
+   "live_map.rs",
+   "live_queue.rs",
+   "offline.rs",
+   "opening_drills.rs",
+   "openings_page.rs",
+   "openings_tree.rs",
+   "queue.rs",
+   "release.rs",
+   "screens.rs",
+   "smoke.rs",
+   "state.rs"
+  ],
+  "ui": [
+   "About.test.tsx",
+   "AboutMe.test.tsx",
+   "Book.test.tsx",
+   "CardAbout.test.tsx",
+   "CardHelp.test.tsx",
+   "Clock.test.tsx",
+   "DrillCard.test.tsx",
+   "Drills.test.tsx",
+   "EvalBar.test.tsx",
+   "Explore.test.tsx",
+   "FetchGames.test.tsx",
+   "FilterPanel.test.tsx",
+   "Games.test.tsx",
+   "History.test.tsx",
+   "ImportFile.test.tsx",
+   "Learn.test.tsx",
+   "Moments.test.tsx",
+   "MoveCard.test.tsx",
+   "MoveMap.test.tsx",
+   "Navigation.test.tsx",
+   "Numbers.test.tsx",
+   "OpeningDrill.test.tsx",
+   "Openings.test.tsx",
+   "Play.test.tsx",
+   "PlayBoard.test.tsx",
+   "PlayFixes.test.tsx",
+   "PlayFromHere.test.tsx",
+   "PlayHere.test.tsx",
+   "Practice.test.tsx",
+   "Progress.test.tsx",
+   "Puzzles.test.tsx",
+   "QueueLine.test.tsx",
+   "Redo.test.tsx",
+   "Review.test.tsx",
+   "ReviewBoard.test.tsx",
+   "ReviewCardChoice.test.tsx",
+   "ReviewTabs.test.tsx",
+   "SearchBar.test.tsx",
+   "Settings.test.tsx",
+   "SquareControl.test.tsx",
+   "Tablebases.test.tsx",
+   "Take.test.tsx",
+   "Today.test.tsx",
+   "Training.test.tsx",
+   "Welcome.test.tsx",
+   "cardChoice.test.ts",
+   "cardFacts.test.ts",
+   "cardLines.test.ts",
+   "clocks.test.ts",
+   "dates.test.ts",
+   "drillRun.test.ts",
+   "learnRun.test.ts",
+   "lists.test.ts",
+   "months.test.ts",
+   "moveSets.test.ts",
+   "puzzleHistory.test.ts",
+   "starWord.test.ts"
+  ],
+  "e2e": [
+   "analysis-running.spec.ts",
+   "app.spec.ts",
+   "consistency.spec.ts",
+   "correctness.spec.ts",
+   "drill-card.spec.ts",
+   "explore.spec.ts",
+   "fixes.spec.ts",
+   "gates.spec.ts",
+   "layout.spec.ts",
+   "lists.spec.ts",
+   "moments.spec.ts",
+   "opening-drills.spec.ts",
+   "opening-tree.spec.ts",
+   "play-bot.spec.ts",
+   "play-here.spec.ts",
+   "play.spec.ts",
+   "practice.spec.ts",
+   "progress.spec.ts",
+   "puzzle-history.spec.ts",
+   "puzzle-hub.spec.ts",
+   "puzzle-themes.spec.ts",
+   "puzzle-variants.spec.ts",
+   "puzzles.spec.ts",
+   "review-card.spec.ts",
+   "right-click.spec.ts",
+   "search.spec.ts",
+   "study.spec.ts",
+   "take.spec.ts",
+   "today.spec.ts",
+   "training.spec.ts"
+  ]
+ },
+ "folders": {
+  "screens": 89,
+  "board": 7,
+  "look": 14
+ },
+ "weights": {
+  "easy": {
+   "g_exc": -0.05439765553138858,
+   "g_good": -0.4148801145999626,
+   "g_great": 0.07702916934595755,
+   "k_missed_mate": 0.22627041922557195,
+   "k_hung_piece": -0.13785568923140157,
+   "k_ignored_threat": -0.8586618483760443,
+   "k_missed_only_move": -0.1504144481077105,
+   "k_missed_win": -1.1081248904038312,
+   "k_greedy_capture": -1.0580968155713912,
+   "k_pawn_takes_capture": -1.2550914309860561,
+   "k_pawn_takes_quiet": -1.43007941757813,
+   "k_slip_better": -0.3723607217078363,
+   "k_slip_worse": -0.8869603162670985,
+   "p_N": 0.06159366288430341,
+   "p_B": -0.1154085621819816,
+   "p_R": 0.15277735750212793,
+   "p_Q": -0.291486081702711,
+   "p_K": 0.1551778838271848,
+   "takes_back": 0.42523425867939957,
+   "hits_mover": -0.1593403504167988,
+   "capture": 0.1957329676049093,
+   "check": 0.3405592463987276,
+   "escape": 0.36144300420718456,
+   "same_piece": -0.19339536489349518,
+   "threat": 0.2777804607486396,
+   "capture_ahead": 0.008489201046798978,
+   "underpromote": -0.7914164977033585,
+   "castle": 0.08235677443358233,
+   "weak_after_weak": 0.4181744412867327,
+   "weak_mid": -0.15408795382483206,
+   "weak_end": -0.10247057030971503,
+   "control_unsafe": -0.3157241393004511,
+   "control_focus": 0.25455522999973296,
+   "control_new_piece": 0.38005627247986173,
+   "control_own_ctrl": 0.007348022790519945,
+   "control_opp_ctrl": -0.010602560970936125,
+   "control_space": -0.011648035053774576,
+   "control_escape": 0.1694060970803261,
+   "control_my_danger": -0.37852447397049044,
+   "control_material": 0.018597556250771644,
+   "drops_3": -0.22844812640371578,
+   "drops_5": -0.07676711213074972,
+   "habit": 0.7865594763057264
+  },
+  "mid": {
+   "g_exc": 0.02262793015480896,
+   "g_good": -0.1658691548674173,
+   "g_great": 0.7116931388327501,
+   "k_missed_mate": -0.25767582244192944,
+   "k_hung_piece": 0.11274799656454769,
+   "k_ignored_threat": -0.45265484787908805,
+   "k_missed_only_move": -0.39356522347557943,
+   "k_missed_win": -0.6294246190696299,
+   "k_greedy_capture": -0.8722752374781095,
+   "k_pawn_takes_capture": -0.8082372867613816,
+   "k_pawn_takes_quiet": -1.3156011717622036,
+   "k_slip_better": -0.15924130232274855,
+   "k_slip_worse": -0.5200362256265442,
+   "p_N": 0.027147410108462566,
+   "p_B": -0.18302101591700262,
+   "p_R": -0.06998332589337634,
+   "p_Q": -0.2991146419344437,
+   "p_K": -0.08356676062803263,
+   "takes_back": 0.09358580438585735,
+   "hits_mover": 0.022919517968754004,
+   "capture": 0.6687788450347136,
+   "check": 0.2494642632596766,
+   "escape": 0.3547438551813389,
+   "same_piece": -0.24748380324085484,
+   "threat": 0.26853842880658346,
+   "capture_ahead": -0.04711584504186452,
+   "underpromote": -0.4800139025608494,
+   "castle": 0.04844453988399229,
+   "weak_after_weak": 0.36664990189998303,
+   "weak_mid": -0.4659238088272821,
+   "weak_end": -0.4532285181840257,
+   "control_unsafe": -0.2985696527842503,
+   "control_focus": 0.15032304556339035,
+   "control_new_piece": 0.3863020462600861,
+   "control_own_ctrl": 0.010817207996681193,
+   "control_opp_ctrl": 0.006286981523589161,
+   "control_space": -0.027486968542734677,
+   "control_escape": 0.2679357824138569,
+   "control_my_danger": -0.44940738190085683,
+   "control_material": -0.03387920858404339,
+   "drops_3": -0.3605550842495445,
+   "drops_5": 0.36803789686261107,
+   "habit": 0.8224309134042348
+  },
+  "best": {
+   "g_exc": -0.10514688000966917,
+   "g_good": -0.1648503238254714,
+   "g_great": 0.6423378273849627,
+   "k_missed_mate": -1.5032248969419695,
+   "k_hung_piece": -0.13369505502897577,
+   "k_ignored_threat": -0.7627353416810336,
+   "k_missed_only_move": -0.5673448397182166,
+   "k_missed_win": -0.64711189658697,
+   "k_greedy_capture": -0.6971087762569742,
+   "k_pawn_takes_capture": -0.8676767024854453,
+   "k_pawn_takes_quiet": -1.8306727673755834,
+   "k_slip_better": -0.20706043351379244,
+   "k_slip_worse": -0.4153926170805675,
+   "p_N": 0.17846479925902006,
+   "p_B": -0.2268198455527276,
+   "p_R": -0.13810649028153751,
+   "p_Q": -0.18090249941559575,
+   "p_K": -0.11325607356919212,
+   "takes_back": 0.25369012759849274,
+   "hits_mover": -0.10097238445132498,
+   "capture": 0.9312772031587102,
+   "check": 0.254401801685402,
+   "escape": 0.24730336640564315,
+   "same_piece": -0.22804550211993777,
+   "threat": 0.1985425897157466,
+   "capture_ahead": 0.1270941159967387,
+   "underpromote": 0,
+   "castle": 0.1799163206485185,
+   "weak_after_weak": 0.18967301073972043,
+   "weak_mid": -0.44517942219380224,
+   "weak_end": -0.08352508742821334,
+   "control_unsafe": -0.4586387591890659,
+   "control_focus": 0.14912757803450752,
+   "control_new_piece": 0.4684636856343727,
+   "control_own_ctrl": 0.03962328124226858,
+   "control_opp_ctrl": -0.023454684410850555,
+   "control_space": -0.0524710232388535,
+   "control_escape": 0.05446160677453862,
+   "control_my_danger": -0.3014675788940068,
+   "control_material": -0.06199791726913894,
+   "drops_3": -0.4031472021951084,
+   "drops_5": 0.06324818023257807,
+   "habit": 0.7631664648786768
+  }
+ },
+ "migrations": 28
+}

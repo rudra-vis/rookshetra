@@ -1,0 +1,18 @@
+info string Using 1 thread
+info depth 1 seldepth 3 multipv 1 score cp -651 nodes 4 nps 4000 hashfull 0 tbhits 0 time 1 pv g1f1 e2c1
+info depth 2 seldepth 3 multipv 1 score cp -651 nodes 11 nps 11000 hashfull 0 tbhits 0 time 1 pv g1f1 e2c1
+info depth 3 seldepth 5 multipv 1 score cp -733 nodes 33 nps 33000 hashfull 0 tbhits 0 time 1 pv g1f1 e2c1 e5f7 f8f7
+info depth 4 seldepth 5 multipv 1 score cp -708 nodes 51 nps 51000 hashfull 0 tbhits 0 time 1 pv g1f1 e2c1 e5d3 c1d3
+info depth 5 seldepth 6 multipv 1 score cp -499 nodes 142 nps 142000 hashfull 0 tbhits 0 time 1 pv g1f1 e2c1 e5c6 f7f6
+info depth 6 seldepth 7 multipv 1 score cp -674 nodes 198 nps 198000 hashfull 0 tbhits 0 time 1 pv g1f1 e2c1 e5c6 f7f6 c6e7 g8f7
+info depth 7 seldepth 9 multipv 1 score cp -627 nodes 279 nps 279000 hashfull 0 tbhits 0 time 1 pv g1f1 e2c1 e5d7 f8d8
+info depth 8 seldepth 10 multipv 1 score cp -670 nodes 386 nps 386000 hashfull 0 tbhits 0 time 1 pv g1h1 e2c1 e5c6 c1b3 h1g1
+info depth 9 seldepth 10 multipv 1 score cp -649 nodes 573 nps 573000 hashfull 0 tbhits 0 time 1 pv g1f1 e2c1 e5c6 c1b3 f1e2 b3c1 e2d1
+info depth 10 seldepth 11 multipv 1 score cp -665 nodes 761 nps 380500 hashfull 0 tbhits 0 time 2 pv g1f1 e2c1 e5c6 c1b3 f1e2 b3c5 e2f3
+info depth 11 seldepth 14 multipv 1 score cp -674 nodes 986 nps 493000 hashfull 0 tbhits 0 time 2 pv g1f1 e2c1 e5c6 c1b3 f1e2 g8h8 e2e3 f8a8
+info depth 12 seldepth 14 multipv 1 score cp -657 nodes 1475 nps 737500 hashfull 0 tbhits 0 time 2 pv g1f1 e2c1 b3b4 f8d8 e5c6
+info depth 13 seldepth 14 multipv 1 score cp -695 nodes 2020 nps 673333 hashfull 1 tbhits 0 time 3 pv g1f1 e2c1 b3b4 f8d8 e5f3 d8d5 f3e1 d5d1 g2g3 d1d2 f1g2
+info depth 14 seldepth 23 multipv 1 score cp -693 nodes 12594 nps 968769 hashfull 6 tbhits 0 time 13 pv g1f1 e2c1 b3b4 f7f6 e5c6 f8a8 b4b5 c1b3 b5b6 b3c5 g2g3 g8h8 f1g2 c5b7 c6a7 e6e5 f2f3
+info depth 15 seldepth 33 multipv 1 score cp -767 nodes 566619 nps 1178002 hashfull 210 tbhits 0 time 481 pv g1h1 e2c1 b3b4 f7f6 e5c6 c1b3 b4b5 b3c5 b5b6 f8a8 h2h4 g8h8
+info depth 16 seldepth 22 multipv 1 score cp -803 nodes 574519 nps 1177293 hashfull 211 tbhits 0 time 488 pv g1h1 e2c1 b3b4 f8b8 e5c6 b8b6 c6e7 g8f8 g2g3 f8e7 h1g2 f7f6
+bestmove g1h1 ponder e2c1

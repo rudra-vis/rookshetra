@@ -1,0 +1,2180 @@
+/* Rookshetra's UI. The colours are the app's own (docs/design/step-10ax/colours.css), not the
+   portfolio palette: warm pastels, one soft colour per place (`data-part` on <html>), dark by
+   default and light on request. `data-theme` on <html> is "dark" or "light"; with none the
+   computer decides. The board is white and black in both themes. Hue is never the only signal. */
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: block;
+}
+
+:root {
+  /* one soft colour per place; dark text on all of them */
+  --cream: #fbeed9;
+  --peach: #f8cba6;
+  --butter: #f7e0a0;
+  --blush: #f4c4ba;
+  --rose: #e9c4d2;
+  --sand: #e5d0b4;
+  --ink: #231b15;
+  --ink-2: #5d4f43;
+  --paper: #fffaf2;
+  --tint: var(--cream); /* the open place: main buttons, active menu item, picked switch */
+  --deep: var(--tint);
+
+  --bg: #14110f;
+  --surface: #1e1a17;
+  --raised: #2b2622; /* the quiet buttons */
+  --line: #38312b;
+  --text: #f8f1e7;
+  --silver: #b8ac9f;
+  --primary: var(--tint);
+  --on-primary: var(--ink);
+  --accent: var(--tint);
+  --link: var(--tint);
+  --honey: #e0b050; /* last move, picked piece, focus ring */
+  --lavender: var(--honey);
+  --here: var(--tint);
+  --on-here: var(--on-primary);
+
+  /* the card panels: quiet blocks beside the board and on the first page */
+  --page: var(--bg); /* names the mockup's parts use */
+  --panel: var(--surface);
+  --muted: var(--silver);
+  --ink2: var(--ink-2);
+  --sqw: var(--board-white);
+  --sqb: var(--board-black);
+  --edge: var(--piece-edge);
+  --quiet: #221d1a;
+  --quiet-btn: #2b2622;
+  --on-quiet: #f8f1e7;
+  --on-quiet-2: #c4b8ab;
+  --hero: #221d1a;
+
+  /* won, drawn, lost: apart for colour-blind eyes; the numbers always stand beside them */
+  --won: #55c07d;
+  --drew: #e6dccb;
+  --lost: #d0474c;
+  --bad: #d5353b; /* a threat, a loss */
+  --tk-edge: #cfc5bd; /* the light edge of a black piece on the dark page (Step 10bq) */
+  --danger: #c12d33; /* Delete it, white text */
+
+  /* the board: the same in both themes; black pieces carry a thin light edge */
+  --board-white: #f5f1ea;
+  --board-black: #383431;
+  --piece-edge: #f5f1ea;
+  --bar-white: #f5f1ea;
+  --bar-black: #383431;
+  --bar-on-white: #231b15;
+  --bar-on-black: #f5f1ea;
+
+  /* Grades (Steps 10c, 10ax): used only for move grades and result tags. `-on` is the text colour
+     on a grade's swatch; every pair passes 4.5:1 (axe checks it at part 2). */
+  --grade-brilliant: #2cc0b4;
+  --grade-great: #6ea6f2;
+  --grade-book: #b59a7c;
+  --grade-best: #4fba75;
+  --grade-excellent: #7cc98a;
+  --grade-good: #a9d3a6;
+  --grade-inaccuracy: #f0cf4a;
+  --grade-mistake: #f08c3a;
+  --grade-blunder: #ee6a6c;
+  --grade-miss: #f08a84;
+  --grade-on: #231b15;
+
+  /* Square control (Step 10ak): while it is on the board turns plain; squares are tinted in the
+     grade green, yellow and red. The same in both themes, since the board is. */
+  --control-light: #f5f1ea;
+  --control-dark: #7b736c;
+  --control-mine: #4fba75;
+  --control-tie: #f0cf4a;
+  --control-theirs: #ee6a6c;
+  /* rings and dots on the plain board: the darkest colour, seen on light and grey alike */
+  --control-mark: #14110f;
+  color-scheme: dark;
+}
+:root[data-part='games'] { --tint: var(--blush); }
+:root[data-part='play'] { --tint: var(--rose); }
+:root[data-part='puzzles'] { --tint: var(--butter); }
+:root[data-part='openings'] { --tint: var(--sand); }
+
+/* light: asked for in Settings (data-theme), or by the computer when nothing was chosen */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f2e9dd;
+    --surface: #fffbf5;
+    --raised: #fffdf9;
+    --line: #e0d3c3;
+    --text: #231b15;
+    --silver: #655849;
+    --deep: #875410;
+    --accent: var(--deep);
+    --link: var(--deep);
+    --lavender: #8f6410;
+    --quiet: #fffaf0;
+    --quiet-btn: #f1e7d8;
+    --on-quiet: #231b15;
+    --on-quiet-2: #655849;
+    --hero: #2a2320;
+    --bad: #c92f35;
+    --tk-edge: transparent;
+    --won: #3f9f64;
+    --drew: #c9bba8;
+    --lost: #b0323a;
+    --grade-brilliant: #0f766d;
+    --grade-great: #2566bd;
+    --grade-book: #775d40;
+    --grade-best: #1b7340;
+    --grade-excellent: #4b9c5c;
+    --grade-good: #8cc08a;
+    --grade-inaccuracy: #8a6400;
+    --grade-mistake: #a84e0c;
+    --grade-blunder: #c12d33;
+    --grade-miss: #d9766f;
+    color-scheme: light;
+  }
+  :root:not([data-theme='dark']):not([data-part='games'], [data-part='play'], [data-part='puzzles'], [data-part='openings']) {
+  --tint: #3a2f27;
+  --on-primary: #fbeed9;
+}
+  :root:not([data-theme='dark'])[data-part='games'] {
+  --deep: #a14737;
+}
+  :root:not([data-theme='dark'])[data-part='play'] {
+  --deep: #8f4563;
+}
+  :root:not([data-theme='dark'])[data-part='puzzles'] {
+  --deep: #785905;
+}
+  :root:not([data-theme='dark'])[data-part='openings'] {
+  --deep: #735730;
+}
+}
+:root[data-theme='light'] {
+  --bg: #f2e9dd;
+  --surface: #fffbf5;
+  --raised: #fffdf9;
+  --line: #e0d3c3;
+  --text: #231b15;
+  --silver: #655849;
+  --deep: #875410;
+  --accent: var(--deep);
+  --link: var(--deep);
+  --lavender: #8f6410;
+  --quiet: #fffaf0;
+  --quiet-btn: #f1e7d8;
+  --on-quiet: #231b15;
+  --on-quiet-2: #655849;
+  --hero: #2a2320;
+  --bad: #c92f35;
+  --tk-edge: transparent;
+  --won: #3f9f64;
+  --drew: #c9bba8;
+  --lost: #b0323a;
+  --grade-brilliant: #0f766d;
+  --grade-great: #2566bd;
+  --grade-book: #775d40;
+  --grade-best: #1b7340;
+  --grade-excellent: #4b9c5c;
+  --grade-good: #8cc08a;
+  --grade-inaccuracy: #8a6400;
+  --grade-mistake: #a84e0c;
+  --grade-blunder: #c12d33;
+  --grade-miss: #d9766f;
+  color-scheme: light;
+}
+:root[data-theme='light']:not([data-part='games'], [data-part='play'], [data-part='puzzles'], [data-part='openings']) {
+  --tint: #3a2f27;
+  --on-primary: #fbeed9;
+}
+:root[data-theme='light'][data-part='games'] {
+  --deep: #a14737;
+}
+:root[data-theme='light'][data-part='play'] {
+  --deep: #8f4563;
+}
+:root[data-theme='light'][data-part='puzzles'] {
+  --deep: #785905;
+}
+:root[data-theme='light'][data-part='openings'] {
+  --deep: #735730;
+}
+
+/* white text on the swatches dark enough for it (light theme); everything else keeps `--grade-on` */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) :is([data-grade='brilliant'], [data-grade='great'], [data-grade='book'], [data-grade='best'], [data-grade='inaccuracy'], [data-grade='mistake'], [data-grade='blunder']) {
+    --grade-on: #ffffff;
+  }
+}
+:root[data-theme='light'] :is([data-grade='brilliant'], [data-grade='great'], [data-grade='book'], [data-grade='best'], [data-grade='inaccuracy'], [data-grade='mistake'], [data-grade='blunder']) {
+  --grade-on: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.55 Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+/* buttons, inputs and selects take the typeface too (some fell back to a system font) */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+h1,
+h2,
+h3 {
+  font-stretch: 112%;
+  letter-spacing: -0.012em;
+}
+* {
+  accent-color: var(--accent);
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring, var(--accent));
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip:focus {
+  left: 0;
+}
+
+main {
+  /* the whole window (Step 10f); only a line of text is kept short, see below */
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 3rem) 3rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+.lead {
+  color: var(--silver);
+  margin: 0 0 1.5rem;
+  overflow-wrap: anywhere;
+}
+.note,
+.help {
+  color: var(--silver);
+}
+.help {
+  font-size: 0.9rem;
+  margin: 0.35rem 0 0;
+}
+
+.field {
+  margin: 0 0 1.1rem;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+input {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--silver);
+  border-radius: 0.4rem;
+}
+
+/* a checkbox sits beside its words, not stretched across the form (B-116) */
+.check input[type='checkbox'] {
+  width: auto;
+  margin-right: 0.4rem;
+}
+/* Settings: a choice of one, its options side by side (Step 10as) */
+fieldset.field {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+fieldset.field .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 1rem 0 0;
+}
+fieldset.field input[type='radio'] {
+  width: auto;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.button.secondary {
+  background: transparent;
+  color: var(--link);
+  border-color: var(--link);
+}
+.button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.problem {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--lavender);
+  border-left-width: 6px;
+  border-radius: 0.4rem;
+}
+.problem p {
+  margin: 0 0 0.5rem;
+}
+/* the box has its own dark or light surface: its words must not take the colour of a square around it (B-252) */
+.problem p,
+.problem strong {
+  color: var(--text);
+}
+.problem p:last-child {
+  margin: 0;
+}
+
+.empty,
+.result {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+.empty p {
+  color: var(--silver);
+}
+
+.queue-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  color: var(--silver);
+}
+.queue-line .button {
+  padding: 0.25rem 0.8rem;
+}
+
+.progress {
+  margin-top: 1.25rem;
+}
+.bar {
+  height: 0.9rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--silver) 25%, transparent);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.result ul {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.games {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+/* one column on a phone, more as the window allows */
+@media (min-width: 52rem) {
+  .games {
+    grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
+  }
+}
+.game {
+  padding: 0.7rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.game-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.game-players {
+  overflow-wrap: anywhere;
+}
+.game-meta {
+  margin: 0.3rem 0 0;
+  color: var(--silver);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.badge.drew,
+.badge.unfinished {
+  color: var(--silver);
+}
+
+/* ---- Step 8: review, puzzles, tables, dashboard ---- */
+/* a line of text stays near 75 characters; boxes, lists and boards use the width */
+main p,
+main > h1,
+main > form,
+main > .empty,
+main > .problem,
+main > .note {
+  max-width: 75ch;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.gap {
+  margin-top: 2rem;
+}
+.good {
+  color: var(--text);
+  border-left: 4px solid var(--accent);
+  padding-left: 0.75rem;
+}
+.bad {
+  color: var(--text);
+  border-left: 4px solid var(--lavender);
+  padding-left: 0.75rem;
+}
+
+.review {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 52rem) {
+  .review {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+/* the game review (Steps 10v and 10y): board and eval bar on the left, one column on the right */
+.review-game {
+  grid-template-columns: minmax(0, 1fr);
+  /* the board is as tall as the window allows after the header, title and controls, and never
+     wider than the space left beside the 32rem column */
+  --board-size: clamp(20rem, min(100vh - 23rem, 100vw - 46rem), 52rem);
+  --bar-width: 2.2rem;
+}
+.review-game .board-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+  width: min(100%, calc(var(--board-size) + var(--bar-width) + 0.6rem));
+}
+.review-game .board-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+.review-game .board {
+  max-width: none;
+}
+.review-controls .button {
+  white-space: nowrap;
+}
+.review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+.review-controls .actions,
+.review-controls .nav-mistakes {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+@media (max-width: 68.74rem) {
+  .review-game {
+    --board-size: clamp(18rem, 100vh - 19rem, 34rem);
+  }
+}
+@media (min-width: 68.75rem) {
+  .review-game {
+    grid-template-columns: calc(var(--board-size) + var(--bar-width) + 0.6rem) minmax(0, 32rem);
+    justify-content: center;
+    align-items: stretch;
+    /* the board row decides the height of the first row; the controls sit in a row of their own */
+    grid-template-rows: auto auto;
+  }
+  .review-game .review-controls {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .review-game .review-side {
+    grid-row: 1;
+    grid-column: 2;
+    /* adds nothing to the row height: the board column decides it, the moves scroll inside */
+    height: 0;
+    min-height: 100%;
+    overflow: hidden;
+  }
+  .review-game .review-side .moves,
+  .review-game .review-side .review-numbers {
+    flex: 1 1 0;
+    min-height: 6rem;
+    max-height: none;
+  }
+}
+.review-game .review-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* compact, so the move list keeps room below it on a short window (B-117) */
+.review-game .review-side > .empty {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+.review-game .review-side > .empty h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+.review-game .review-side > .empty p {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.92rem;
+}
+.review-game .review-side .help {
+  margin: 0.75rem 0 0;
+  text-align: left;
+}
+.review-game .review-side .graph {
+  margin: 0.6rem 0 0;
+  flex: 0 0 auto;
+}
+.review-game .review-side .graph svg {
+  height: 6.1rem;
+}
+.review-game .graph figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.review-game .review-side .move-note {
+  min-height: calc(4 * 1.5em + 0.5rem);
+  flex: 0 0 auto;
+  max-height: 14rem;
+  overflow-y: auto;
+}
+/* one column: the page scrolls, so the card shows all its lines, the numbers line too (Step 10av) */
+@media (max-width: 68.74rem) {
+  .review-game .review-side .move-note {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+.review-game .review-side .move-note p {
+  margin: 0.25rem 0;
+}
+.review-game .review-side .move-note .card-situation {
+  color: var(--silver);
+}
+.review-game .review-side .move-note .card-fix {
+  border-left: 3px solid var(--lavender);
+  padding-left: 0.6rem;
+}
+.review-game .review-side .move-note .card-numbers {
+  color: var(--silver);
+  font-size: 0.8rem;
+  margin: 0.2rem 0;
+}
+.review-game .review-side .map-area {
+  flex: 0 0 auto;
+}
+.review-game .review-side .review-numbers {
+  overflow-y: auto;
+  margin-top: 0.5rem;
+}
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  font: inherit;
+  color: var(--silver);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+.tab.current {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+.moves-rows {
+  display: block;
+  padding: 0.25rem;
+  margin-top: 0.5rem;
+}
+.move-row {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.25rem;
+  align-items: stretch;
+  margin-bottom: 0.2rem;
+}
+.move-no {
+  align-self: center;
+  color: var(--silver);
+  text-align: right;
+  padding-right: 0.3rem;
+  font-size: 0.85rem;
+}
+.move-row .move {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+/* the eval bar (Step 10y): White's share fills from the user's side; palette colours only */
+.eval-bar {
+  position: relative;
+  flex: 0 0 var(--bar-width);
+  display: flex;
+  flex-direction: column-reverse;
+  background: var(--bar-black);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  overflow: hidden;
+}
+.eval-bar[data-flipped='true'] {
+  flex-direction: column;
+}
+.eval-bar-white {
+  background: var(--bar-white);
+  transition: height 0.2s ease;
+}
+.eval-bar-score {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.2rem 0;
+}
+.eval-bar-score.at-bottom {
+  bottom: 0;
+}
+.eval-bar-score.at-top {
+  top: 0;
+}
+.eval-bar-score.on-white {
+  color: var(--bar-on-white);
+}
+.eval-bar-score.on-black {
+  color: var(--bar-on-black);
+}
+.eval-bar-score.on-none {
+  color: var(--text);
+}
+/* no eval: an empty bar of the same width, so the board never moves (Step 10ag) */
+.eval-bar[data-state='empty'],
+.eval-bar[data-state='waiting']:not([data-white-share]) {
+  background: var(--surface);
+}
+.eval-bar[data-state='waiting'] .eval-bar-white {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eval-bar-white {
+    transition: none;
+  }
+}
+.move-note {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.25rem 1rem;
+  min-height: 3.5rem;
+}
+.moves {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.35rem;
+  overflow-y: auto;
+  max-height: 40vh;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.move {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+}
+.move.mine {
+  border-color: var(--silver);
+}
+.move.selected {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--accent);
+}
+.tag {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  padding: 0 0.3rem;
+}
+.tag.blunder {
+  font-weight: 800;
+  border-width: 2px;
+}
+.tag.mistake {
+  font-weight: 700;
+}
+.tag.inaccuracy {
+  font-style: italic;
+}
+
+.graph {
+  margin: 1rem 0 0;
+}
+.graph svg {
+  width: 100%;
+  height: 8rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.graph-area {
+  fill: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.graph-line {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.graph-mid {
+  stroke: var(--silver);
+  stroke-dasharray: 3 3;
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+.graph-now {
+  stroke: var(--lavender);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.graph-dot {
+  fill: var(--accent);
+  cursor: pointer;
+}
+.graph-dot.now {
+  fill: var(--lavender);
+}
+
+.puzzle-typing {
+  margin-top: 1rem;
+}
+
+.puzzle-story {
+  margin-top: 1rem;
+}
+
+.puzzle-notes p {
+  margin: 0.5rem 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  color: var(--silver);
+  font-weight: 600;
+}
+tbody th {
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 1rem;
+}
+.card.wide {
+  grid-column: 1 / -1;
+}
+@media (min-width: 52rem) {
+  .card.wide {
+    grid-column: span 2;
+  }
+}
+.card h2 {
+  font-size: 1rem;
+  color: var(--silver);
+}
+.big {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+  line-height: 1.2;
+}
+.big.small {
+  font-size: 1.25rem;
+}
+.trend {
+  width: 100%;
+  height: 6rem;
+  fill: var(--accent);
+}
+
+.facts dt {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.facts dd {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+input[type='number'] {
+  max-width: 8rem;
+}
+
+/* ---- Step 10c: the review board ---- */
+.board-wrap {
+  position: relative;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+.board-mark {
+  position: absolute;
+  transform: translate(-100%, 0);
+  pointer-events: none;
+  line-height: 1;
+}
+.grade-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  padding: 0 0.2em;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--grade-swatch, var(--surface));
+  color: var(--grade-on);
+}
+.board-mark .grade-mark {
+  font-size: clamp(0.6rem, 2.6vw, 0.95rem);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+[data-grade='brilliant'] { --grade-swatch: var(--grade-brilliant); }
+[data-grade='great'] { --grade-swatch: var(--grade-great); }
+[data-grade='best'] { --grade-swatch: var(--grade-best); }
+[data-grade='excellent'] { --grade-swatch: var(--grade-excellent); }
+[data-grade='good'] { --grade-swatch: var(--grade-good); }
+[data-grade='book'] { --grade-swatch: var(--grade-book); }
+[data-grade='inaccuracy'] { --grade-swatch: var(--grade-inaccuracy); }
+[data-grade='mistake'] { --grade-swatch: var(--grade-mistake); }
+[data-grade='miss'] { --grade-swatch: var(--grade-miss); }
+[data-grade='blunder'] { --grade-swatch: var(--grade-blunder); }
+
+.move[data-grade] {
+  border-left: 5px solid var(--grade-swatch);
+}
+.move .grade-mark {
+  margin-left: 0.4rem;
+}
+.move.selected .grade-mark {
+  box-shadow: 0 0 0 2px var(--on-primary);
+}
+.line {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--silver);
+}
+.nav-mistakes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+.nav-mistakes .button {
+  flex: 1 1 8rem;
+}
+
+.why-panel {
+  margin: 0 0 1rem;
+}
+.why-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.why-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 1rem;
+}
+.why-list li + li {
+  border-top: 1px solid var(--line);
+}
+.why-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.turning-point {
+  margin: 0 0 1rem;
+}
+.turning-point .help {
+  display: block;
+}
+.legend {
+  margin: 1rem 0 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+.legend summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.legend ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.legend .grade-mark {
+  flex: none;
+  align-self: center;
+}
+
+.summary-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem 0.75rem;
+  margin: 1rem 0 0;
+}
+.summary-panel h2 {
+  font-size: 1.05rem;
+  margin: 0.25rem 0 0.5rem;
+}
+.summary-panel table {
+  font-size: 0.9rem;
+}
+.summary-panel th,
+.summary-panel td {
+  padding: 0.25rem 0.4rem;
+}
+.summary-panel td.num,
+.summary-panel th.num {
+  text-align: right;
+}
+.summary-panel th.num {
+  overflow-wrap: anywhere;
+  min-width: 88px; /* a short name stays whole in the small window, two long ones still fit (Step 10bo) */
+}
+.summary-panel .grade-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.graph .graph-box {
+  position: relative;
+}
+.graph-axis {
+  position: relative;
+  height: 1.2rem;
+  font-size: 0.75rem;
+  color: var(--silver);
+}
+.graph-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.graph-plot {
+  position: relative;
+}
+.graph-bad {
+  position: absolute;
+  width: 0.95rem;
+  height: 0.95rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--grade-swatch);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.graph svg {
+  cursor: pointer;
+}
+.waiting {
+  font-weight: 600;
+}
+
+/* the move map under the review board (Step 10d) */
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.map-status {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink2); /* on the light card: --silver was 1.8:1 (B-254) */
+}
+.map-hover {
+  min-height: 2.8em;
+  margin: 0.5rem 0 0;
+  color: var(--text);
+}
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--silver);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}
+
+/* ---- Step 10f: the fetch panel on Start and Games ---- */
+.fetch {
+  margin-bottom: 1.25rem;
+}
+.fetch .actions {
+  margin-bottom: 0.75rem;
+}
+.fetch .result,
+.fetch .progress,
+.fetch .problem {
+  max-width: 75ch;
+}
+
+/* ---- Step 10g: game cards ---- */
+.count {
+  margin: 0 0 0.6rem;
+  color: var(--silver);
+  font-size: 0.9rem;
+}
+.mini-board {
+  flex: none;
+  width: 7.5rem;
+  height: 7.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+}
+@media (max-width: 26rem) {
+  .mini-board {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
+.mini-light {
+  fill: color-mix(in srgb, var(--silver) 55%, var(--surface));
+}
+.mini-dark {
+  fill: color-mix(in srgb, var(--primary) 70%, var(--surface));
+}
+.mini-letter {
+  font: 700 28px sans-serif;
+  fill: var(--text);
+}
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Step 10w: the My games / Study games switch, the side switch of a study review, the file import */
+.view-switch,
+.side-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+.side-switch {
+  margin: 0.5rem 0;
+}
+.import-file {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.import-file input[type='file'] {
+  max-width: 100%;
+  color: var(--text);
+}/* ---- Step 10i: the search bar, its chips and Find similar games ---- */
+
+.chip-remove:hover,
+.chip-remove:focus-visible {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.similar-link {
+  position: relative; /* above the stretched title link, like the site link */
+  z-index: 1;
+  display: block;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.similar-link.similar-inline {
+  display: inline;
+  margin: 0 0 0 0.6rem;
+  font-size: inherit;
+}
+
+/* ---- Step 10aa: history buttons, breadcrumb, game order ---- */
+.review-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+}
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.breadcrumb li + li::before {
+  content: '›';
+  margin-right: 0.25rem;
+  color: var(--silver);
+}
+.breadcrumb li[aria-current='page'] {
+  color: var(--silver);
+}
+.game-order {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--silver);
+}
+.game-order .off {
+  color: var(--silver);
+  text-decoration: line-through;
+}/* ---- Step 10ab: the filter panel, the sort, the fetch status line ---- */
+
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.fetch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.fetch-status {
+  margin: 0;
+  color: var(--text);
+}
+
+/* ---- the Explore window (Step 10j): a tool window, no menu, the board and one column ---- */
+.explore-main {
+  padding: 0;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.explore-window {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.explore-window > .bp {
+  flex: 1;
+  min-height: 0;
+}
+.explore-window .xtitle h1 {
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+.explore-window .xsw {
+  padding: 9px 10px 0;
+  border-top: 1px solid var(--line);
+}
+.explore-window .xsw .pair {
+  background: none;
+  padding: 0;
+  gap: 4px;
+}
+.explore-window .xsw .pair button {
+  padding: 6px 13px;
+}
+.explore {
+  --board-size: clamp(18rem, min(100vh - 12rem, 100vw - 30rem), 46rem);
+  --bar-width: 2.2rem;
+}
+.explore-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.explore .board-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+  width: min(100%, calc(var(--board-size) + var(--bar-width) + 0.6rem));
+}
+.explore .board-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+.explore .board {
+  max-width: none;
+}
+/* the card and the map line keep their room, so the lists under them do not move (Step 10ag).
+   The card's room is fixed: words that run longer scroll inside it (B-159) */
+.explore .move-note {
+  height: calc(6 * 1.5em + 2rem);
+  overflow-y: auto;
+}
+.explore .move-note p {
+  margin: 0.4rem 0;
+}
+@media (max-width: 40rem) {
+  .explore .move-note {
+    height: calc(7 * 1.5em + 2rem);
+  }
+}
+.explore .map-hover {
+  min-height: 4.5em;
+}
+.explore-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.explore-list h2 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+.explore-list.current h2::after {
+  content: ' (showing)';
+  font-weight: normal;
+}
+.explore-moves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+@media (min-width: 56rem) {
+  .explore-body {
+    grid-template-columns: calc(var(--board-size) + var(--bar-width) + 0.6rem) minmax(16rem, 28rem);
+    justify-content: center;
+  }
+}
+/* the review card's Explore button sits at the top right of the card, beside the words (Step 10j) */
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.9rem;
+  padding-top: 0.25rem;
+}
+
+/* ---- play the engine (Step 10k) ---- */
+.play {
+  --board-size: clamp(18rem, min(100vh - 14rem, 100vw - 24rem), 44rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.play-board {
+  width: min(100%, var(--board-size));
+}
+/* with the eval bar the column is wider by the bar (Step 10af) */
+.play.with-bar {
+  --bar-width: 2.2rem;
+}
+.play .board-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+.play .board-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+.play .board {
+  max-width: none;
+}
+.play.with-bar .play-board {
+  width: min(100%, calc(var(--board-size) + var(--bar-width) + 0.6rem));
+}
+.play-card {
+  min-height: calc(5 * 1.5em + 0.5rem);
+}
+.play-card p {
+  margin: 0.4rem 0;
+}
+/* what the level allows: only the helpers it has are shown (Step 10ak) */
+.play-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+}
+/* the two clocks, the engine's above the board and his below (Step 10ad) */
+.chess-clock {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0.35rem 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--silver);
+}
+.chess-clock.running {
+  background: var(--surface);
+  color: var(--text);
+}
+.chess-clock.low .chess-clock-time {
+  color: var(--accent);
+}
+.chess-clock-time {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.paused-board {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.board-row[hidden] {
+  display: none;
+}
+.clock-more {
+  margin-top: 0.5rem;
+}
+.clock-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.35rem;
+}
+.clock-group-name {
+  color: var(--silver);
+  min-width: 5rem;
+}
+.clock-group input[type='number'] {
+  width: 5rem;
+}
+/* a switch is one line: its box and its words */
+.play-help label,
+.assist-ticks label,
+.play-new fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0.5rem 0 0;
+}
+.play-help input,
+.assist-ticks input,
+.play-new fieldset input {
+  width: auto;
+  margin: 0;
+}
+/* ---- Step 10ak: switches, rows of help and the board key ---- */
+/* switches on one row, one-shot buttons on the next: each row a full line of the panel */
+.play-help .help-row {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+/* a switch that is on is filled (it says "on" too, so colour never stands alone) */
+.button.switch[aria-pressed='true'] {
+  background: var(--primary);
+  border-color: var(--accent);
+  color: var(--on-primary);
+}
+/* the line under the board that names each mark drawn now; it keeps its height */
+.board-key {
+  min-height: 1.5em;
+  margin: 0.35rem 0 0;
+}
+.key-swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin: 0 0.3em 0 0;
+  vertical-align: -0.05em;
+  border-radius: 0.15em;
+  background: var(--accent);
+}
+.key-swatch.key-last {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  border: 1px solid var(--accent);
+}
+.key-swatch.key-arrow {
+  height: 0.25em;
+  vertical-align: 0.2em;
+}
+.key-swatch.key-frame {
+  background: transparent;
+  border: 2px solid var(--on-primary);
+  outline: 1px solid var(--silver);
+}
+.key-swatch.key-threat {
+  height: 0.25em;
+  vertical-align: 0.2em;
+  background: var(--lavender);
+}
+.key-swatch.key-book {
+  border-radius: 50%;
+  background: var(--lavender);
+}
+.key-swatch.key-dot {
+  border-radius: 50%;
+}
+.key-swatch.key-grade {
+  background: linear-gradient(90deg, var(--grade-best) 50%, var(--grade-blunder) 50%);
+}
+.key-swatch.key-control {
+  background: linear-gradient(90deg, var(--control-mine) 33%, var(--control-tie) 33% 66%, var(--control-theirs) 66%);
+}
+.assist-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+/* the level picker and who plays it side by side, one under the other when narrow (Step 10ay) */
+.level-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 0.75rem;
+}
+.level-row > fieldset {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.play-new fieldset {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.play-status {
+  font-weight: 600;
+}
+/* the two clocks take room above and below the board (Step 10ad) */
+.play.timed {
+  --board-size: clamp(18rem, min(100vh - 20.5rem, 100vw - 24rem), 44rem);
+}
+/* the move not made yet takes its place in the row but draws nothing */
+.play .move-row span.move {
+  visibility: hidden;
+}
+/* endgame drills (Step 10l) */
+.drills {
+  margin-top: 2rem;
+}
+.drill-list {
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+  max-width: 44rem;
+}
+.drill-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  padding: 0.5rem 0 0.5rem 0.6rem;
+}
+.drill-list li.spoiled {
+  border-left-color: var(--lavender);
+}
+.drill-list p {
+  margin: 0.15rem 0;
+}
+.drill-goal {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.drill-outcome {
+  display: block;
+  margin-top: 0.4rem;
+  border-left: 3px solid var(--lavender);
+  padding-left: 0.6rem;
+}
+.drill-outcome.converted {
+  border-left-color: var(--accent);
+}
+/* book practice (Step 10ae) */
+.play-book p {
+  margin: 0.25rem 0;
+}
+.book-lines {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  max-height: 14rem;
+  overflow-y: auto;
+}
+/* each row shows its moves under its name, so lines that share a name can be told apart (Step 10ak) */
+.book-line-moves {
+  display: block;
+  margin-left: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+.book-choice input[type='search'] {
+  width: min(100%, 24rem);
+}
+.book-note {
+  border-left: 3px solid var(--lavender);
+  padding-left: 0.6rem;
+  margin: 0 0 0.75rem;
+}
+/* stepping back through a live game (Step 10ag) */
+.looking-back {
+  border-left: 3px solid var(--lavender);
+  padding-left: 0.6rem;
+}
+.play .move-row button.move {
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+}
+.play .move-row button.move.selected {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+/* the engine's reply that came while he was looking back */
+.play .move-row button.move[data-new]::after {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+@media (min-width: 56rem) {
+  .play {
+    grid-template-columns: var(--board-size) minmax(16rem, 28rem);
+    justify-content: center;
+  }
+  .play.with-bar {
+    grid-template-columns: calc(var(--board-size) + var(--bar-width) + 0.6rem) minmax(16rem, 28rem);
+  }
+}
+
+/* ---- Step 10al: the threat line, the tablebase files and How the numbers work ---- */
+/* a line of its own height, so the panel does not jump when the text arrives */
+.threat-line {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  margin: 0;
+}
+.tablebases progress {
+  width: 100%;
+  max-width: 32rem;
+  accent-color: var(--accent);
+}
+.numbers {
+  max-width: 60rem;
+}
+.numbers .table-scroll {
+  overflow-x: auto;
+}
+.numbers h2 {
+  margin-top: 2rem;
+}
+
+/* the puzzle hub (Step 10n) */
+.hub-section {
+  margin-top: 1.5rem;
+}
+.hub-count {
+  margin-left: 0.4rem;
+  color: var(--c-silver);
+  font-weight: 400;
+}
+/* the hub's filter chips (Step 10o) */
+.hub-filters {
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.hub-filters .button {
+  justify-self: start;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.filter-more {
+  flex-basis: 100%;
+}
+.filter-more summary {
+  cursor: pointer;
+  color: var(--link);
+  margin-bottom: 0.4rem;
+}
+.filter-label {
+  min-width: 4.5rem;
+  color: var(--c-silver);
+}
+.filter-chip {
+  min-height: 2.25rem;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.filter-chip[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.filter-chip:hover,
+.filter-chip:focus-visible {
+  border-color: var(--link);
+}
+
+/* Train this theme (Step 10aq): one table, the band in use marked */
+.practice-table {
+  margin-top: 0.8rem;
+  max-width: 44rem;
+}
+.practice-table th,
+.practice-table td {
+  padding: 0.5rem 0.4rem;
+  white-space: nowrap;
+}
+.practice-table .practice-band.current {
+  color: var(--accent);
+  font-weight: 600;
+}
+@media (max-width: 30rem) {
+  .practice-table th,
+  .practice-table td {
+    padding: 0.45rem 0.2rem;
+    font-size: 0.85rem;
+  }
+  .practice-table .practice-band .note {
+    display: block;
+  }
+}
+
+/* the opening tree (Step 10p) */
+.variations {
+  margin-top: 0.2rem;
+  font-weight: 400;
+}
+.variations summary {
+  cursor: pointer;
+  color: var(--silver);
+}
+.variations ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+}
+.tree {
+  margin-top: 1rem;
+  max-height: 28rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.tree:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tree-node {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.tree-node.mine .tree-move {
+  font-weight: 700;
+}
+.tree-node.selected {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.tree-move {
+  min-width: 5rem;
+}
+.tree-count,
+.tree-score {
+  color: var(--silver);
+  font-size: 0.9rem;
+}
+.tree-node.selected .tree-count,
+.tree-node.selected .tree-score {
+  color: var(--on-primary);
+}
+.tree-tag {
+  padding: 0 0.5rem;
+  border: 1px solid var(--silver);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.tree-tag.book {
+  border-color: var(--lavender);
+}
+.tree-tag.slip {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.tree-tag.leaves {
+  border-style: dashed;
+}
+.drill-status {
+  min-height: 4.5rem;
+}
+.drill-end h2 {
+  margin-top: 0;
+}
+.tree-node.selected .tree-tag {
+  border-color: var(--on-primary);
+}/* ---- Step 10ar: Moments ---- */
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---- Step 10s: the Progress page ---- */
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.top-card {
+  margin: 1rem 0 1.5rem;
+}
+.top-card h2 {
+  color: var(--text);
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+.pbars h3 {
+  font-size: 0.95rem;
+  color: var(--silver);
+  margin: 1.25rem 0 0.5rem;
+}
+.pbar {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.pbar-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.pbar-line {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(3rem, 1fr) 10.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+.pbar-name {
+  color: var(--silver);
+  font-size: 0.9rem;
+}
+.pbar-track {
+  display: block;
+  height: 0.6rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--silver) 18%, transparent);
+  overflow: hidden;
+}
+.pbar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0.3rem;
+}
+.pbar-fill.recent {
+  background: var(--accent);
+}
+.pbar-fill.before {
+  background: var(--silver);
+}
+.pbar-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.pbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+}
+.verdict {
+  font-size: 0.85rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  color: var(--silver);
+}
+.verdict.better {
+  border-color: var(--grade-best);
+  color: var(--grade-best);
+}
+.verdict.worse {
+  border-color: var(--grade-blunder);
+  color: var(--grade-blunder);
+}
+.pgroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.accuracy {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+}
+.accuracy .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.accuracy .tick {
+  fill: var(--silver);
+  font-size: 13px;
+}
+.accuracy .line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.accuracy .point {
+  fill: var(--accent);
+}
+.accuracy .few rect {
+  fill: var(--silver);
+}
+.old-numbers li {
+  padding: 0.35rem 0;
+}
+.psection {
+  margin-top: 2.25rem;
+}
+@media (max-width: 30rem) {
+  .pbar-line {
+    grid-template-columns: 3.2rem minmax(2rem, 1fr) 9.5rem;
+    gap: 0.5rem;
+  }
+  .pbar-num {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---- Step 10t: Today and the session bar ---- */
+.session-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.session-count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.session-track {
+  display: block;
+  flex: 1 1 6rem;
+  min-width: 4rem;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--silver) 18%, transparent);
+  overflow: hidden;
+}
+.session-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.session-label {
+  color: var(--silver);
+}
+/* Play from here (Step 10aw): the clicked position, and the box for a game that was held */
+.from-position {
+  margin-top: 0.5rem;
+}
+.held-game .actions {
+  margin-top: 0.5rem;
+}
+
+/* ---- Step 10aw: training boards are as large as the game's; the words stand beside them ---- */
+.training .play-side > :first-child {
+  margin-top: 0;
+}
+.training .play-side .actions {
+  gap: 0.5rem;
+}
+.task-card {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+}
+.task-card h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+.task-card p {
+  margin: 0.35rem 0;
+}
+
+/* ---- Step 10aw: games played from a game, and the game menu ---- */
+.review-top-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-left: auto;
+}
+.game-menu {
+  position: relative;
+}
+.game-menu-list,
+.game-menu-note {
+  position: absolute;
+  right: 0;
+  z-index: 5;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.6rem;
+}
+.game-menu-list {
+  white-space: nowrap;
+}
+.game-menu-note {
+  margin: 0.25rem 0 0;
+  width: max-content;
+  max-width: min(32rem, 90vw);
+  overflow-wrap: anywhere;
+}
+.played-from-list {
+  flex: 1 1 0;
+  min-height: 6rem;
+  overflow-y: auto;
+}
+.played-from-list ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.played-from-list li {
+  margin-bottom: 0.35rem;
+}
+@media (max-width: 68.74rem) {
+  .played-from-list {
+    flex: none;
+  }
+}
+.played-mark {
+  color: var(--accent);
+  margin-left: 0.2rem;
+}
+.over-note {
+  font-weight: 700;
+}
+
+/* on a phone the line about the saved file takes its own room instead of covering the title */
+@media (max-width: 40rem) {
+  .review-top-end:has(.game-menu-note) {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .game-menu-note {
+    position: static;
+    width: auto;
+    max-width: none;
+  }
+}

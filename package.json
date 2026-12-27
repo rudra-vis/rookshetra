@@ -1,0 +1,11 @@
+{
+  "name": "rookshetra",
+  "private": true,
+  "description": "Workspace root: the UI lives in ui/, the Rust crates in crates/.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4"
+  }
+}

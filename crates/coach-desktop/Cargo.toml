@@ -1,0 +1,45 @@
+[package]
+name = "coach-desktop"
+description = "The Rookshetra desktop app (Tauri 2): a thin shell over coach-core and coach-adapters."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "coach_desktop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "coach-desktop"
+path = "src/main.rs"
+
+[features]
+# Set by the build of the real app so the UI is embedded in the binary (what `cargo tauri build` does).
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+coach-core = { path = "../coach-core" }
+coach-api = { path = "../coach-api" }
+coach-adapters = { path = "../coach-adapters", features = ["sqlite", "stockfish", "lichess", "chesscom", "syzygy"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-updater = "2"
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+time.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+coach-core = { path = "../coach-core", features = ["testing"] }
+tempfile.workspace = true
+wiremock = "0.6"
+assert_cmd.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

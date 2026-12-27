@@ -1,0 +1,61 @@
+[package]
+name = "coach-adapters"
+description = "Adapters for the coach-core ports. Each backend sits behind a Cargo feature."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+# One feature per backend; each is filled in by the step that adds it.
+sqlite = ["dep:sqlx", "sqlx/sqlite", "dep:tokio", "dep:directories"]
+stockfish = ["dep:tokio"]
+lichess = ["http"]
+chesscom = ["http"]
+# shared by the two game sources: the polite HTTP client
+http = ["dep:reqwest", "dep:tokio", "dep:serde", "dep:serde_json"]
+# local Syzygy tables and their download
+syzygy = ["http", "dep:shakmaty", "dep:shakmaty-syzygy", "dep:sha2", "tokio/fs", "tokio/macros"]
+claude = []
+
+[dependencies]
+coach-core = { path = "../coach-core" }
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+reqwest = { version = "0.13", default-features = false, features = ["rustls"], optional = true }
+tokio = { workspace = true, features = ["time", "sync", "process", "io-util"], optional = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+time = { workspace = true, features = ["local-offset"] }
+sqlx = { workspace = true, optional = true }
+directories = { workspace = true, optional = true }
+shakmaty = { version = "=0.30.0", optional = true }
+shakmaty-syzygy = { version = "=0.28.0", optional = true }
+sha2 = { version = "0.10", optional = true }
+
+[dev-dependencies]
+coach-core = { path = "../coach-core", features = ["testing"] }
+wiremock = "0.6"
+tempfile.workspace = true
+tokio = { workspace = true, features = ["time", "test-util", "rt-multi-thread", "macros"] }
+
+[[test]]
+name = "sqlite"
+required-features = ["sqlite"]
+
+[[test]]
+name = "syzygy"
+required-features = ["syzygy"]
+
+[[test]]
+name = "stockfish"
+required-features = ["stockfish"]
+
+[[test]]
+name = "sources"
+required-features = ["lichess", "chesscom"]
+
+[lints]
+workspace = true

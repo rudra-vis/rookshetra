@@ -1,0 +1,3 @@
+info string Using 1 thread
+info depth 0 score mate 0
+bestmove (none)

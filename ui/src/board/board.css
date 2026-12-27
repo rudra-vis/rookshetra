@@ -1,0 +1,244 @@
+/* The board's structure comes from cm-chessboard; its colours are replaced by the palette below. */
+@import 'cm-chessboard/assets/chessboard.css';
+@import 'cm-chessboard/assets/extensions/markers/markers.css';
+@import 'cm-chessboard/assets/extensions/arrows/arrows.css';
+@import 'cm-chessboard/assets/extensions/promotion-dialog/promotion-dialog.css';
+
+.board {
+  width: 100%;
+  max-width: 32rem;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.board .cm-chessboard.default .board .square.white {
+  fill: var(--board-white);
+}
+.board .cm-chessboard.default .board .square.black {
+  fill: var(--board-black);
+}
+.board .cm-chessboard.default .coordinates .coordinate {
+  font-size: 11px;
+  font-weight: 600;
+}
+.board .cm-chessboard.default .coordinates .coordinate.white {
+  fill: #5d554d;
+}
+.board .cm-chessboard.default .coordinates .coordinate.black {
+  fill: #cfc6bc;
+}
+.board .cm-chessboard .markers .marker.marker-frame {
+  stroke: var(--honey);
+  stroke-width: 4px;
+}
+
+/* the engine's better move: a green arrow; a threat: a red one */
+.board .cm-chessboard .arrows .arrow-success .arrow-head {
+  fill: #46b26b;
+}
+.board .cm-chessboard .arrows .arrow-success .arrow-line {
+  stroke: #46b26b;
+  opacity: 0.85;
+}
+/* from-square and to-square of the shown move, tinted in the grade's colour */
+.board .cm-chessboard .markers .marker[class*='marker-grade-'] {
+  fill-opacity: 0.55;
+  opacity: 1;
+}
+.board .cm-chessboard .markers .marker.marker-grade-brilliant {
+  fill: var(--grade-brilliant);
+}
+.board .cm-chessboard .markers .marker.marker-grade-great {
+  fill: var(--grade-great);
+}
+.board .cm-chessboard .markers .marker.marker-grade-best {
+  fill: var(--grade-best);
+}
+.board .cm-chessboard .markers .marker.marker-grade-excellent {
+  fill: var(--grade-excellent);
+}
+.board .cm-chessboard .markers .marker.marker-grade-good {
+  fill: var(--grade-good);
+}
+.board .cm-chessboard .markers .marker.marker-grade-book {
+  fill: var(--grade-book);
+}
+.board .cm-chessboard .markers .marker.marker-grade-inaccuracy {
+  fill: var(--grade-inaccuracy);
+}
+.board .cm-chessboard .markers .marker.marker-grade-mistake {
+  fill: var(--grade-mistake);
+}
+.board .cm-chessboard .markers .marker.marker-grade-miss {
+  fill: var(--grade-miss);
+}
+.board .cm-chessboard .markers .marker.marker-grade-blunder {
+  fill: var(--grade-blunder);
+}
+
+/* the king in check (Step 10bs) */
+.board .cm-chessboard .markers .marker.marker-check {
+  fill: var(--lost);
+  fill-opacity: 0.85;
+  opacity: 1;
+}
+
+/* Square control (Steps 10ah, 10ak): the board turns plain, light squares frost and dark squares a
+   dark grey; a square covered more by him is green, by them red, deeper by the margin (1, 2, 3 or
+   more), yellow where both cover it equally, and plain where nobody does. The tint is never opaque:
+   the square and the piece show through. A ring on a piece that can be taken, a frost dot on a
+   square that fixes it; with a piece picked, a filled dot where it is safe and a hollow ring where
+   it is not. */
+.board-wrap.control-on .cm-chessboard.default .board .square.white {
+  fill: var(--control-light);
+}
+.board-wrap.control-on .cm-chessboard.default .board .square.black {
+  fill: var(--control-dark);
+}
+.board .cm-chessboard .markers .marker.marker-control-mine-1,
+.board .cm-chessboard .markers .marker.marker-control-mine-2,
+.board .cm-chessboard .markers .marker.marker-control-mine-3 {
+  fill: var(--control-mine);
+  opacity: 1;
+}
+.board .cm-chessboard .markers .marker.marker-control-theirs-1,
+.board .cm-chessboard .markers .marker.marker-control-theirs-2,
+.board .cm-chessboard .markers .marker.marker-control-theirs-3 {
+  fill: var(--control-theirs);
+  opacity: 1;
+}
+.board .cm-chessboard .markers .marker.marker-control-mine-1,
+.board .cm-chessboard .markers .marker.marker-control-theirs-1 {
+  fill-opacity: 0.3;
+}
+.board .cm-chessboard .markers .marker.marker-control-mine-2,
+.board .cm-chessboard .markers .marker.marker-control-theirs-2 {
+  fill-opacity: 0.5;
+}
+.board .cm-chessboard .markers .marker.marker-control-mine-3,
+.board .cm-chessboard .markers .marker.marker-control-theirs-3 {
+  fill-opacity: 0.7;
+}
+.board .cm-chessboard .markers .marker.marker-control-tie {
+  fill: var(--control-tie);
+  fill-opacity: 0.5;
+  opacity: 1;
+}
+.board .cm-chessboard .markers .marker.marker-control-ring {
+  fill: none;
+  stroke: var(--control-mark);
+  stroke-width: 6px;
+  opacity: 1;
+}
+.board .cm-chessboard .markers .marker.marker-control-fix {
+  fill: var(--control-light);
+  stroke: var(--control-mark);
+  stroke-width: 2px;
+  opacity: 0.95;
+}
+.board .cm-chessboard .markers .marker.marker-safe {
+  fill: var(--accent);
+  stroke: var(--control-mark);
+  stroke-width: 1px;
+  opacity: 0.95;
+}
+.board .cm-chessboard .markers .marker.marker-unsafe {
+  fill: none;
+  stroke: var(--control-mark);
+  stroke-width: 3px;
+  stroke-dasharray: 5 4;
+  opacity: 0.95;
+}
+
+/* the engine's last move (Step 10ax): honey, thinner than a hint's arrow */
+.board .cm-chessboard .arrows .arrow-last .arrow-head {
+  fill: var(--honey);
+}
+.board .cm-chessboard .arrows .arrow-last .arrow-line {
+  stroke: var(--honey);
+  stroke-width: 3px;
+  opacity: 0.9;
+}
+
+/* Show threats (Step 10af): the opponent's arrow in red */
+.board .cm-chessboard .arrows .arrow-threat .arrow-head {
+  fill: var(--bad);
+}
+.board .cm-chessboard .arrows .arrow-threat .arrow-line {
+  stroke: var(--bad);
+  opacity: 0.85;
+}
+
+/* what a sentence of the card means (Step 10bq): who attacks what */
+.board .cm-chessboard .arrows .arrow-point .arrow-head {
+  fill: var(--bad);
+}
+.board .cm-chessboard .arrows .arrow-point .arrow-line {
+  stroke: var(--bad);
+  opacity: 0.9;
+}
+
+/* book moves (Step 10ae): lavender dots */
+.board .cm-chessboard .markers .marker.marker-book {
+  fill: var(--lavender);
+  stroke: var(--on-primary);
+  stroke-width: 1px;
+  opacity: 0.95;
+}
+
+/* the last move of a live game (Step 10ag): honey */
+.board .cm-chessboard .markers .marker.marker-last {
+  fill: var(--honey);
+  fill-opacity: 0.5;
+  opacity: 1;
+}
+
+/* the move map (Step 10d): a dot where a piece can go, a ring where it captures, the clicked piece framed */
+.board .cm-chessboard .markers .marker.marker-dot {
+  fill: var(--honey);
+  opacity: 0.85;
+}
+.board .cm-chessboard .markers .marker.marker-circle {
+  stroke: var(--honey);
+  stroke-width: 4px;
+  fill: none;
+  opacity: 0.9;
+}
+.board .cm-chessboard .markers .marker.marker-frame-primary {
+  stroke: var(--on-primary);
+  stroke-width: 4px;
+}
+/* a square a move would reach, filled in the grade that move would get */
+.board .cm-chessboard .markers .marker[class*='marker-target-'] {
+  fill-opacity: 0.7;
+  opacity: 1;
+}
+.board .cm-chessboard .markers .marker.marker-target-brilliant {
+  fill: var(--grade-brilliant);
+}
+.board .cm-chessboard .markers .marker.marker-target-great {
+  fill: var(--grade-great);
+}
+.board .cm-chessboard .markers .marker.marker-target-best {
+  fill: var(--grade-best);
+}
+.board .cm-chessboard .markers .marker.marker-target-excellent {
+  fill: var(--grade-excellent);
+}
+.board .cm-chessboard .markers .marker.marker-target-good {
+  fill: var(--grade-good);
+}
+.board .cm-chessboard .markers .marker.marker-target-book {
+  fill: var(--grade-book);
+}
+.board .cm-chessboard .markers .marker.marker-target-inaccuracy {
+  fill: var(--grade-inaccuracy);
+}
+.board .cm-chessboard .markers .marker.marker-target-mistake {
+  fill: var(--grade-mistake);
+}
+.board .cm-chessboard .markers .marker.marker-target-miss {
+  fill: var(--grade-miss);
+}
+.board .cm-chessboard .markers .marker.marker-target-blunder {
+  fill: var(--grade-blunder);
+}

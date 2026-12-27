@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "active": true,
+    "targets": ["appimage", "deb", "msi"],
+    "createUpdaterArtifacts": true,
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "externalBin": ["binaries/stockfish"],
+    "resources": { "resources/COPYING-stockfish.txt": "licences/COPYING-stockfish.txt", "../../LICENSE": "licences/LICENSE-rookshetra.txt", "../../THIRD_PARTY.md": "licences/THIRD_PARTY.md" },
+    "publisher": "Rudranil Bhowmik",
+    "copyright": "Copyright (C) Rookshetra contributors. GPL-3.0-or-later.",
+    "category": "Game",
+    "shortDescription": "Turn your own chess games into training.",
+    "longDescription": "Import your Lichess and Chess.com games, find your mistakes with Stockfish, and train them as puzzles and spaced-repetition reviews. Works offline.",
+    "license": "GPL-3.0-or-later",
+    "linux": { "deb": { "section": "games", "provides": ["chess-coach"], "conflicts": ["chess-coach"], "replaces": ["chess-coach"] } }
+  }
+}

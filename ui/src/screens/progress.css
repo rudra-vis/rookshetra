@@ -1,0 +1,62 @@
+/* ==== Progress: four answers first, every number behind a button (Step 10ax, from docs/design/step-10ax/src/progress.css) ==== */
+.progress-page{min-height:0}
+/* the numbers view fits the window and scrolls inside it, as in the mockup (Step 10ba) */
+.progress-page.nums{height:100vh;max-height:100vh}
+.pr-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.pr-grid{flex:1;min-height:590px;max-height:860px;display:grid;grid-template-columns:repeat(2,minmax(0,.86fr)) minmax(0,1fr);grid-template-rows:minmax(0,1.75fr) minmax(0,1fr)}
+.pr-grid section{position:relative;min-width:0;padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 -1px 0 var(--line),-1px 0 0 var(--line)}
+.pr-grid h2{font-size:26px;line-height:1.12;font-weight:700}.pr-grid p{margin-top:8px;color:var(--on-quiet-2);text-wrap:pretty}.pr-grid .pr-kick{margin-bottom:8px;font-size:14px;color:var(--on-quiet-2)}
+.pr-grid .pr-better{grid-column:1/3;background:var(--here);color:var(--on-here);box-shadow:none;--on2:color-mix(in srgb,var(--on-here) 74%,var(--here))}.pr-grid .pr-better h2{font-size:28px}.pr-grid .pr-better p,.pr-grid .pr-better .pr-kick{color:var(--on2)}.pr-grid .pr-better p{max-width:80ch;margin-top:4px}
+.pr-grid .pr-costs{grid-column:3;grid-row:1/3;margin:0}
+.pr-better .pr-krow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;width:100%}.pr-better .pr-lsw{flex-wrap:wrap}
+.pr-lsw{background:color-mix(in srgb,var(--on-here) 9%,transparent);padding:3px;gap:2px}.pr-lsw button{padding:5px 11px;font-size:13.5px;color:var(--on-here)}.pr-lsw button[aria-pressed=true]{background:var(--on-here);color:var(--here)}.pr-lsw button:not([aria-pressed=true]):not(.on):hover{color:var(--on-here)}.pr-lsw .choose{border:0;border-radius:9px;background:none;color:var(--on-here);padding:5px 8px 5px 11px;font-size:13.5px}.pr-lsw .choose.on{background:var(--on-here);color:var(--here)}
+.pr-chart{flex:1;min-height:150px;width:100%;margin-top:8px;position:relative}.pr-chart svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+.pr-chart text{font:400 12.5px Archivo,system-ui,sans-serif;fill:var(--on2)}.pr-chart .blab{font-weight:600;fill:var(--on-here)}
+.pr-chart .grid{stroke:color-mix(in srgb,var(--on-here) 14%,transparent)}.pr-chart .shade{fill:var(--on-here);opacity:.07}.pr-chart .band.recent .shade{opacity:.14}
+.pr-chart .avg{stroke:var(--on-here);stroke-width:1.6;stroke-dasharray:6 4;opacity:.8}.pr-chart .line{fill:none;stroke:var(--on-here);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.7}
+.pr-chart .gap line{stroke:var(--on2);stroke-width:1;stroke-dasharray:2 4}.pr-chart .gap path{fill:none;stroke:var(--on2);stroke-width:1.4;stroke-linecap:round}
+.pr-chart .dot{outline:0;cursor:pointer}.pr-chart .dot circle{stroke:var(--on-here);stroke-width:1.2;fill:var(--on2)}.pr-chart .dot.won circle{fill:var(--won)}.pr-chart .dot.drawn circle{fill:var(--drew)}.pr-chart .dot.lost circle{fill:var(--lost)}
+.pr-chart .dot:focus-visible circle{stroke:var(--on-here);stroke-width:3}.pr-chart .hit{cursor:pointer}
+.pr-tip{position:absolute;z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:10px;background:var(--on-here);color:var(--here);font-size:13px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.28)}.pr-tip b{font-size:13.5px}.pr-tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--here)}.pr-tip i.won{background:var(--won)}.pr-tip i.drawn{background:var(--drew)}.pr-tip i.lost{background:var(--lost)}
+.pr-facts{display:flex;flex-wrap:wrap;gap:8px 28px;width:100%;margin-top:10px}.pr-fact{display:flex;flex-direction:column;gap:1px;min-width:0;border:0;background:none;color:inherit;padding:0;text-align:left;font:inherit}button.pr-fact{cursor:pointer}button.pr-fact:hover b,button.pr-fact:focus-visible b{text-decoration:underline;text-underline-offset:3px}.pr-fact span{font-size:12.5px;color:var(--on2)}.pr-fact b{font-size:19px;line-height:1.15}.pr-fact small{font-size:12.5px;color:var(--on2)}
+.pr-thin{margin-top:10px}
+.pr-note{margin-top:6px;font-size:14px}
+.pr-top{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:12px}.pr-top .btn{background:var(--quiet-btn);color:var(--on-quiet);padding:9px 14px}
+.pr-rows{width:calc(100% + 20px);margin:12px -10px 0;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.pr-row{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:7px 10px;width:100%;border:0;border-radius:13px;background:none;color:inherit;text-align:left;padding:10px;text-decoration:none}a.pr-row{cursor:pointer}a.pr-row:hover{background:var(--quiet-btn)}.pr-row b{font-weight:600}.pr-row em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}.pr-row .i{color:var(--on-quiet-2);width:18px;height:18px}
+.pr-row .br{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:none}.pr-row .br i{display:block;height:100%;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--on-quiet) 34%,transparent)}.pr-row.first .br i{background:var(--lost)}
+.pr-seg{flex:none;display:flex;gap:2px;width:100%;height:30px;border-radius:8px;overflow:hidden;margin-top:auto}.pr-seg i{display:block;min-width:4px}.pr-seg .w{background:var(--won)}.pr-seg .d{background:var(--drew)}.pr-seg .l{background:var(--lost)}
+.pr-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;color:var(--on-quiet-2)}.pr-leg span{display:inline-flex;align-items:center;gap:7px}.pr-leg i{width:10px;height:10px;border-radius:3px}.pr-leg .w{background:var(--won)}.pr-leg .d{background:var(--drew)}.pr-leg .l{background:var(--lost)}.pr-leg b{color:var(--on-quiet);font-weight:600}
+.pr-more{color:inherit;font-weight:600;margin-top:13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pr-open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;width:100%;margin-top:auto;align-items:end}.pr-open .mini-board{width:126px;height:auto;border:0;border-radius:9px}.pr-open .btn{background:var(--quiet-btn);color:var(--on-quiet);padding:10px 15px}
+.pr-open p{margin:0 0 12px}
+/* every number (Step 10ba, from the mockup): one row a number, an arrow only for a change beyond luck */
+.pr-nums section>p{font-size:14px;color:var(--on-quiet-2);line-height:1.4;margin-bottom:6px}.pr-nums h2{margin-bottom:1px}
+.nr{display:grid;grid-template-columns:minmax(max-content,1fr) auto;gap:0 12px;padding:6px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.nr b{font-weight:600;font-variant-numeric:tabular-nums;min-width:0;text-align:right}.nr b small{font-weight:400;color:var(--on-quiet-2);font-size:13.5px;margin-left:5px}
+a.nr{grid-template-columns:minmax(max-content,1fr) auto 16px;align-items:start;cursor:pointer}a.nr .i{width:16px;height:16px;margin-top:4px;color:var(--on-quiet-2)}a.nr:hover{background:var(--quiet-btn);box-shadow:-8px 0 0 var(--quiet-btn),8px 0 0 var(--quiet-btn)}
+.arw{position:relative;font-style:normal;font-weight:700;margin-right:5px}.arw.arw-better{color:var(--won)}.arw.arw-worse{color:var(--lost)}.arw.arw-luck{color:var(--on-quiet-2)}.pr-nums>p.pr-arrows{font-size:14px;color:var(--muted);margin:0 0 10px;padding:0 4px}.pr-arrows .arw{margin:0 1px}
+.pr-nums .more-rows{margin-top:10px}
+/* every number: the old lists, in cards */
+.pr-nums{flex:1;min-height:0;overflow:auto;border-radius:18px}.pr-nums>div{columns:3;column-gap:14px}/* inline-block: WebKit carries the room under a card over to the top of the next column (B-329) */
+.pr-nums section{display:inline-block;width:100%;vertical-align:top;break-inside:avoid;background:var(--quiet);color:var(--on-quiet);border-radius:18px;padding:15px 18px 14px;margin-bottom:14px}.pr-nums h2{font-size:17px;line-height:1.3;margin-bottom:4px}.pr-nums .help{color:var(--on-quiet-2)}
+@media (max-width:980px){.pr-grid{grid-template-columns:1fr 1fr;grid-template-rows:380px 290px auto;max-height:none;flex:none}.pr-grid .pr-costs{grid-column:1/-1;grid-row:3}.pr-rows{justify-content:flex-start}.pr-nums>div{columns:2}}
+@media (max-width:760px){.pr-grid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:auto}.pr-grid .pr-costs{grid-row:auto}.progress-page .topline,.progress-page .topline .l{gap:10px}.progress-page .topline .l{flex-wrap:wrap}.pr-grid .pr-better{grid-column:1;min-height:380px}.pr-grid section{padding:18px}.pr-seg{margin-top:18px}.pr-open{margin-top:16px}.pr-nums>div{columns:1}.pr-grid h2{font-size:23px}.pr-grid .pr-better h2{font-size:28px}}
+
+/* the pile switch of All the numbers (Step 10bb) */
+.pr-nums .nhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pr-wsw button{padding:4px 10px;font-size:13.5px}.pr-wsw button:disabled{opacity:.45;cursor:not-allowed}
+.pr-nums .pr-wneed{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--on-quiet-2);margin:2px 0 6px}.pr-nums .pr-wneed .btn{padding:4px 10px;font-size:13px}
+
+/* the answers page is as tall as the window (Step 10bb), so the chart takes what the cards leave; the numbers view does the same */
+@media (min-width:981px){.progress-page:not(.nums){height:100vh;max-height:100vh}}
+.pr-grid .pr-better .pr-head{display:flex;align-items:baseline;gap:6px 28px;width:100%;flex-wrap:wrap}.pr-grid .pr-better .pr-head p{flex:1 1 300px;margin-top:0;max-width:62ch}
+.pr-facts{margin-top:8px}.pr-fact b{font-size:17px}
+/* B-261: three facts share the card's width, their small print wraps inside them, so a long one never drops under the others and out of the card */
+@media (min-width:761px){.pr-facts{flex-wrap:nowrap;gap:8px 20px}.pr-facts .pr-fact{flex:0 1 auto}}
+/* Step 10bi: the speed choice shares the top row; in a narrower window the chips are set closer so it stays one row */
+@media (min-width:761px) and (max-width:1200px){.progress-page .topline .l{gap:10px}.progress-page .topline .pair button{padding:7px 9px}}
+/* and in a short window the lower cards are set closer, so their last line stays inside */
+@media (min-width:981px) and (max-height:830px){.pr-grid{min-height:560px}.pr-grid section{padding:15px 20px}.pr-grid .pr-wins h2,.pr-grid .pr-opening h2{font-size:21px}.pr-open .mini-board{width:96px}.pr-seg{height:20px}.pr-leg{margin-top:6px}.pr-more{margin-top:6px}.pr-grid .pr-wins p{margin-top:4px}.pr-grid .pr-wins .pr-kick{margin-bottom:4px}.pr-row{padding-block:7px}}
+/* the list of mistakes scrolls inside its card, so the sentence under it is always in view */
+@media (min-width:981px){.pr-grid .pr-costs{min-height:0}.pr-grid .pr-costs .pr-rows{min-height:0;overflow-y:auto;justify-content:safe space-between}.pr-grid .pr-costs>.pr-note{flex:none}}
+/* on a phone the speed chips take a second line rather than push the page sideways */
+@media (max-width:760px){.progress-page .topline .pair{flex-wrap:wrap}.progress-page .topline .pair button{padding:7px 11px}}

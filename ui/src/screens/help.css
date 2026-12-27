@@ -1,0 +1,31 @@
+/* "How to read the card" (Step 10br), from its approved pictures: a window over the whole app, an example with
+   numbered parts, and the signs. The example's numbers are drawn here, so the card itself knows nothing of them. */
+.help-veil{position:fixed;inset:0;z-index:60;background:rgb(10 8 6/.66)}
+.card-help{position:fixed;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(1270px,100vw - 32px);max-height:min(940px,100vh - 32px);display:flex;flex-direction:column;background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 80px rgb(0 0 0/.6);overflow:hidden;container:help/inline-size;outline:none}
+.card-help>header{flex:none;display:flex;align-items:center;gap:10px 18px;padding:15px 16px 13px 26px;border-bottom:1px solid var(--line)}.card-help>header h2{margin:0;font-size:26px;font-weight:700}.card-help>header .gap{flex:1}
+.help-body{flex:0 1 auto;min-height:0;overflow:auto}
+.card-help>footer{flex:none;display:flex;align-items:center;gap:14px;padding:12px 18px 16px 26px;color:var(--muted);font-size:14px}.card-help>footer span{flex:1}.card-help .btn.main{background:var(--here);color:var(--on-here);padding:9px 20px}
+.help-n{display:inline-grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;background:#f0cf4a;color:#231b15;box-shadow:0 0 0 2px #231b15;font:700 13px/1 Archivo,system-ui,sans-serif;font-variation-settings:normal}
+/* the example */
+.help-cols{display:grid;grid-template-columns:428px 356px minmax(0,1fr);gap:24px;padding:20px 26px 8px}
+.card-help .cap{margin:0 0 11px;color:var(--muted);font-size:14.5px;line-height:1.4;max-width:none}
+.help-board{--b:396px;position:relative;display:flex;gap:6px;height:var(--b)}.help-board .bar2{height:var(--b)}
+.help-board>.help-n{position:absolute;z-index:4}.help-board>.on-bar{left:2.5px;top:30px}.help-board>.on-board{left:calc(32px + var(--b)*.79 - 10px);top:calc(var(--b)*.625 + 3px)}
+.help-card .say{position:relative;inset:auto;container-type:normal;min-height:560px;border-radius:18px;overflow:hidden}.help-card .say .in.rv-card{position:relative;inset:auto;height:auto;overflow:visible;background:none;padding:15px 18px 16px}
+.help-card .say .in>h2{font-size:30px}.help-card .card-numbers span{display:none}
+.help-card .say .k-top::before,.help-card h2::after,.help-card .card-situation::before,.help-card .rc-p.card-main::before,.help-card .rc-box p::before,.help-card .trap .rc-p::before{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#f0cf4a;color:#231b15;box-shadow:0 0 0 2px #231b15;font:700 13px/1 Archivo,system-ui,sans-serif;letter-spacing:0;font-variation-settings:normal;margin-right:7px;vertical-align:2px}
+.help-card .say .k-top::before{content:"1";position:static;z-index:auto;margin-right:0}.help-card h2::after{content:"2";margin:0 0 0 10px;vertical-align:4px}
+.help-card .card-situation::before{content:"3"}.help-card .rc-p.card-main::before{content:"4"}.help-card .rc-box p::before{content:"5"}.help-card .trap .rc-p::before{content:"6"}
+.help-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start}.help-list li{display:grid;grid-template-columns:21px minmax(0,1fr);gap:0 13px}.help-list b{font-size:15.5px;font-weight:600;line-height:21px}.help-list span{grid-column:2;color:var(--muted);font-size:14px;line-height:1.42}
+/* the signs */
+.help-three{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:34px;padding:20px 26px 14px}.help-three h3{margin:0 0 9px;font-size:16px;font-weight:600}
+.help-three ul{list-style:none;margin:0;padding:0}.help-three li{display:grid;gap:0 13px;align-items:center;margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35}.help-three .gr{grid-template-columns:24px 88px minmax(0,1fr)}.help-three .kv{grid-template-columns:86px minmax(0,1fr)}.help-three li span:last-child{color:var(--muted)}.help-three b{font-weight:600;white-space:pre}
+.help-three p{margin:12px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45;max-width:none}
+/* a smaller window: the board over its card, the list beside them; then one under the other */
+@container help (max-width:1180px){
+  .help-cols{grid-template-columns:428px minmax(0,1fr);grid-template-rows:auto 1fr}.help-list{grid-column:2;grid-row:1/3}.help-card .say{min-height:0}.help-three{gap:24px}
+}
+@container help (max-width:860px){
+  .help-cols,.help-three{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.help-list{grid-column:auto;grid-row:auto}.help-board{--b:min(396px,100cqw - 84px)}
+}
+@container help (max-width:560px){.card-help>header{flex-wrap:wrap;padding-left:18px}.card-help>header .gap{display:none}.card-help>header h2{order:-2;flex:1;font-size:20px}.card-help>header .ic{order:-1}.help-cols,.help-three{padding-inline:18px}.card-help>footer{padding-left:18px}}

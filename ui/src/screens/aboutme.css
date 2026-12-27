@@ -1,0 +1,10 @@
+/* The card "About me" (Step 10bu): the plate of the website, in Settings and on About. The words keep clear of the king. */
+.sets .ame,.acol .ame{position:relative;overflow:hidden;container-type:inline-size;border-radius:22px;padding:0;background:var(--here);color:var(--on-here);--fill:var(--paper)}
+.ame .amein{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;min-height:100%;padding:22px 26px 24px}
+.sets .ame h2,.acol .ame h2{margin:0 0 2px;font-size:30px;line-height:1.05;font-weight:800;font-stretch:112%}
+.ame p{margin:0;font-size:16px;line-height:1.45;max-width:min(46ch,100% - 128px)}
+.ame .ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;max-width:calc(100% - 128px)}
+.ame .ways a{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;padding:9px 15px;border-radius:12px;background:var(--on-here);color:var(--here);font-size:15px;font-weight:700;text-decoration:none;transition:transform .15s}
+.ame .ways a:hover{transform:translateY(-1px)}
+.ame .art{right:-14px;bottom:-30px;height:164px}
+@container (max-width:430px){.ame .amein{padding-bottom:112px}.ame p,.ame .ways{max-width:none}.ame .art{height:132px;right:-6px;bottom:-24px}}

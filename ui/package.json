@@ -1,0 +1,51 @@
+{
+  "name": "@rookshetra/ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Rookshetra's screens: one library of React screens used by the desktop app and, later, the website.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:fake": "VITE_CLIENT=fake vite build --outDir dist-fake",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "bundle": "node scripts/bundle-size.ts",
+    "e2e": "pnpm build:fake && playwright test",
+    "e2e:desktop": "node e2e-desktop/run.ts",
+    "sweep": "pnpm build:fake && node scripts/sweep.ts"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.12.4",
+    "cm-chessboard": "^8.15.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.10",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0",
+    "webdriverio": "^10.2.0"
+  }
+}

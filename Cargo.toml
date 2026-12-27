@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+members = ["crates/coach-core", "crates/coach-adapters", "crates/coach-cli", "crates/coach-desktop", "crates/coach-api", "xtask"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.91"
+
+[workspace.dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+time = { version = "0.3", features = ["serde"] }
+toml = "0.9"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "migrate", "macros"] }
+directories = "6"
+indicatif = { version = "0.18", default-features = false }
+tempfile = "3"
+assert_cmd = "2"
+predicates = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# lints are declared once here and every crate opts in with `lints.workspace = true`
+unwrap_used = "deny"
+expect_used = "deny"
+
+# Smaller dev/test builds: target/ had grown to 55 GB, about 90% of one test binary was debug info.
+[profile.dev]
+debug = "line-tables-only"   # keep file:line in panics and backtraces, drop variable-level info
+
+[profile.dev.package."*"]
+debug = false                # no debug info for third-party libraries

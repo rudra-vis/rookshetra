@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rookshetra: engineering drawings</title>
+<meta name="description" content="{{count}} drawings of how the app is built: the whole, the parts, what happens step by step, the play engine, strength and safety.">
+<link rel="icon" href="logo.svg">
+<script>
+  // the look chosen last time, set before anything is drawn
+  try { document.documentElement.dataset.theme = localStorage.getItem('look') || 'navy'; } catch {}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the first sheet</a>
+
+<header class="top">
+  <div>
+    <a class="brand" href="#"><img data-brand="logo" src="logo.svg" alt=""><span data-brand="name">Rookshetra</span></a>
+    <span class="looks" role="group" aria-label="Colours of this page">
+      <button type="button" data-look="navy" aria-pressed="true">Navy</button>
+      <button type="button" data-look="light" aria-pressed="false">Light</button>
+      <button type="button" data-look="dark" aria-pressed="false">Dark</button>
+    </span>
+  </div>
+  <nav class="ruler" aria-label="Sheets">{{ruler}}</nav>
+</header>
+
+<main>
+<section class="cover">
+  <h1>Engineering drawings</h1>
+  <p class="lead">How <span data-brand="name">Rookshetra</span> is built, on {{count}} sheets: first the whole, then the parts, then what happens step by step. For anyone who wants to read, change or extend the code.</p>
+  <p class="quiet">New here? Read sheets 1, 2, 4, 5 and 6 first, marked in the list below. They are enough to find your way in the code. The others are for the day you need them.</p>
+  <p class="quiet">The sheets show version {{version}}, read from the code on {{date}}. Each one lists the files it was checked against.</p>
+  <p class="quiet">The numbered marks on a drawing are its notes. Point at one or click it to read the note. All of them are also listed under the drawing, where <code>3&nbsp;·&nbsp;C5</code> means: note 3, in row C, column 5.</p>
+  <p class="quiet">Solid box: our code. Dashed box: made by others. Solid arrow: asks or uses. Dashed arrow: answers or tells. The coloured line, thick on paper, is the main path of a sheet.</p>
+  <div class="list">
+{{list}}
+  </div>
+</section>
+
+{{sheets}}
+</main>
+
+<footer>
+  <p>The long lists (commands, tables, screens, modules) are read from the code by <code>source/facts.mjs</code>. <code>source/build.mjs</code> draws the sheets and writes this page. On paper, one sheet fills one A3 page.</p>
+  <p>Free software, GPL-3.0-or-later. Typeface of the drawings: Archivo (OFL 1.1).</p>
+</footer>
+
+<script src="brand.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

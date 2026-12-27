@@ -1,0 +1,146 @@
+
+/* ==== Play (Step 10ax): the page before a game, and the board page. Ported from docs/design/step-10ax/src/play.css ==== */
+.psetup{padding:16px 24px 22px}
+.psetup h1{font-size:28px;line-height:1.15;font-weight:700;color:var(--text)}
+.saved{color:var(--text)}.saved:empty{display:none}.saved button{border:0;background:none;padding:0;color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* four opponents, one picked */
+.foes{flex:1;min-height:300px;max-height:780px;display:grid;grid-template-columns:repeat(4,1fr);border-radius:22px;overflow:hidden;background:var(--quiet)}
+.foe{position:relative;container-type:size;overflow:hidden;color:var(--on-quiet);--fill:var(--rose);transition:background-color .3s,color .3s}
+.foe+.foe{box-shadow:inset 1px 0 0 var(--line)}
+.foe .in{display:block;padding:24px 22px;height:100%}
+.foe h2{font-size:clamp(25px,13.5cqw,40px);line-height:1.1;font-weight:700}
+.foe h2 button{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+.foe h2 button::after{content:"";position:absolute;inset:0}
+.foe h2 button:focus-visible{outline:0}.foe h2 button:focus-visible::after{outline:3px solid var(--honey);outline-offset:-6px;border-radius:16px}
+.foe p{margin-top:8px;color:var(--on-quiet-2);max-width:24ch}
+.foe:not(.on):hover{background:color-mix(in srgb,var(--quiet-btn) 60%,var(--quiet))}
+.foe.on{background:var(--rose);color:var(--ink);--fill:var(--paper);box-shadow:none}.foe.on+.foe{box-shadow:none}
+.foe.on p{color:var(--ink2)}
+.foe .art{right:-4cqw;bottom:-8cqh;width:min(100cqw,50cqh);height:auto}
+.foe:hover .art{transform:translateY(-8px)}
+.own{position:relative;z-index:1;margin-top:14px;display:none}.foe.on .own{display:block}
+.rate output{display:block;font-size:34px;font-weight:700;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
+.rate input{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:6px 0 0;background:none;cursor:pointer}
+.rate input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgb(35 27 21/.28)}
+.rate input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--ink);border:0}
+
+/* everything else about the game, in one block: the game, and how much help */
+.setbar{position:relative;margin-top:14px;padding:9px;border-radius:20px;background:var(--quiet);color:var(--on-quiet)}
+.setrow{display:flex;align-items:stretch;gap:4px}.setrow+.setrow{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);align-items:center;gap:14px}
+.plays{margin:0 12px;font-size:14px;line-height:1.25;color:var(--on-quiet-2)}.plays+.setrow{margin-top:5px;padding-top:7px;border-top:1px solid var(--line);align-items:center;gap:14px}
+.setbar small{display:block;font-size:13px;line-height:1.3;color:var(--on-quiet-2)}
+.setbar b{display:block;font-size:17px;line-height:1.35;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sides{display:flex;align-items:center;gap:8px;padding:4px 18px 4px 13px}
+.sides>span{min-width:76px}
+.man{position:relative;width:48px;height:48px;border:0;border-radius:11px;overflow:hidden;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.man svg{position:absolute;inset:3px;width:42px;height:42px}
+.man.w{background:var(--sqb)}.man.b{background:var(--sqw)}
+.man.r{background:linear-gradient(135deg,var(--sqb) 50%,var(--sqw) 50%)}
+.man.r svg:first-child{clip-path:polygon(0 0,100% 0,0 100%)}.man.r svg:last-child{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.man[aria-pressed=true]{outline:3px solid var(--rose);outline-offset:2px}
+:root[data-theme=light] .man[aria-pressed=true]{outline-color:#a8587b}
+.man:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.opt{flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;text-align:left;border:0;background:none;border-radius:12px;padding:6px 12px 6px 15px;cursor:pointer;color:inherit;transition:background-color .15s}
+.opt .i{color:var(--on-quiet-2)}
+.opt:hover,.opt[aria-expanded=true]{background:var(--quiet-btn)}
+.btn.start{flex:none;background:var(--rose);color:var(--ink);font-size:17px;padding:0 30px;border-radius:13px;min-height:58px}
+.times{display:grid;grid-template-columns:78px 1fr;gap:6px 8px;align-items:center;padding:4px 12px 8px}
+.times>span{color:var(--muted);font-size:14px}.times>div{display:flex;flex-wrap:wrap;gap:6px}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 8px 10px}.big3 .t1{padding:11px 6px;font-size:16px;border-radius:12px}
+
+/* ==== Play: the board page ==== */
+/* the card follows the assist level: the same rose in four tones, and other things on it */
+.say[data-level=coach]{--card:#dcb0c1;--t2:#54463b}
+.say[data-level=light]{--card:#cd9bae;--t2:#443830}
+.say[data-level=none]{--card:var(--quiet);--t1:var(--on-quiet);--t2:var(--on-quiet-2);--fill:var(--rose)}
+.say[data-level=none] .btn{background:var(--rose);color:var(--ink)}.say[data-level=none] .btn.alt{background:var(--quiet-btn);color:var(--on-quiet)}.say[data-level=none] .k-chip{border-color:var(--on-quiet-2);background:none;color:var(--on-quiet)}.say[data-level=none] .k-chip:hover{background:var(--quiet-btn)}
+/* the moves of the opening you practise */
+.book{margin:14px 0 0;padding:7px;list-style:none;border-radius:14px;background:rgb(255 250 242/.5);color:#231b15;display:grid;gap:2px}
+.book li{display:grid;grid-template-columns:30px 1fr 1fr;align-items:center;gap:4px}.book li>span{font-size:14px;color:#5d4f43;text-align:center}
+.book b{display:flex;align-items:center;gap:6px;font-weight:600;font-size:16px;line-height:1;padding:8px 10px;border-radius:9px}
+.book b .i{width:15px;height:15px;stroke-width:3;color:#2f7d4b}.book b.later{color:#5d4f43;font-weight:400}.book b.now{background:#231b15;color:#fffaf2;opacity:1}
+/* the engine's pace, switched at any moment */
+.pace{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:auto;height:34px;padding:0 13px 0 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.pace .i{width:17px;height:17px}
+.pace:hover{color:var(--text);border-color:var(--muted)}.pace+.clk{margin-left:0}
+/* Assist: the level, and what it switches on */
+.lv{flex:none;padding-left:13px}.lv small{margin-bottom:3px}.lv .pair{background:none;padding:0;gap:2px}.lv .pair button{padding:6px 11px}.lv .pair button[aria-pressed=true]{background:var(--c);color:var(--ct,var(--ink))}
+.helps{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.help1{position:relative;display:grid;justify-items:center;gap:4px;border:0;border-radius:12px;background:color-mix(in srgb,var(--rose) 24%,transparent);color:var(--on-quiet);font-size:12px;font-weight:600;line-height:1.25;padding:8px 2px 7px;cursor:pointer;white-space:nowrap;transition:background-color .2s,opacity .2s}.help1 .i{width:22px;height:22px}
+:root[data-theme=light] .help1{background:color-mix(in srgb,var(--rose) 62%,transparent)}
+.help1[aria-pressed=false],:root[data-theme=light] .help1[aria-pressed=false]{background:none;color:var(--on-quiet-2);font-weight:400}.help1[aria-pressed=false] .i{opacity:.5}.help1:hover{box-shadow:inset 0 0 0 1.500px var(--on-quiet-2)}
+.bub{position:absolute;z-index:5;bottom:calc(100% + 9px);left:50%;translate:-50% 0;width:max-content;max-width:210px;white-space:normal;text-align:left;background:var(--text);color:var(--page);font-size:14px;font-weight:400;line-height:1.35;padding:8px 12px;border-radius:10px;opacity:0;visibility:hidden;transition:opacity .12s;pointer-events:none}.help1:hover .bub,.help1:focus-visible .bub{opacity:1;visibility:visible}.help1:nth-last-child(-n+2) .bub{left:auto;right:0;translate:0 0}
+.pop .lv{padding:4px 6px 0}.pop .lv small{display:none}.pop .lv .pair{display:grid;grid-template-columns:repeat(5,1fr)}.pop .lv .pair button{padding:8px 4px}.pop .helps{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);padding:8px 6px 4px;color:var(--text)}.pop .help1{color:var(--text)}.pop p.say1{min-height:0}
+/* Play from here: the position, and nothing to choose about it */
+.strip.start{padding:12px 14px 12px 12px;gap:20px}.strip .mini{width:104px;flex:none}.strip.start h2{font-size:20px}
+@media (max-width:980px){
+  .foes{flex:none;grid-template-columns:1fr 1fr;grid-auto-rows:286px;max-height:none}.foe:nth-child(3){box-shadow:inset 0 1px 0 var(--line)}.foe:nth-child(4){box-shadow:inset 1px 1px 0 var(--line)}.foe.on{box-shadow:none}
+  .setrow{flex-wrap:wrap}.sides{flex:1 1 100%}.opt{flex:1 1 30%}.btn.start{flex:1 1 100%}.setrow .helps{flex:1 1 100%;grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:760px){
+  .psetup{padding:14px 14px 18px}.foes{grid-auto-rows:250px}.foe .in{padding:18px 15px}.foe p{font-size:14px}.k-chip{font-size:12.500px;padding:5px 7px 5px 10px;gap:3px}
+  .lv{padding:0}.lv .pair button{padding:6px 9px;font-size:14px}.pace{font-size:12.500px;padding:0 10px 0 8px}.bub{display:none}
+}
+/* your score against each opponent */
+.foe .rec{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:10px;max-width:none;font-size:13px;line-height:1.35}
+.foe .rec span{display:inline-flex;align-items:center;gap:6px}.foe .rec b{color:var(--on-quiet);font-weight:700}
+.foe .rec i{width:9px;height:9px;border-radius:3px}.foe .rec .w{background:var(--won)}.foe .rec .l{background:var(--lost)}
+.foe .rec .d{background:var(--drew);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on-quiet) 30%,transparent)}
+.foe p.rec2{margin-top:1px;max-width:none;font-size:12.500px;line-height:1.35}
+.foe .rec+.rec2+.own{margin-top:10px}
+.foe.on .rec b{color:var(--ink)}
+
+/* ---- what the real app adds to the mockup ---- */
+.psetup{flex:1;display:flex;flex-direction:column;min-height:0}
+.psetup .foes{flex:1 1 300px}
+.psetup .topline .saved{margin:0}
+.foe h2 button[aria-pressed=false]:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.foe .rate output{color:var(--ink)}
+.foe .own .note1{color:var(--ink2);margin-top:8px;font-size:13px;line-height:1.35}
+.foe .own progress{width:100%;height:8px;accent-color:var(--ink)}
+.held{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:30px 34px;border-radius:22px;background:var(--quiet);color:var(--on-quiet);min-height:300px}
+.held h2{font-size:clamp(25px,3vw,36px);line-height:1.15;font-weight:700}.held p{color:var(--on-quiet-2);max-width:56ch}
+.held .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.held .btn{background:var(--rose);color:var(--ink)}.held .btn.alt{background:var(--quiet-btn);color:var(--on-quiet)}
+.strip .why{color:var(--on-quiet-2)}
+.drills1{display:grid;gap:2px}.drills1 .row1{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 12px;border-radius:12px}.drills1 .row1.spoiled{background:color-mix(in srgb,var(--here) 18%,transparent)}.drills1 .row1.spoiled p{color:var(--text)}
+.drills1 .row1 p{padding:0;flex:1;color:var(--muted)}.drills1 .row1 b{display:block;color:var(--text);font-weight:600}
+.pop .opts{display:grid;gap:8px;padding:6px 12px 10px}.pop .opts label{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text)}
+.pop .errors{padding:0 12px 8px}
+.pop .times .own1{grid-column:1/-1}
+.pop .times .own1 input{margin:0 2px}
+.help1[disabled]{cursor:default}
+.k-chip.again{margin-left:8px}
+.say .chosen{display:block;color:var(--t2)}
+.say .failed{margin-top:10px}
+.say .tail{margin-top:12px}
+.bbd .board{max-width:none;width:100%;margin:0}
+.bbd{position:relative}
+.bbd[hidden]{display:none}
+.who .pace[aria-pressed=true]{color:var(--text);border-color:var(--muted)}
+.who .st.think{color:var(--rose)}
+.who .clk.think{background:var(--rose);color:var(--ink)}
+.drilltask{margin-top:6px}
+
+/* the board page inside the flush main: it takes the height, the board sizes to it (Step 10ax) */
+main:has(.bp)>.bp{flex:1;min-height:0}
+.who .clk.low{color:var(--lost)}
+
+/* ==== Step 10bs: the card of an endgame drill ==== */
+.say .in:has(>.drill-goal)>.k-top{font-size:clamp(14px,4.4cqw,16px)}
+.say .drill-goal{font-size:clamp(26px,9.5cqw,42px)}
+.say .in:has(>.drill-goal)>p{margin-bottom:0;max-width:none}
+/* why a piece cannot move is said at None help too, on the card's quiet ground */
+.say[data-level=none] .tell{background:color-mix(in srgb,var(--on-quiet) 10%,var(--quiet));color:var(--on-quiet)}
+/* a shadow at the edge that has more behind it, as on the review's card */
+.say .in:has(>.drill-goal){background:linear-gradient(var(--card) 40%,transparent) top/100% 26px no-repeat local,linear-gradient(transparent,var(--card) 60%) bottom/100% 26px no-repeat local,linear-gradient(rgb(35 27 21/.2),transparent) top/100% 10px no-repeat scroll,linear-gradient(transparent,rgb(35 27 21/.2)) bottom/100% 10px no-repeat scroll}
+.deck.plain .stage:has(.drill-goal){flex-basis:clamp(236px,57%,400px)}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:step}
+.plan li{counter-increment:step;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;line-height:1.4}
+.plan li::before{content:counter(step);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700}
+.say .slip{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--paper)}
+.say .slip p{margin:0;color:inherit;font-size:15px;line-height:1.4;max-width:none}
+.say .slip .btn{margin-top:10px;background:var(--rose);color:var(--ink);padding:8px 14px}
+.slip .shows:hover,.slip .shows:focus-visible{background:rgb(255 250 242/.16)}
+.lastm h3{display:flex;align-items:center;gap:8px;color:var(--t1)}
+.say .lastm p{margin:0;font-size:15px;line-height:1.4;max-width:none}

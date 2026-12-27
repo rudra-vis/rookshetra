@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rookshetra: the guide</title>
+<meta name="description" content="What every part of the app is for, how to use it, and how well it works, with the numbers.">
+<link rel="icon" href="logo.svg">
+<script>
+  // the look chosen last time, set before anything is drawn
+  try { document.documentElement.dataset.theme = localStorage.getItem('look') || 'navy'; } catch {}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#what">Skip to the guide</a>
+
+<header class="top">
+  <a class="brand" href="#"><img data-brand="logo" src="logo.svg" alt=""><span data-brand="name">Rookshetra</span></a>
+  <div class="looks" role="group" aria-label="Colours of this page">
+    <button type="button" data-look="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-look="light" aria-pressed="false">Light</button>
+    <button type="button" data-look="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<div class="wrap">
+<details class="toc" open>
+  <summary>Chapters</summary>
+  <nav aria-label="Chapters">
+    <b>Start</b>
+    <a href="#what">1. In one minute</a>
+    <a href="#setup">2. Setting up</a>
+    <a href="#today">3. Today</a>
+    <b>Learn from your games</b>
+    <a href="#games">4. Games and search</a>
+    <a href="#review">5. Review</a>
+    <a href="#puzzles">6. Puzzles</a>
+    <a href="#openings">7. Openings</a>
+    <a href="#endgames">8. Endgames</a>
+    <b>Play</b>
+    <a href="#play">9. Playing</a>
+    <a href="#bots">10. How the bots play</a>
+    <b>Look back</b>
+    <a href="#progress">11. Progress</a>
+    <a href="#trust">12. Can I trust it?</a>
+    <a href="#data">13. Your data</a>
+    <a href="#words">14. Words explained</a>
+  </nav>
+</details>
+
+<main>
+
+<section class="hero">
+  <h1>Get better at chess with your own games</h1>
+  <p><span data-brand="name">Rookshetra</span> is a free program for Linux and Windows. It reads the games you played online, shows in plain words where they went wrong, and turns the mistakes into training. Its bots move like the people you really play.</p>
+  <p class="quiet">This guide explains every part: what it is for, how to use it, and how well it works. Where something was measured, you see the number. Where nothing was measured, it says so.</p>
+  <figure>
+    <div class="scr">
+      <div class="card t-games">
+        <span class="hd">It explains your games</span>
+        <div class="bd" data-fen="rn2k2r/ppp2pp1/5q1p/2bPp3/6b1/3P1P2/PPP4P/RN1QKBNR w KQkq - 0 8" data-last="c8g4" data-arrows="f6h4" data-badges="g4:mistake" data-label="A position after a mistake: the bishop has just taken on g4. An arrow shows the better move, queen to h4."></div>
+        <p style="margin-top:12px"><b>Mistake.</b> The bishop takes a pawn and lets the king off. The arrow is the better move: three checks in a row.</p>
+      </div>
+      <div class="card t-play">
+        <span class="hd">It plays like your opponents</span>
+        <div class="bd" data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-arrows="d2d4:soft g1f3:soft b1c3:soft e2e4" data-label="The first position of a game, with arrows for the moves a bot chooses from."></div>
+        <p style="margin-top:12px"><b>Not the best move, a human one.</b> The bot draws a move the way people choose: the usual one often, a rare one now and then.</p>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<section class="ch" id="what">
+  <h2><span>1</span>In one minute</h2>
+  <p class="lead">Your games go in. Training made from your own mistakes comes out.</p>
+  <ol class="flow">
+    <li><b>Your games come in</b>It fetches the games you played on Lichess or Chess.com. It needs your name there, never your password.</li>
+    <li><b>Every move is checked</b>A chess engine on your own computer looks at each position.</li>
+    <li><b>Mistakes get a card</b>It says what went wrong and what was better, in plain words.</li>
+    <li><b>You train</b>Your mistakes come back as puzzles until you get them right.</li>
+    <li><b>You play</b>Bots made from your own games move like the people you meet.</li>
+  </ol>
+  <p>It is free software. There is no account to make, and once your games are in, it works without the internet. Your games stay on your computer.</p>
+</section>
+
+<section class="ch" id="setup">
+  <h2><span>2</span>Setting up</h2>
+  <p class="lead">At the end you have your first game explained. You click for a few minutes, then the computer works on its own.</p>
+  <ol>
+    <li><b>Install it.</b> The files are on <a href="https://github.com/rudra-vis/rookshetra/releases/latest">the download page</a>. On Windows open the <span class="type">.msi</span> file. On Linux open the <span class="type">.AppImage</span>, or install the <span class="type">.deb</span> on Debian, Ubuntu and Mint.<br><small class="quiet">Windows may say “Windows protected your PC”, because the app has no paid certificate. Press <span class="b">More info</span>, then <span class="b">Run anyway</span>.</small></li>
+    <li><b>Say where you play.</b> Type your Lichess name, your Chess.com name, or both, and your email address. Those two sites want to know who fetches games. The address goes only to them, and without it the games are not fetched.</li>
+    <li><b>Press <span class="b">Save and import my games</span>.</b> The games come in, newest first.</li>
+    <li><b>Let it work.</b> The engine goes through your newest 100 games by itself. You can use the app meanwhile.</li>
+    <li><b>Open Games and click one that is analysed.</b> You are in the review, which is <a href="#review">chapter&nbsp;5</a>.</li>
+  </ol>
+  <p><b>Done when</b> the start page says how many things there are to train today.</p>
+
+  <section class="qa"><h3>How long it takes</h3><div>
+    <p>About 27 seconds a game on the laptop it was tested on, so roughly 45 minutes for 100 games. A slower computer needs longer.</p>
+  </div></section>
+  <section class="qa"><h3>No games online?</h3><div>
+    <p>You can still play the bots: the ones that come with the app work from the first minute. You can also open a PGN file, the usual file for chess games, with up to 2,000 games. These become <em>study games</em>. You can review them, but they never count in your own numbers.</p>
+  </div></section>
+  <section class="qa"><h3>What you can change</h3><div>
+    <p>Settings has your names, how far ahead the engine looks (16 half-moves unless you change it), how many of your newest games it analyses by itself, dark or light, and the dots for legal moves.</p>
+  </div></section>
+</section>
+
+<section class="ch" id="today">
+  <h2><span>3</span>Today</h2>
+  <p class="lead">One page that decides what to train, so you do not have to.</p>
+  <figure>
+    <div class="scr wide">
+      <div class="quad">
+        <div class="card t-day"><span class="hd">Three things to train today</span><p class="q">Every position comes from your own games. Finish all three and you are done for the day.</p><span class="btn">Start training</span></div>
+        <div class="card plain"><p class="kick">1 Repeat</p><span class="hd">Get 4 old mistakes right</span><p class="quiet">Each one you solve waits longer before it comes back.</p></div>
+        <div class="card plain"><p class="kick">2 New puzzles</p><span class="hd">Spot the threat before you move</span><p class="quiet">Five positions from your own games.</p></div>
+        <div class="card plain"><p class="kick">3 One game</p><span class="hd">See where this game turned</span><p class="quiet">The moment that cost you most.</p></div>
+      </div>
+    </div>
+    <figcaption>The start page has one button and three parts.</figcaption>
+  </figure>
+  <section class="qa"><h3>How to use it</h3><div>
+    <ol>
+      <li>Press <span class="b">Start training</span>. The app walks you through the three parts.</li>
+      <li><b>Repeat:</b> old mistakes, endgames and openings whose day has come.</li>
+      <li><b>New puzzles:</b> five a day, from the weakness that costs you most and has at least five of your own puzzles.</li>
+      <li><b>One game:</b> the biggest slip in your ten newest games that you have not looked at.</li>
+    </ol>
+    <p>You can stop at any point. Everything you answered is saved.</p>
+  </div></section>
+  <section class="qa"><h3>How well it works</h3><div>
+    <p>The page opens in about 0.3 seconds with 1,200 games. The same day always offers the same five puzzles. Whether this training makes you better <em>faster</em> than something else has not been measured.</p>
+  </div></section>
+  <section class="qa"><h3>What it can’t do</h3><div>
+    <p>It only knows your analysed games. With few of them, a part can be empty.</p>
+  </div></section>
+</section>
+
+<section class="ch" id="games">
+  <h2><span>4</span>Games and search</h2>
+  <p class="lead">All your games in one list, and a search that reads normal words.</p>
+  <figure>
+    <div class="scr wide">
+      <div><span class="pill on">My games</span> <span class="pill">Study games</span> <span class="pill">Engine games</span> <span class="pill">Moments</span></div>
+      <div class="card plain" style="padding:12px 16px"><span class="type" style="background:none;padding:0">lost black sicilian last month</span></div>
+      <div class="two">
+        <div class="card plain" style="display:grid;grid-template-columns:104px 1fr;gap:14px"><div class="bd" data-fen="rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5" data-side="black" data-label="A Sicilian position seen from Black’s side"></div><div><b>Lost as Black</b><br><span class="quiet">Sicilian Defense<br>Rapid, 34 moves<br>Accuracy 61%</span></div></div>
+        <div class="card plain" style="display:grid;grid-template-columns:104px 1fr;gap:14px"><div class="bd" data-fen="r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" data-side="black" data-label="Another Sicilian position seen from Black’s side"></div><div><b>Lost as Black</b> ★<br><span class="quiet">Sicilian Defense<br>Blitz, 22 moves<br>Accuracy 58%</span></div></div>
+      </div>
+    </div>
+    <figcaption>Type what you remember of a game. The games here are made up.</figcaption>
+  </figure>
+  <section class="qa"><h3>How to use it</h3><div>
+    <p>After you have played on Lichess or Chess.com, press <span class="b">Fetch new games</span> at the top right, here or on Today. Only games the app does not have yet come in, and the engine starts on them by itself.</p>
+    <p>To find a game, type what you remember of it:</p>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">You type</th><th scope="col">You get</th></tr></thead>
+      <tbody>
+        <tr><td><span class="type">lost black sicilian last month</span></td><td>last month’s lost games as Black in the Sicilian</td></tr>
+        <tr><td><span class="type">blitz rapid</span></td><td>games of either speed</td></tr>
+        <tr><td><span class="type">over 40 moves</span></td><td>long games</td></tr>
+        <tr><td><span class="type">accuracy below 70</span></td><td>games where you played less precisely</td></tr>
+        <tr><td><span class="type">has missed fork</span></td><td>games where you missed a double attack</td></tr>
+        <tr><td><span class="type">starred lost</span></td><td>lost games you gave a star</td></tr>
+      </tbody>
+    </table></div>
+    <p>Words of one kind mean “or”, words of different kinds mean “and”. <span class="b">Filters</span> does the same with boxes to tick. The star under a game keeps it for later.</p>
+    <p><b>Moments</b> searches your moves instead of your games. <span class="type">lost huge castle</span> finds castling moves that cost you a lot in games you lost.</p>
+  </div></section>
+  <section class="qa"><h3>How well it works</h3><div>
+    <p>With 1,200 games a search answers in under a hundredth of a second. A word the search does not know is shown back to you, so a typing mistake never changes the result in silence.</p>
+  </div></section>
+  <section class="qa"><h3>What it can’t do</h3><div>
+    <p>It holds standard chess only. Other kinds, such as Chess960, are left out when your games come in, and so are games of a few moves.</p>
+  </div></section>
+</section>
+
+<section class="ch" id="review">
+  <h2><span>5</span>Review</h2>
+  <p class="lead">Go through a game move by move. Each one gets a card that says how good it was, why, and what was better.</p>
+  <figure>
+    <div class="scr">
+      <div class="bd" data-fen="rn2k2r/ppp2pp1/5q1p/2bPp3/6b1/3P1P2/PPP4P/RN1QKBNR w KQkq - 0 8" data-last="c8g4" data-arrows="f6h4" data-badges="g4:mistake" data-label="The position after 7... Bxg4. The two squares of the move are marked, and an arrow shows the better move, queen to h4."></div>
+      <div class="card t-games">
+        <p class="kick"><span class="n">1</span><i class="gr" data-grade="mistake"></i> 7... Bxg4 · their move</p>
+        <span class="hd">Mistake <span class="n">2</span></span>
+        <p><span class="n">3</span> You were losing, and you still are.<br><b>Your chance to win: 10% → 23%</b></p>
+        <p><span class="n">4</span> <b>Why:</b> Bxg4 lets your king off. Qh4+ gives 3 checks in a row and drives it out to b3.</p>
+        <div class="in"><p><span class="n">5</span> <b>Better:</b> Qh4+. Best play goes on like this:</p>
+          <p><span class="mv">Qh4+</span><span class="mv">Kd2</span><span class="mv">Qg5+</span><span class="mv">Kc3</span><span class="mv">Bd4+</span><span class="mv">Kb3</span></p></div>
+        <p style="margin-top:10px"><span class="n">6</span> <b>Can you take the bishop?</b> No: fxg4 wins it, but then Qf2# gives checkmate.</p>
+      </div>
+    </div>
+    <figcaption>You are White here. Black’s bishop has just taken your pawn on g4. This is a real card from the app.</figcaption>
+  </figure>
+  <ol class="notes">
+    <li><span class="n">1</span><span><b>The move.</b> “7...” is Black’s 7th move. The x means it takes something.</span></li>
+    <li><span class="n">2</span><span><b>The grade.</b> How much the move gave away. <a href="#grades">All ten are explained below.</a></span></li>
+    <li><span class="n">3</span><span><b>Your chance to win,</b> before and after. It is always yours, so here it goes up: their mistake helps you.</span></li>
+    <li><span class="n">4</span><span><b>Why,</b> in one sentence. Point at an underlined one and the board plays it.</span></li>
+    <li><span class="n">5</span><span><b>Better.</b> What the engine would play, and how it goes on. Point at a move to see it.</span></li>
+    <li><span class="n">6</span><span><b>Can you take it?</b> Only there when a piece looks free.</span></li>
+  </ol>
+
+  <section class="qa"><h3>How to use it</h3><div>
+    <ol>
+      <li>Open a game from <span class="b">Games</span>.</li>
+      <li>Step with <kbd>←</kbd> <kbd>→</kbd>, or jump to your next mistake with <kbd>]</kbd>.</li>
+      <li>Read the card. Point at the moves in it to see them on the board.</li>
+      <li>Not sure? Open <span class="b">Explore</span> <kbd>E</kbd>: a second window where you try your own moves and each one gets a grade.</li>
+    </ol>
+    <ul>
+      <li><b>Move map</b> <kbd>M</kbd> colours every square a piece can go to by how good the move is.</li>
+      <li><b>Control</b> <kbd>C</kbd> shows who covers each square, and which of your pieces can be taken.</li>
+      <li><b>Play from here</b> <kbd>P</kbd> starts a game against a bot from this position.</li>
+    </ul>
+  </div></section>
+
+  <h3 id="grades">How a move gets its grade</h3>
+  <p>Most grades come from one question: <b>how much of your chance to win did the move give away?</b></p>
+  <ol class="flow">
+    <li><b>Before the move</b>The engine finds the best move. With it, your chance to win would be 62%.</li>
+    <li><b>After the move</b>It looks again, now at the move you played. Your chance is 48%.</li>
+    <li><b>The difference</b>62 − 48 = 14. The move gave away 14 points, so it is a Mistake.</li>
+  </ol>
+  <figure>
+    <div class="panel" id="points">
+      <h4>Try it: drag the knob</h4>
+      <p>The further to the right, the more the move gave away.</p>
+      <p class="sum">Your chance to win: <b>62% → <span class="after">48%</span></b><span class="lost">14 points given away</span></p>
+      <div class="ruler">
+        <div class="band"></div>
+        <input type="range" min="0" max="30" step="1" value="14" aria-label="Points given away" aria-valuetext="14 points given away: Mistake">
+        <div class="ticks" aria-hidden="true"><span style="--at:0">0</span><span style="--at:2">2</span><span style="--at:5">5</span><span style="--at:10">10</span><span style="--at:20">20</span><span style="--at:30">30</span></div>
+      </div>
+      <ul class="gradelist">
+        <li data-from="0"><i class="gr" data-grade="excellent"></i><b>Excellent</b><span>less than 2 points</span></li>
+        <li data-from="2"><i class="gr" data-grade="good"></i><b>Good</b><span>2 to 5 points</span></li>
+        <li data-from="5"><i class="gr" data-grade="inaccuracy"></i><b>Inaccuracy</b><span>5 to 10 points: a small slip</span></li>
+        <li data-from="10" class="hit"><i class="gr" data-grade="mistake"></i><b>Mistake</b><span>10 to 20 points: a clear error</span></li>
+        <li data-from="20"><i class="gr" data-grade="blunder"></i><b>Blunder</b><span>20 points or more</span></li>
+      </ul>
+    </div>
+    <figcaption>Exactly on a limit the stricter grade counts: 5 points is an Inaccuracy, not Good.</figcaption>
+  </figure>
+  <p>You can check this on every card, because it shows the chance before and after. It is always <em>your</em> chance. So when the other side slips, as in the picture at the top, it goes up: from 10% to 23%. They gave away those 13 points, and that is a Mistake.</p>
+
+  <h3>Five grades ask something else first</h3>
+  <p>Before it counts points, the app goes through these from top to bottom. The first one that fits is the grade.</p>
+  <ul class="gradelist">
+    <li><i class="gr" data-grade="book"></i><b>Book</b><span>All moves so far are a known opening. Nothing else is asked.</span></li>
+    <li><i class="gr" data-grade="brilliant"></i><b>Brilliant</b><span>The engine’s first choice, <b>and a real sacrifice.</b> It offers pieces worth at least 2 pawns more than it takes. You still stand at 50% or better, and the next best move is at least 5 points worse.</span></li>
+    <li><i class="gr" data-grade="great"></i><b>Great</b><span>The engine’s first choice, <b>and the only good one.</b> The next best move is at least 10 points worse. Taking a free piece or taking back does not count, that is Best.</span></li>
+    <li><i class="gr" data-grade="best"></i><b>Best</b><span>The engine’s first choice in every other case.</span></li>
+    <li><i class="gr" data-grade="miss"></i><b>Miss</b><span><b>A chance let go,</b> with nothing of your own lost. The other side had just slipped, a quick checkmate was there, or a piece could be won.</span></li>
+  </ul>
+  <figure>
+    <div class="three">
+      <div class="panel">
+        <h4><i class="gr" data-grade="brilliant"></i>Brilliant</h4>
+        <div class="bd" data-fen="r1b1kb1r/1pqpnppp/p1n1p3/1N6/2B1P3/P1N5/1PP2PPP/R1BQK2R b KQkq - 0 8" data-last="d4b5" data-arrows="a6b5:soft" data-label="White’s knight has gone from d4 to b5, where the pawn on a6 can take it."></div>
+        <p>White’s knight goes where a pawn can take it, and White gets only a pawn back. White’s chance is 84%. With the next best move it would be 54%.</p>
+      </div>
+      <div class="panel">
+        <h4><i class="gr" data-grade="great"></i>Great</h4>
+        <div class="bd" data-fen="5rk1/5ppp/4p3/4N3/8/1P6/4nPPP/2R3K1 w - - 0 29" data-side="black" data-last="c3e2" data-arrows="e2g1 e2c1" data-label="Seen from Black’s side. Black’s knight has gone from c3 to e2 and attacks the king on g1 and the rook on c1."></div>
+        <p>You are Black, and White has just blundered. Your knight attacks the king and the rook at once. Your chance is 95%. With the next best move it would be 50%.</p>
+      </div>
+      <div class="panel">
+        <h4><i class="gr" data-grade="miss"></i>Miss</h4>
+        <div class="bd" data-fen="5rk1/5ppp/4p3/3nN3/8/1P6/5PPP/2R3K1 w - - 0 29" data-side="black" data-last="c3d5" data-arrows="c3e2" data-label="The same position. Black’s knight has gone from c3 to d5 instead. An arrow shows the better move, c3 to e2."></div>
+        <p>The same position, but the knight only runs to safety: 95% → 50%. The points say Blunder. But you lost nothing of your own, you only gave White’s gift back.</p>
+      </div>
+    </div>
+    <figcaption>The positions are from Lichess puzzles, the chances from Stockfish.</figcaption>
+  </figure>
+  <details class="more"><summary>The exact rules for Miss, checkmates and decided games</summary>
+    <ul>
+      <li><b>Miss after a slip.</b> The other side’s last move gave away 10 points or more. Your move gives back at least half of that, and at least 10 points. You end no more than 5 points below where you stood before the slip.</li>
+      <li><b>Miss of a checkmate.</b> You do not play a checkmate in 1. Or you lose one in 2 or 3, or make it at least 3 moves longer. Your chance is still 50% or better.</li>
+      <li><b>Miss of a piece.</b> The best line ends at least 3 points of pieces ahead of yours, your move gives away 10 points or more, and you lose no piece. This counts only while the game is open.</li>
+      <li><b>A forced checkmate.</b> Here the app counts moves. As fast as possible is Best. One move slower is Excellent, or two when the checkmate is 4 moves away or more. A little slower still is Good. If you are the one being mated, holding out as long as possible is Best.</li>
+      <li><b>A long checkmate let go.</b> When it was 4 moves away or more and you lose it, or make it at least 6 moves longer, that is at least an Inaccuracy.</li>
+      <li><b>A decided game.</b> At 90% or more, or 10% or less, the chance hardly moves any more. So the app counts pieces too. Ending 3 points of pieces behind the best line is an Inaccuracy. Ending 5 behind and giving away pieces of your own is a Mistake.</li>
+    </ul>
+    <p>A pawn is 1 point of pieces, a knight or bishop 3, a rook 5, a queen 9.</p>
+  </details>
+
+  <h3 id="change">Can a grade change?</h3>
+  <dl class="ask">
+    <div><dt>When I open the game again?</dt><dd><b>No.</b> The app looks at a game once and keeps the scores. The grades of a review stay the same.</dd></div>
+    <div><dt>In Explore, on the Move map, or while I play a bot?</dt><dd><b>Sometimes.</b> Those are quick looks, 12 half-moves ahead. A review looks 16 ahead, and that can move the score a little. Explore and the cards in a bot game also do not count what the other side did just before, so a Miss can be a Mistake or a Blunder there.</dd></div>
+    <div><dt>When I change “Engine depth” in Settings?</dt><dd><b>Only for games analysed after that.</b> Games that are done keep their grades.</dd></div>
+    <div><dt>After an update of the app?</dt><dd><b>Only if the update changes the rules.</b> Then the app grades your old games again by itself, from the saved scores.</dd></div>
+    <div><dt>When I play the same move in another game?</dt><dd><b>Yes.</b> A grade belongs to a move in one position. Nf3 can be Best in one game and a Blunder in the next.</dd></div>
+  </dl>
+  <p>The engine’s scores also move a little from one look to the next: mostly by less than half a point, now and then by one or two. So read a move close to a limit, say 4.8 points, as something between the two grades.</p>
+
+  <section class="qa"><h3>How well it works</h3><div>
+    <ul class="proof">
+      <li><b>All true</b><span>The cards of 50 games gave 2,162 reasons why another move was better. Separate programs checked every one.</span><i style="--v:100%"></i></li>
+      <li><b>9 out of 10</b><span>moves get the same mark as on Lichess: 3,307 of the 3,692 moves in those games. Most of the others were one step apart. <a href="#differ">Why they differ</a></span><i style="--v:89.6%"></i></li>
+    </ul>
+  </div></section>
+  <section class="qa"><h3>What it can’t do</h3><div>
+    <ul>
+      <li>It sees a draw by repetition only once a position has come back, and it does not count the 50-move rule in its scores.</li>
+      <li>Control counts pieces. It does not see pins, so a pinned piece still counts as a defender.</li>
+      <li>The reasons above were checked against other programs. The other sentences on the cards were checked only by the app’s own tests, not by a strong player.</li>
+    </ul>
+  </div></section>
+</section>
+
+<section class="ch" id="puzzles">
+  <h2><span>6</span>Puzzles</h2>
+  <p class="lead">The positions you got wrong come back, until you get them right.</p>
+  <figure>
+    <div class="scr">
+      <div class="bd" data-fen="r3k2r/ppp2ppp/8/3N4/8/8/PPP2PPP/R3K2R w KQkq - 0 1" data-arrows="d5c7" data-rings="e8 a8" data-label="White’s knight on d5 can take on c7. From there it attacks the king and the rook at once."></div>
+      <div class="card t-puzzles">
+        <span class="hd">Solved</span>
+        <p>Find the best move.</p>
+        <p class="in"><b>Correct. Nxc7+ is the best move.</b> The knight attacks the king and the rook at once.</p>
+        <p class="q">You will see this puzzle again tomorrow.</p>
+        <span class="mv">Fork</span>
+      </div>
+    </div>
+    <figcaption>A puzzle has one clearly best move. This one is a fork: one piece attacks two.</figcaption>
+  </figure>
+  <section class="qa"><h3>What it is for</h3><div>
+    <p>Two kinds of training. <b>Train one mistake</b> uses positions from your own games: a mistake of yours, a win you missed, or a slip of your opponent you could have punished. <b>Train one pattern</b> uses 6,049 puzzles from Lichess, on forks, pins, free pieces, back-rank mates and other checkmates, at three levels.</p>
+  </div></section>
+  <section class="qa"><h3>How to use it</h3><div>
+    <ol>
+      <li>Open <span class="b">Puzzles</span> and press <span class="b">Solve it</span>.</li>
+      <li>Drag the piece, or type the move.</li>
+      <li>Wrong? Try again. The third wrong answer ends the puzzle, and it comes back the next day.</li>
+      <li>Later you may meet the same position with the colours swapped or mirrored, so you learn the idea and not the picture.</li>
+    </ol>
+  </div></section>
+  <figure>
+    <svg class="art" viewBox="0 0 860 84" role="img" aria-label="When a puzzle comes back if you solve it at the first try each time: after 1 day, 6 days, 16 days, 45 days and 131 days.">
+      <g fill="none" stroke="var(--line)" stroke-width="2"><path d="M20 62H840"/></g>
+      <g fill="var(--accent)"><circle cx="20" cy="62" r="7"/><circle cx="96" cy="62" r="7"/><circle cx="216" cy="62" r="7"/><circle cx="376" cy="62" r="7"/><circle cx="586" cy="62" r="7"/><circle cx="832" cy="62" r="7"/></g>
+      <g font-size="15" font-weight="650"><text x="14" y="34">solved</text><text x="96" y="34" text-anchor="middle">1 day</text><text x="216" y="34" text-anchor="middle">6 days</text><text x="376" y="34" text-anchor="middle">16 days</text><text x="586" y="34" text-anchor="middle">45 days</text><text x="846" y="34" text-anchor="end">131 days</text></g>
+    </svg>
+    <svg class="art slim" viewBox="0 0 360 78" role="img" aria-label="When a puzzle comes back if you solve it at the first try each time: after 1 day, 6 days, 16 days, 45 days and 131 days.">
+      <path d="M8 40H350" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <g fill="var(--accent)"><circle cx="8" cy="40" r="5.5"/><circle cx="40" cy="40" r="5.5"/><circle cx="91" cy="40" r="5.5"/><circle cx="158" cy="40" r="5.5"/><circle cx="246" cy="40" r="5.5"/><circle cx="350" cy="40" r="5.5"/></g>
+      <g font-size="14" font-weight="650"><text x="2" y="20" text-anchor="start">solved</text><text x="40" y="68" text-anchor="middle">1 day</text><text x="91" y="20" text-anchor="middle">6 days</text><text x="158" y="68" text-anchor="middle">16 days</text><text x="246" y="20" text-anchor="middle">45 days</text><text x="358" y="68" text-anchor="end">131 days</text></g>
+    </svg>
+    <figcaption>Each wait is counted from the time before, and a failed puzzle starts again at 1 day. What you know waits longer, what you forget comes back soon: this is the way flash cards work.</figcaption>
+  </figure>
+  <section class="qa"><h3>How well it works</h3><div>
+    <ul class="proof">
+      <li><b>All accepted</b><span>We gave the app 1,349 answers to Lichess puzzles that are known to be right. It took every one.</span><i style="--v:100%"></i></li>
+      <li><b>99 out of 100</b><span>When the app calls a puzzle a fork, Lichess nearly always does so too. For pins, free pieces and back-rank mates the two agreed every time.</span><i style="--v:98.8%"></i></li>
+    </ul>
+  </div></section>
+  <section class="qa"><h3>What it can’t do</h3><div>
+    <p>It names a pattern only when it is sure. Many pins and free pieces get no name, though the puzzle itself is fine.</p>
+  </div></section>
+</section>
+
+<section class="ch" id="openings">
+  <h2><span>7</span>Openings</h2>
+  <p class="lead">All 149 openings: how often you will meet each one, what people answer, and a lesson for every one.</p>
+  <figure>
+    <div class="scr">
+      <div class="bd" data-fen="r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4" data-last="e5d4" data-label="The Scotch Game after 3... exd4: Black’s pawn has taken on d4."></div>
+      <div class="card t-openings">
+        <p class="kick">Learn it</p>
+        <span class="hd">Scotch Game</span>
+        <p><b>They took: 3... exd4.</b> 45 of 100 players under 1000 do.</p>
+        <p>Your move. Take the pawn back.</p>
+        <p class="q">Wrong move? It shows you why, and you try again.</p>
+        <p class="in"><b>1 in 52.</b> So often a game between players under 1000 is a Scotch.</p>
+      </div>
+    </div>
+    <figcaption>You learn the answers people really give, not only the ones in books.</figcaption>
+  </figure>
+  <section class="qa"><h3>How to use it</h3><div>
+    <ol>
+      <li>Choose <span class="b">As White</span> or <span class="b">As Black</span>. You see the openings you have played, the one that needs work first. <span class="b">All 149</span> shows every opening, the most common first.</li>
+      <li>Open one to see its idea, what players answer, and how your own games in it went.</li>
+      <li>Press <span class="b">Learn it</span>. First you watch, then you play it with help, then from memory.</li>
+      <li>It comes back on a later day. The better it went, the later.</li>
+    </ol>
+  </div></section>
+  <section class="qa"><h3>How well it works</h3><div>
+    <ul class="proof">
+      <li><b>All the same</b><span>How common is each opening? A second program counted all 149 again.</span><i style="--v:100%"></i></li>
+      <li><b>99 out of 100</b><span>What do people answer? Also counted again, in 1,019 positions. In 1,013 every count was the same, in the other 6 one game made the difference.</span><i style="--v:99.4%"></i></li>
+    </ul>
+    <p style="margin-top:16px">The counts come from 227,737 Lichess games between players rated under 1000 on average, played in November 2026. Bullet games are left out.</p>
+  </div></section>
+  <section class="qa"><h3>What it can’t do</h3><div>
+    <p>An opening seen in fewer than 10 of those games is only called “very rare”: a number from so few would look more exact than it is.</p>
+  </div></section>
+</section>
+
+<section class="ch" id="endgames">
+  <h2><span>8</span>Endgames</h2>
+  <p class="lead">Play your own endings again, against an engine that punishes every slip. A card tells you what to do.</p>
+  <figure>
+    <div class="scr">
+      <div class="bd" data-fen="8/8/8/4k3/8/8/4K3/7R w - - 0 1" data-arrows="e5h5:soft" data-label="White has a king and a rook, Black only a king. White is to move. An arrow from the black king to the edge of the board shows where it has to go."></div>
+      <div class="card t-play">
+        <p class="kick">Endgame drill · Move 1 of 50</p>
+        <span class="hd">You are winning. Finish it.</span>
+        <p><b>What to do</b></p>
+        <ol>
+          <li>Take squares from their king with the rook until it stands on the edge. Bring your king too: a rook cannot mate alone.</li>
+          <li>Before every move, look at each check and each capture. You have enough for a quick win.</li>
+          <li>Bring your king to the middle. With no queens left it is a strong piece.</li>
+        </ol>
+        <p class="in"><b>It counts</b> when you win. A draw or a loss does not count.</p>
+      </div>
+    </div>
+    <figcaption>Point at a step and the board shows it, here the first one. The card says what to do, never which move to play: finding that is the drill.</figcaption>
+  </figure>
+  <section class="qa"><h3>What it is for</h3><div>
+    <p>An ending starts here once six or fewer knights, bishops, rooks and queens are left. The app lists the endings of your own games. Those you spoiled come first.</p>
+  </div></section>
+  <section class="qa"><h3>How to use it</h3><div>
+    <ol>
+      <li>Open <span class="b">Play</span> and look for <span class="b">Endgame drills</span>.</li>
+      <li>Press <span class="b">Play it</span>. The card says which game the ending comes from, what went wrong there, and what to do now. Stockfish answers at full strength.</li>
+      <li>After each move the card says how you stand. Did one move let the win go? It says which, and <span class="b">Try that move again</span> takes you back.</li>
+      <li>Do at least as well as the position deserved, and the drill waits longer before it comes back, like a puzzle. Miss it, and it comes back the next day.</li>
+      <li>For exact answers, download the endgame files in Settings (396 MB, once).</li>
+    </ol>
+  </div></section>
+  <section class="qa"><h3>How well it works</h3><div>
+    <ul class="proof">
+      <li><b>All right</b><span>500 endings with an exact answer, compared with Lichess’s own endgame tables.</span><i style="--v:100%"></i></li>
+      <li><b>99 out of 100</b><span>100 endings with six or seven pieces, where the app can only estimate. One was wrong.</span><i style="--v:99%"></i></li>
+    </ul>
+  </div></section>
+  <section class="qa"><h3>What it can’t do</h3><div>
+    <ul>
+      <li>With more than five pieces the answer is always an estimate. The list of drills says which it is: “tablebase” is exact, “engine estimate” is not. Most endings start with more than five, because pawns and kings count too.</li>
+      <li>What to do is worked out from the pieces on the board by fixed rules. A strong player has not checked it.</li>
+    </ul>
+  </div></section>
+</section>
+
+<section class="ch" id="play">
+  <h2><span>9</span>Playing</h2>
+  <p class="lead">A whole game against a bot, with as much help as you want.</p>
+  <figure>
+    <div class="scr wide">
+      <div class="foes">
+        <div class="card plain"><span class="hd">Easy</span><span class="quiet">Plays like a weaker opponent.</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pc-wp"/></svg></div>
+        <div class="card t-play"><span class="hd">Mid</span><span>Plays like a middle opponent.</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pc-wn"/></svg></div>
+        <div class="card plain"><span class="hd">Best</span><span class="quiet">Plays like a stronger opponent.</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pc-wq"/></svg></div>
+        <div class="card plain"><span class="hd">Stockfish</span><span class="quiet">The chess engine, held to a rating you pick.</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pc-wk"/></svg></div>
+      </div>
+    </div>
+    <figcaption>Three opponents made from real games, and the engine itself.</figcaption>
+  </figure>
+  <section class="qa"><h3>How to use it</h3><div>
+    <ol>
+      <li>Open <span class="b">Play</span> and pick your opponent.</li>
+      <li>Choose your colour, the time, and an opening if you want to practise one.</li>
+      <li>Choose how much help you get (below), then press <span class="b">Start game</span>.</li>
+      <li>At the end, save the game or throw it away. A saved game can be reviewed like any other, and it never counts in your own numbers.</li>
+    </ol>
+    <p>You can close the app in the middle of a game. The clock stops, and the game waits for you.</p>
+    <p>A king in check stands on a red square. <kbd>F11</kbd> fills the whole screen with the app, and brings it back.</p>
+  </div></section>
+  <section class="qa"><h3>How much help</h3><div>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">Help</th><th scope="col">Full</th><th scope="col">Coach</th><th scope="col">Light</th><th scope="col">None</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A card about each of your moves</th><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td><td>no</td></tr>
+        <tr><th scope="row">Threats: what the other side is up to</th><td class="yes">yes</td><td class="yes">yes</td><td>no</td><td>no</td></tr>
+        <tr><th scope="row">Control: who covers each square</th><td class="yes">yes</td><td class="yes">yes</td><td>no</td><td>no</td></tr>
+        <tr><th scope="row">Undo</th><td class="yes">yes</td><td class="yes">yes</td><td>no</td><td>no</td></tr>
+        <tr><th scope="row">Hint: first the piece, then the square</th><td class="yes">yes</td><td>no</td><td>no</td><td>no</td></tr>
+        <tr><th scope="row">Eval bar (who is winning), Move map, Explore</th><td class="yes">yes</td><td>no</td><td>no</td><td>no</td></tr>
+      </tbody>
+    </table></div>
+    <p>With <span class="b">Custom</span> you tick what you want. The choice is fixed at your first move, so you cannot reach for more help in the middle of a hard game.</p>
+  </div></section>
+  <section class="qa"><h3>How well it works</h3><div>
+    <ul class="proof">
+      <li><b>99 out of 100</b><span>We asked Hint about 1,000 Lichess puzzles. It showed the winning move in 989.</span><i style="--v:98.9%"></i></li>
+      <li><b>98 out of 100</b><span>We asked Threats about 1,000 puzzles, seen by the side that is about to lose something. It showed the coming move in 985.</span><i style="--v:98.5%"></i></li>
+    </ul>
+  </div></section>
+  <section class="qa"><h3>What it can’t do</h3><div>
+    <ul>
+      <li>“No threat right now” is not a promise. In 15 of those 1,000 puzzles it missed the coming move.</li>
+      <li>There are no draw offers. A game ends by checkmate, by the draw rules, on time, or when you resign.</li>
+    </ul>
+  </div></section>
+</section>
+
+<section class="ch" id="bots">
+  <h2><span>10</span>How the bots play</h2>
+  <p class="lead">Easy, Mid and Best are not a strong engine made weaker. They copy real choices: the moves your own opponents made, good ones and bad ones.</p>
+
+  <h3>Where a bot comes from</h3>
+  <p>The app takes your last 100 analysed games and sorts them by how well your <em>opponent</em> played. Each bot learns from 60 of them.</p>
+  <figure>
+    <svg class="art" viewBox="0 0 860 236" role="img" aria-label="100 games in a row, from the least to the most accurate opponent. Easy learns from games 1 to 60, Mid from 21 to 80, Best from 41 to 100.">
+      <g fill="var(--people)"><rect x="10.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.30"/><rect x="18.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.31"/><rect x="26.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.31"/><rect x="35.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.32"/><rect x="43.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.33"/><rect x="52.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.34"/><rect x="60.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.34"/><rect x="68.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.35"/><rect x="77.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.36"/><rect x="85.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.36"/><rect x="94.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.37"/><rect x="102.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.38"/><rect x="110.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.38"/><rect x="119.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.39"/><rect x="127.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.40"/><rect x="136.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.41"/><rect x="144.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.41"/><rect x="152.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.42"/><rect x="161.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.43"/><rect x="169.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.43"/><rect x="178.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.44"/><rect x="186.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.45"/><rect x="194.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.46"/><rect x="203.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.46"/><rect x="211.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.47"/><rect x="220.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.48"/><rect x="228.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.48"/><rect x="236.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.49"/><rect x="245.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.50"/><rect x="253.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.51"/><rect x="262.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.51"/><rect x="270.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.52"/><rect x="278.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.53"/><rect x="287.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.53"/><rect x="295.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.54"/><rect x="304.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.55"/><rect x="312.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.55"/><rect x="320.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.56"/><rect x="329.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.57"/><rect x="337.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.58"/><rect x="346.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.58"/><rect x="354.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.59"/><rect x="362.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.60"/><rect x="371.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.60"/><rect x="379.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.61"/><rect x="388.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.62"/><rect x="396.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.63"/><rect x="404.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.63"/><rect x="413.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.64"/><rect x="421.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.65"/><rect x="430.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.65"/><rect x="438.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.66"/><rect x="446.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.67"/><rect x="455.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.67"/><rect x="463.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.68"/><rect x="472.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.69"/><rect x="480.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.70"/><rect x="488.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.70"/><rect x="497.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.71"/><rect x="505.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.72"/><rect x="514.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.72"/><rect x="522.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.73"/><rect x="530.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.74"/><rect x="539.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.75"/><rect x="547.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.75"/><rect x="556.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.76"/><rect x="564.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.77"/><rect x="572.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.77"/><rect x="581.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.78"/><rect x="589.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.79"/><rect x="598.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.79"/><rect x="606.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.80"/><rect x="614.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.81"/><rect x="623.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.82"/><rect x="631.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.82"/><rect x="640.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.83"/><rect x="648.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.84"/><rect x="656.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.84"/><rect x="665.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.85"/><rect x="673.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.86"/><rect x="682.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.87"/><rect x="690.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.87"/><rect x="698.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.88"/><rect x="707.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.89"/><rect x="715.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.89"/><rect x="724.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.90"/><rect x="732.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.91"/><rect x="740.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.92"/><rect x="749.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.92"/><rect x="757.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.93"/><rect x="766.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.94"/><rect x="774.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.94"/><rect x="782.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.95"/><rect x="791.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.96"/><rect x="799.6" y="34" width="5" height="52" rx="1.5" fill-opacity="0.96"/><rect x="808.0" y="34" width="5" height="52" rx="1.5" fill-opacity="0.97"/><rect x="816.4" y="34" width="5" height="52" rx="1.5" fill-opacity="0.98"/><rect x="824.8" y="34" width="5" height="52" rx="1.5" fill-opacity="0.99"/><rect x="833.2" y="34" width="5" height="52" rx="1.5" fill-opacity="0.99"/><rect x="841.6" y="34" width="5" height="52" rx="1.5" fill-opacity="1.00"/></g>
+      <g font-size="14"><text class="sf" x="10" y="20">Your opponent played worst</text><text class="sf" x="850" y="20" text-anchor="end">Your opponent played best</text></g>
+      <g fill="var(--bot)"><rect x="10" y="106" width="504" height="28" rx="4" fill-opacity=".24"/><rect x="178" y="146" width="504" height="28" rx="4" fill-opacity=".24"/><rect x="346" y="186" width="504" height="28" rx="4" fill-opacity=".24"/><rect x="10" y="106" width="4" height="28"/><rect x="178" y="146" width="4" height="28"/><rect x="346" y="186" width="4" height="28"/></g>
+      <g font-size="15" font-weight="650"><text x="24" y="125">Easy</text><text x="192" y="165">Mid</text><text x="360" y="205">Best</text></g>
+      <g font-size="14"><text class="sf" x="524" y="125">games 1 to 60</text><text class="sf" x="692" y="165">games 21 to 80</text><text class="sf" x="334" y="205" text-anchor="end">games 41 to 100</text></g>
+    </svg>
+    <svg class="art slim" viewBox="0 0 360 202" role="img" aria-label="100 games in a row, from the least to the most accurate opponent. Easy learns from games 1 to 60, Mid from 21 to 80, Best from 41 to 100.">
+      <g class="sf" font-size="13"><text class="sf" x="2" y="14">Your opponent</text><text class="sf" x="2" y="32">played worst</text><text class="sf" x="358" y="14" text-anchor="end">Your opponent</text><text class="sf" x="358" y="32" text-anchor="end">played best</text></g>
+      <g fill="var(--people)"><rect x="2.00" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.30"/><rect x="5.56" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.31"/><rect x="9.12" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.31"/><rect x="12.68" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.32"/><rect x="16.24" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.33"/><rect x="19.80" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.34"/><rect x="23.36" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.34"/><rect x="26.92" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.35"/><rect x="30.48" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.36"/><rect x="34.04" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.36"/><rect x="37.60" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.37"/><rect x="41.16" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.38"/><rect x="44.72" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.38"/><rect x="48.28" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.39"/><rect x="51.84" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.40"/><rect x="55.40" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.41"/><rect x="58.96" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.41"/><rect x="62.52" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.42"/><rect x="66.08" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.43"/><rect x="69.64" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.43"/><rect x="73.20" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.44"/><rect x="76.76" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.45"/><rect x="80.32" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.46"/><rect x="83.88" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.46"/><rect x="87.44" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.47"/><rect x="91.00" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.48"/><rect x="94.56" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.48"/><rect x="98.12" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.49"/><rect x="101.68" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.50"/><rect x="105.24" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.51"/><rect x="108.80" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.51"/><rect x="112.36" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.52"/><rect x="115.92" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.53"/><rect x="119.48" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.53"/><rect x="123.04" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.54"/><rect x="126.60" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.55"/><rect x="130.16" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.55"/><rect x="133.72" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.56"/><rect x="137.28" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.57"/><rect x="140.84" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.58"/><rect x="144.40" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.58"/><rect x="147.96" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.59"/><rect x="151.52" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.60"/><rect x="155.08" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.60"/><rect x="158.64" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.61"/><rect x="162.20" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.62"/><rect x="165.76" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.63"/><rect x="169.32" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.63"/><rect x="172.88" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.64"/><rect x="176.44" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.65"/><rect x="180.00" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.65"/><rect x="183.56" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.66"/><rect x="187.12" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.67"/><rect x="190.68" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.67"/><rect x="194.24" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.68"/><rect x="197.80" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.69"/><rect x="201.36" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.70"/><rect x="204.92" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.70"/><rect x="208.48" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.71"/><rect x="212.04" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.72"/><rect x="215.60" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.72"/><rect x="219.16" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.73"/><rect x="222.72" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.74"/><rect x="226.28" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.75"/><rect x="229.84" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.75"/><rect x="233.40" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.76"/><rect x="236.96" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.77"/><rect x="240.52" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.77"/><rect x="244.08" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.78"/><rect x="247.64" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.79"/><rect x="251.20" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.79"/><rect x="254.76" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.80"/><rect x="258.32" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.81"/><rect x="261.88" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.82"/><rect x="265.44" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.82"/><rect x="269.00" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.83"/><rect x="272.56" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.84"/><rect x="276.12" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.84"/><rect x="279.68" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.85"/><rect x="283.24" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.86"/><rect x="286.80" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.87"/><rect x="290.36" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.87"/><rect x="293.92" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.88"/><rect x="297.48" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.89"/><rect x="301.04" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.89"/><rect x="304.60" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.90"/><rect x="308.16" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.91"/><rect x="311.72" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.92"/><rect x="315.28" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.92"/><rect x="318.84" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.93"/><rect x="322.40" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.94"/><rect x="325.96" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.94"/><rect x="329.52" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.95"/><rect x="333.08" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.96"/><rect x="336.64" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.96"/><rect x="340.20" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.97"/><rect x="343.76" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.98"/><rect x="347.32" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.99"/><rect x="350.88" y="46" width="2.3" height="40" rx=".8" fill-opacity="0.99"/><rect x="354.44" y="46" width="2.3" height="40" rx=".8" fill-opacity="1.00"/></g>
+      <g fill="var(--bot)"><rect x="2.0" y="100" width="213.6" height="28" rx="4" fill-opacity=".24"/><rect x="2.0" y="100" width="4" height="28"/><rect x="73.2" y="136" width="213.6" height="28" rx="4" fill-opacity=".24"/><rect x="73.2" y="136" width="4" height="28"/><rect x="144.4" y="172" width="213.6" height="28" rx="4" fill-opacity=".24"/><rect x="144.4" y="172" width="4" height="28"/></g>
+      <g font-size="14"><text x="14.0" y="119" font-weight="650">Easy</text><text class="sf" x="206.6" y="119" text-anchor="end">games 1 to 60</text><text x="85.2" y="155" font-weight="650">Mid</text><text class="sf" x="277.8" y="155" text-anchor="end">games 21 to 80</text><text x="156.4" y="191" font-weight="650">Best</text><text class="sf" x="349.0" y="191" text-anchor="end">games 41 to 100</text></g>
+    </svg>
+    <figcaption>One line is one of your games. The groups overlap, so the step from one bot to the next is small.</figcaption>
+  </figure>
+  <p>No 100 games yet? Then the bots that come with the app play. They were made the same way from another player’s 100 games. When you have enough, press <span class="b">Make it</span>, and <span class="b">Make again</span> whenever you want newer ones.</p>
+
+  <h3>How it picks a move</h3>
+  <ol class="flow">
+    <li><b>Look at every move</b>The engine grades all legal moves, usually in about a second.</li>
+    <li><b>Note its signs</b>Is it good, or what kind of slip? Does it take, check, castle, take back? Does it lose a piece? How usual is it?</li>
+    <li><b>Turn signs into a chance</b>Each sign has a weight, learned from what your opponents really chose.</li>
+    <li><b>Draw one</b>Like a lottery with unequal tickets. A 50% move comes up about half the time.</li>
+  </ol>
+  <p>So the best move is likely, but never certain, and a slip is possible, but of a kind people make. The same position can bring a different move next time. In the first moves it also follows known openings, as often as your opponents did.</p>
+
+  <h3>Try it: draw a first move</h3>
+  <p>The bots also know how usual a move is. This is that one sign on its own, for the first move of a game.</p>
+  <figure>
+    <div class="scr wide" id="draw">
+      <div class="draw">
+        <div><div class="bd" data-label="The first position of a game"></div></div>
+        <div>
+          <div class="rows" aria-live="off"></div>
+          <div class="acts">
+            <button type="button" class="go" data-do="one">Draw one move</button>
+            <button type="button" data-do="many">Draw 100</button>
+            <button type="button" data-do="again">Clear</button>
+          </div>
+          <p class="said quiet" role="status" style="margin-top:14px"></p>
+          <label class="quiet acts" style="align-items:center">Players rated
+            <select><option value="low">600 to 700</option><option value="high">1650 to 1750</option></select>
+          </label>
+        </div>
+      </div>
+    </div>
+    <figcaption>The chances are the app’s own, worked out from Lichess games. In a real game the other signs are added.</figcaption>
+  </figure>
+
+  <h3>What makes a move more or less likely</h3>
+  <figure>
+    <div class="panel">
+      <h4>Ten of the 43 signs, at Mid</h4>
+      <p>How many times as likely a move becomes with this sign, if everything else stays the same.</p>
+      <ul class="push">
+        <li class="up"><b>It is by far the best move</b><span><i style="--w:25.7%"></i></span><em>× 2.0</em></li>
+        <li class="up"><b>It takes something</b><span><i style="--w:24.1%"></i></span><em>× 2.0</em></li>
+        <li class="up"><b>It brings a new piece into the fight</b><span><i style="--w:13.9%"></i></span><em>× 1.5</em></li>
+        <li class="up"><b>It moves a piece out of danger</b><span><i style="--w:12.9%"></i></span><em>× 1.4</em></li>
+        <li class="up"><b>It gives check</b><span><i style="--w:8.9%"></i></span><em>× 1.3</em></li>
+        <li class="down"><b>It loses 3 or 4 points of pieces</b><span><i style="--w:12.9%"></i></span><em>× 0.7</em></li>
+        <li class="down"><b>It ignores a threat</b><span><i style="--w:16.1%"></i></span><em>× 0.6</em></li>
+        <li class="down"><b>It lets a win go</b><span><i style="--w:22.9%"></i></span><em>× 0.5</em></li>
+        <li class="down"><b>It takes something and loses more</b><span><i style="--w:31.3%"></i></span><em>× 0.4</em></li>
+        <li class="down"><b>It walks onto a square a pawn guards</b><span><i style="--w:47.2%"></i></span><em>× 0.3</em></li>
+      </ul>
+    </div>
+    <figcaption>Nobody typed these numbers in. They are counted from real choices, and they are those of the bot that comes with the app. Your own bot gets its own.</figcaption>
+  </figure>
+
+  <h3>Natural or Unpredictable</h3>
+  <p>Every level comes in two kinds. A small button on the opponent switches.</p>
+  <p>Until the bot is far ahead, the two are the same. Both learned from your opponents <b>and</b> from Lichess players: 583,891 games, in six groups by rating, taught them how usual a move is. The app picks the group that fits your opponents best.</p>
+  <div class="two">
+    <div class="panel"><h4>Natural</h4><p>The one that is marked at first.</p>
+      <p>Once it is five points of pieces ahead, it also looks at what ends a game. Does the move give checkmate, or threaten it? Does it leave their king fewer squares? Does it let a pawn become a queen?</p>
+      <p>So it wins more of the games it should. The maker’s advice: best if you are rated 800 or more.</p></div>
+    <div class="panel"><h4>Unpredictable</h4><p>The other way to play.</p>
+      <p>Nothing changes when it is far ahead, so it often lets a won game slip away.</p>
+      <p>That gives you more chances to come back. The maker’s advice: best if you are rated under 800.</p></div>
+  </div>
+  <figure>
+    <div class="panel">
+      <h4>Five points ahead: who wins the game?</h4>
+      <p>So many of 100 such games were won.</p>
+      <div class="pairs" style="grid-template-columns:1fr">
+        <div data-tip="52 of 75 games"><b>People</b><div class="hb"><span><i class="people" style="--w:69.3%"></i></span>69</div></div>
+        <div data-tip="110 of 192 games"><b>Natural</b><div class="hb"><span><i class="bot" style="--w:57.3%"></i></span>57</div></div>
+        <div data-tip="89 of 192 games"><b>Unpredictable</b><div class="hb"><span><i class="bot" style="--w:46.4%"></i></span>46</div></div>
+      </div>
+    </div>
+    <figcaption>And the others? The bots mostly draw them: 29 of 100 with Natural, 45 with Unpredictable. People hardly ever draw them (3 of 100), but they lose more.</figcaption>
+  </figure>
+  <p>Each bot was far ahead 192 times, in the same positions. The people are one player and their opponents, in 100 games at 30 minutes a side, where the one who is behind may also resign. The advice on ratings is the maker’s own and was not tested, so try both and keep the one that suits you.</p>
+
+  <h3>Does it play like real people? The test</h3>
+  <p>We counted the same things in real games and in bot games.</p>
+  <ol>
+    <li><b>The real games:</b> one player’s newest 100 games at 30 minutes a side.</li>
+    <li><b>The bots:</b> one made from the opponents’ moves, one from the player’s own. They played each other 180 times, 60 at each level. They were Unpredictable, which plays like Natural until it is far ahead.</li>
+    <li><b>Pairs:</b> every bot game was set beside one of the real games, and the moves of both sides were counted.</li>
+  </ol>
+  <figure>
+    <div class="panel">
+      <div class="key"><span><i class="people"></i>Real games</span><span><i class="bot"></i>Bots</span></div>
+      <div class="pairs">
+        <div data-tip="Real 100 of 180 games, bots 86 of 180"><b>Starts with 1. e4, in 100 games</b><div class="hb"><span><i class="people" style="--w:55.6%"></i></span>55.6</div><div class="hb"><span><i class="bot" style="--w:47.8%"></i></span>47.8</div></div>
+        <div data-tip="Real 490 of 667 times, bots 960 of 1,306"><b>Takes back after a capture, in 100 times</b><div class="hb"><span><i class="people" style="--w:73.5%"></i></span>73.5</div><div class="hb"><span><i class="bot" style="--w:73.5%"></i></span>73.5</div></div>
+        <div data-tip="Real 358 moves, bots 305"><b>Loses 3 points of pieces or more, in 100 moves</b><div class="hb"><span><i class="people" style="--w:89%"></i></span>5.3</div><div class="hb"><span><i class="bot" style="--w:81%"></i></span>4.9</div></div>
+        <div data-tip="Real 168 moves, bots 124"><b>Loses 5 points of pieces or more, in 100 moves</b><div class="hb"><span><i class="people" style="--w:41.8%"></i></span>2.5</div><div class="hb"><span><i class="bot" style="--w:33%"></i></span>2.0</div></div>
+      </div>
+    </div>
+    <figcaption>In these four things the test cannot tell the bots from real people. The upper two rows run to 100, the lower two to 6. A pawn is 1 point, a knight or bishop 3, a rook 5, a queen 9.</figcaption>
+  </figure>
+  <p><b>How sure is that?</b> Luck moves such counts, like coin flips. With this many games luck alone could move the 1. e4 row by about 12 either way, taking back by about 5, and the two rows on lost pieces by about a fifth and a third. Every gap in the picture is smaller than that. This is as much as a test of this size can say. It does not prove that the two are the same.</p>
+  <p><b>What the picture leaves out.</b> The test counted eight things, and these are the four in which the bots come closest. The other four are about ending a game, and there they are clearly weaker than people. <a href="#unlike">More on that below.</a></p>
+  <details class="more"><summary>The numbers behind the picture</summary>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">What</th><th scope="col" class="num">Real games</th><th scope="col" class="num">Bots</th><th scope="col" class="num">Gap</th><th scope="col" class="num">95% range of the gap</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Starts with 1. e4, %</th><td class="num">55.6</td><td class="num">47.8</td><td class="num">−7.8</td><td class="num">−20 to +4</td></tr>
+        <tr><th scope="row">Takes back, %</th><td class="num">73.5</td><td class="num">73.5</td><td class="num">0.0</td><td class="num">−5 to +5</td></tr>
+        <tr><th scope="row">Loses 3 or more, per 100 moves</th><td class="num">5.34</td><td class="num">4.86</td><td class="num">−0.48</td><td class="num">−1.3 to +0.5</td></tr>
+        <tr><th scope="row">Loses 5 or more, per 100 moves</th><td class="num">2.51</td><td class="num">1.98</td><td class="num">−0.53</td><td class="num">−1.0 to +0.1</td></tr>
+      </tbody>
+    </table></div>
+    <p class="quiet"><small>The ranges are worked out from the counts. The 100 real games are counted once, although a game can belong to two or three levels. A 95% range that includes 0 means the gap can be luck.</small></p>
+  </details>
+
+  <h3>Can it guess the next move?</h3>
+  <p>A second test asks more. The 100 games were cut in two halves. A bot learned from one half and was shown the positions of the other, and then the other way round. That makes 1,840 positions it had never seen, with 27 legal moves to choose from on average. Hardly anybody was far ahead in them, so Natural and Unpredictable do equally well.</p>
+  <figure>
+    <div class="panel">
+      <h4>How often the bot’s favourite move was the one the person played</h4>
+      <p>In 100 positions.</p>
+      <div class="pairs" style="grid-template-columns:1fr">
+        <div><b>Picking blindly</b><div class="hb"><span><i class="people" style="--w:18.2%"></i></span>7</div></div>
+        <div><b>The bot</b><div class="hb"><span><i class="bot" style="--w:90%"></i></span>36</div></div>
+      </div>
+    </div>
+    <figcaption>The bot is right about five times as often as a blind guess. Nobody can be right every time: two people often play different moves in the same position.</figcaption>
+  </figure>
+
+  <h3>Why it comes this close</h3>
+  <ul>
+    <li><b>It copies choices, not strength.</b> The weights come from moves people really made, so its slips are people’s slips: a missed threat, a piece left hanging, a hasty capture.</li>
+    <li><b>It knows what is usual.</b> That is why it opens like a person.</li>
+    <li><b>Each level slips as often as its people did.</b> Of 100 moves, about 43 were an inaccuracy or worse at Easy, 37 at Mid and 32 at Best, for the opponents and for the bot alike. This was counted on the positions it learned from, so it shows that the copy is true, not how it does on new ones.</li>
+    <li><b>Natural has learned to finish.</b> It plays a checkmate in one move about one time in three, as often as Lichess players rated 600 to 700 do.</li>
+    <li><b>It takes its time like a person.</b> See the next part.</li>
+  </ul>
+  <h3 id="unlike">Where it is not like a person</h3>
+  <ul>
+    <li><b>It wins fewer of its won games.</b> Far ahead, people win 69 of 100, Natural 57 and Unpredictable 46. The bots draw many more of them.</li>
+    <li><b>It never resigns.</b> It plays on to the end, so its games last longer.</li>
+    <li><b>It has no plan.</b> It chooses one move at a time and remembers only what just happened.</li>
+    <li><b>How a game with it feels was not measured.</b> Play a few games and judge for yourself.</li>
+  </ul>
+
+  <h3>How long it thinks</h3>
+  <p>With a clock, a bot waits about as long as people do. It takes a thinking time from a real game, fits it to your clock, and never uses more than a tenth of the time it has left. A switch turns this off, and then it answers at once.</p>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Your clock</th><th scope="col" class="num">People</th><th scope="col" class="num">Easy</th><th scope="col" class="num">Mid</th><th scope="col" class="num">Best</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">30 minutes</th><td class="num">7.7 s</td><td class="num">8.3 s</td><td class="num">8.4 s</td><td class="num">9.3 s</td></tr>
+      <tr><th scope="row">10 minutes</th><td class="num">6.3 s</td><td class="num">6.7 s</td><td class="num">6.7 s</td><td class="num">7.5 s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="quiet"><small>The middle thinking time: half of all moves took longer, half shorter. Counted on 3,102 real moves at 30 minutes and 1,811 at 10 minutes. For 5 minutes and 1 minute there were too few real moves to compare.</small></p>
+
+  <h3>One bot for each speed</h3>
+  <p>People play fast games differently. So Bullet (under 3 minutes), Blitz (under 10), Rapid (under 60) and Classical each get a bot of their own once you have 100 analysed games of that speed. Until then the closest one plays, and the page says which.</p>
+
+  <h3>How strong is it?</h3>
+  <p>Easy, Mid and Best have no rating, because none has been measured. They copy your own opponents, so it depends on whom you play. If you want a number, choose <b>Stockfish</b>: eight steps from 1320 to 3190. That is the engine’s own scale, so it is not the same as your rating on Lichess or Chess.com.</p>
+</section>
+
+<section class="ch" id="progress">
+  <h2><span>11</span>Progress</h2>
+  <p class="lead">Are you getting better, and what costs you most? Answers with counts, not feelings.</p>
+  <figure>
+    <div class="scr wide">
+      <div><b style="font-size:25px;letter-spacing:-.02em">No real change yet</b><p class="quiet" style="margin-top:4px">Accuracy in 50 games, oldest on the left</p></div>
+      <svg class="art" viewBox="0 0 860 210" role="img" aria-label="An example chart: 50 games as dots, with the average of the 25 older games at 61.4 percent and of the 25 newest at 65.1 percent."><g stroke="var(--line)" stroke-width="1"><path d="M50 186H846"/><path d="M50 133H846"/><path d="M50 80H846"/><path d="M50 28H846"/></g><g font-size="13"><text class="sf" x="42" y="190" text-anchor="end">25</text><text class="sf" x="42" y="137" text-anchor="end">50</text><text class="sf" x="42" y="84" text-anchor="end">75</text><text class="sf" x="42" y="32" text-anchor="end">100</text></g><g fill="var(--accent)" fill-opacity=".13"><rect x="56" y="28" width="391" height="158" rx="8"/><rect x="451" y="28" width="391" height="158" rx="8"/></g><g stroke="var(--accent)" stroke-width="2"><path d="M56 109.0H447M451 101.2H842"/></g><g fill="var(--text)" stroke="var(--surface)" stroke-width="2"><circle cx="64.0" cy="135.6" r="5"/><circle cx="79.6" cy="102.0" r="5"/><circle cx="95.2" cy="89.0" r="5"/><circle cx="110.8" cy="120.7" r="5"/><circle cx="126.4" cy="137.8" r="5"/><circle cx="142.0" cy="111.3" r="5"/><circle cx="157.6" cy="99.9" r="5"/><circle cx="173.2" cy="86.8" r="5"/><circle cx="188.8" cy="135.4" r="5"/><circle cx="204.4" cy="137.1" r="5"/><circle cx="220.0" cy="95.1" r="5"/><circle cx="235.6" cy="99.9" r="5"/><circle cx="251.2" cy="77.7" r="5"/><circle cx="266.8" cy="89.3" r="5"/><circle cx="282.4" cy="112.0" r="5"/><circle cx="298.0" cy="115.7" r="5"/><circle cx="313.6" cy="55.9" r="5"/><circle cx="329.2" cy="116.0" r="5"/><circle cx="344.8" cy="126.4" r="5"/><circle cx="360.4" cy="133.8" r="5"/><circle cx="376.0" cy="107.9" r="5"/><circle cx="391.6" cy="106.8" r="5"/><circle cx="407.2" cy="117.1" r="5"/><circle cx="422.8" cy="111.2" r="5"/><circle cx="438.4" cy="104.2" r="5"/><circle cx="458.0" cy="87.0" r="5"/><circle cx="473.6" cy="78.5" r="5"/><circle cx="489.2" cy="97.1" r="5"/><circle cx="504.8" cy="139.1" r="5"/><circle cx="520.4" cy="86.8" r="5"/><circle cx="536.0" cy="131.3" r="5"/><circle cx="551.6" cy="105.1" r="5"/><circle cx="567.2" cy="132.4" r="5"/><circle cx="582.8" cy="101.5" r="5"/><circle cx="598.4" cy="117.8" r="5"/><circle cx="614.0" cy="97.0" r="5"/><circle cx="629.6" cy="44.8" r="5"/><circle cx="645.2" cy="102.5" r="5"/><circle cx="660.8" cy="83.8" r="5"/><circle cx="676.4" cy="129.3" r="5"/><circle cx="692.0" cy="107.5" r="5"/><circle cx="707.6" cy="87.6" r="5"/><circle cx="723.2" cy="103.4" r="5"/><circle cx="738.8" cy="93.7" r="5"/><circle cx="754.4" cy="99.3" r="5"/><circle cx="770.0" cy="122.6" r="5"/><circle cx="785.6" cy="89.7" r="5"/><circle cx="801.2" cy="118.6" r="5"/><circle cx="816.8" cy="62.2" r="5"/><circle cx="832.4" cy="112.1" r="5"/></g><g font-size="15" font-weight="650"><text x="68" y="50">25 before: 61.4%</text><text x="463" y="50">Last 25: 65.1%</text></g></svg>
+      <svg class="art slim" viewBox="0 0 336 200" role="img" aria-label="An example chart: 50 games as dots, with the average of the 25 older games at 61.4 percent and of the 25 newest at 65.1 percent."><g stroke="var(--line)" stroke-width="1"><path d="M30 186H335M30 133H335M30 80H335M30 28H335"/></g><g font-size="12.5"><text class="sf" x="25" y="190" text-anchor="end">25</text><text class="sf" x="25" y="137" text-anchor="end">50</text><text class="sf" x="25" y="84" text-anchor="end">75</text><text class="sf" x="25" y="32" text-anchor="end">100</text></g><g fill="var(--accent)" fill-opacity=".13"><rect x="34" y="28" width="149.2" height="158" rx="7"/><rect x="184.8" y="28" width="149.2" height="158" rx="7"/></g><path d="M34 109.0H183.2M184.8 101.2H334" stroke="var(--accent)" stroke-width="2"/><g fill="var(--text)" stroke="var(--surface)" stroke-width="1.4"><circle cx="37.1" cy="135.6" r="3.4"/><circle cx="43.0" cy="102.0" r="3.4"/><circle cx="49.0" cy="89.0" r="3.4"/><circle cx="54.9" cy="120.7" r="3.4"/><circle cx="60.9" cy="137.8" r="3.4"/><circle cx="66.8" cy="111.3" r="3.4"/><circle cx="72.8" cy="99.9" r="3.4"/><circle cx="78.7" cy="86.8" r="3.4"/><circle cx="84.7" cy="135.4" r="3.4"/><circle cx="90.6" cy="137.1" r="3.4"/><circle cx="96.6" cy="95.1" r="3.4"/><circle cx="102.5" cy="99.9" r="3.4"/><circle cx="108.5" cy="77.7" r="3.4"/><circle cx="114.5" cy="89.3" r="3.4"/><circle cx="120.4" cy="112.0" r="3.4"/><circle cx="126.4" cy="115.7" r="3.4"/><circle cx="132.3" cy="55.9" r="3.4"/><circle cx="138.3" cy="116.0" r="3.4"/><circle cx="144.2" cy="126.4" r="3.4"/><circle cx="150.2" cy="133.8" r="3.4"/><circle cx="156.1" cy="107.9" r="3.4"/><circle cx="162.1" cy="106.8" r="3.4"/><circle cx="168.0" cy="117.1" r="3.4"/><circle cx="174.0" cy="111.2" r="3.4"/><circle cx="180.0" cy="104.2" r="3.4"/><circle cx="187.4" cy="87.0" r="3.4"/><circle cx="193.4" cy="78.5" r="3.4"/><circle cx="199.3" cy="97.1" r="3.4"/><circle cx="205.3" cy="139.1" r="3.4"/><circle cx="211.3" cy="86.8" r="3.4"/><circle cx="217.2" cy="131.3" r="3.4"/><circle cx="223.2" cy="105.1" r="3.4"/><circle cx="229.1" cy="132.4" r="3.4"/><circle cx="235.1" cy="101.5" r="3.4"/><circle cx="241.0" cy="117.8" r="3.4"/><circle cx="247.0" cy="97.0" r="3.4"/><circle cx="252.9" cy="44.8" r="3.4"/><circle cx="258.9" cy="102.5" r="3.4"/><circle cx="264.8" cy="83.8" r="3.4"/><circle cx="270.8" cy="129.3" r="3.4"/><circle cx="276.7" cy="107.5" r="3.4"/><circle cx="282.7" cy="87.6" r="3.4"/><circle cx="288.7" cy="103.4" r="3.4"/><circle cx="294.6" cy="93.7" r="3.4"/><circle cx="300.6" cy="99.3" r="3.4"/><circle cx="306.5" cy="122.6" r="3.4"/><circle cx="312.5" cy="89.7" r="3.4"/><circle cx="318.4" cy="118.6" r="3.4"/><circle cx="324.4" cy="62.2" r="3.4"/><circle cx="330.3" cy="112.1" r="3.4"/></g><g font-size="13" font-weight="650"><text x="34" y="18">25 before: 61.4%</text><text x="184.8" y="18">Last 25: 65.1%</text></g></svg>
+    </div>
+    <figcaption>An example with made-up games. The newer half is 3.7 points better, but games jump about so much that luck alone could do that. So the page does not call it progress.</figcaption>
+  </figure>
+  <section class="qa"><h3>What it answers</h3><div>
+    <ul>
+      <li><b>Am I getting better?</b> Your newest games against the same number before them: 10, 25, 50, 100 or 200.</li>
+      <li><b>Do I win my won games?</b> How many of the games where you stood clearly better you really won.</li>
+      <li><b>Which opening needs work?</b> The one that goes worst for you, with a button to it.</li>
+      <li><b>What costs me most?</b> Your kinds of mistakes, by the winning chance they lose you. Most rows open puzzles on that mistake.</li>
+    </ul>
+  </div></section>
+  <section class="qa"><h3>How to use it</h3><div>
+    <p>Look at <span class="b">What costs me most?</span> first and train the top row. Look at the chart after 25 new games or so, not after each one.</p>
+  </div></section>
+  <section class="qa"><h3>How well it works</h3><div>
+    <p>Before it says “better” or “worse”, the app checks that it is not just luck. It shuffles your games into two random piles, 2,000 times, and sees how far apart such piles usually are. Only a change that luck brings in fewer than 5 of 100 shuffles counts. Every percentage has its count beside it. The totals on this page were checked only by the app’s own tests.</p>
+  </div></section>
+  <section class="qa"><h3>What it can’t do</h3><div>
+    <p>With few games it says that it cannot tell. It does not guess.</p>
+  </div></section>
+</section>
+
+<section class="ch" id="trust">
+  <h2><span>12</span>Can I trust it?</h2>
+  <p class="lead">For the chess itself, yes. The scores come from Stockfish, an engine stronger than any person, and the rest from fixed rules. No AI writes the numbers.</p>
+  <p>We tested the main parts with questions whose answers are known from outside this app: from Lichess, from published tables, or from a second program. The app answered, and we counted how often it was right.</p>
+
+  <h3>Right every time in the test</h3>
+  <dl class="ask">
+    <div><dt>Does it know the rules of chess?</dt><dd><b>Yes.</b> From well-known positions it counted every way to go on, 805 million in all, and got the published totals.</dd></div>
+    <div><dt>Are the scores really Stockfish’s?</dt><dd><b>Yes.</b> We gave 500 positions to Stockfish outside the app too. Same score each time.</dd></div>
+    <div><dt>Is my chance to win worked out right?</dt><dd><b>Yes.</b> It is the formula that Lichess publishes. With it we worked out Lichess’s own marks for 515 weak moves again, and got the same marks.</dd></div>
+    <div><dt>Does it count trades right?</dt><dd><b>Yes.</b> We worked out every possible trade in 20,000 positions in a second way. Same result each time. It counts pieces only, so a pinned piece still counts as a defender.</dd></div>
+    <div><dt>Are the reasons for a better move true?</dt><dd><b>Yes.</b> The cards of 50 games gave 2,162 of them. Separate programs checked every one.</dd></div>
+    <div><dt>Does it accept every right puzzle answer?</dt><dd><b>Yes.</b> We gave it 1,349 answers to Lichess puzzles that are known to be right. It took them all.</dd></div>
+    <div><dt>Are the exact endings exact?</dt><dd><b>Yes.</b> In 500 endings with five pieces or fewer the result was the one in Lichess’s endgame tables.</dd></div>
+    <div><dt>Is an opening as common as it says?</dt><dd><b>Yes.</b> A second program counted the games of all 149 openings again. Same numbers.</dd></div>
+  </dl>
+
+  <h3>Right 98 or 99 times out of 100</h3>
+  <dl class="ask">
+    <div><dt>Does Hint show the right move?</dt><dd><b>99 times out of 100.</b> It was right in 989 of 1,000 Lichess puzzles. In the other 11 the engine would have to look further ahead.</dd></div>
+    <div><dt>Does Threats see what is coming?</dt><dd><b>98 times out of 100.</b> It was right in 985 of 1,000 puzzles, seen by the side that is about to lose something.</dd></div>
+    <div><dt>Is “the only good move” the only one?</dt><dd><b>98 times out of 100.</b> Stockfish on its own agreed in 197 of 200 positions.</dd></div>
+    <div><dt>Are the estimated endings right?</dt><dd><b>99 times out of 100.</b> Of 100 endings with six or seven pieces, one was wrong.</dd></div>
+    <div><dt>Are the usual answers counted right?</dt><dd><b>99 times out of 100.</b> A second program counted them again in 1,019 opening positions. 1,013 were the same, the other 6 were one game off.</dd></div>
+  </dl>
+
+  <h3 id="differ">Close to other sites, but not the same</h3>
+  <dl class="ask">
+    <div><dt>Grades</dt><dd><b>9 out of 10 moves get the same mark as on Lichess.</b> Lichess marks only weak moves, so we compared those marks on 3,692 moves. 3,307 were the same, 327 were one step apart, such as a Mistake here and a Blunder there, and 58 were further apart. The rules differ: Lichess has no Miss, and a Blunder starts at 15 points there, at 20 here. <a href="#grades">How a move gets its grade</a></dd></div>
+    <div><dt>Accuracy</dt><dd><b>About 5 points higher than on Lichess, on average.</b> The app averages in another way and counts known opening moves as perfect.</dd></div>
+    <div><dt>Chess.com</dt><dd><b>Not compared,</b> because its rules are not public.</dd></div>
+  </dl>
+
+  <h3>Not tested</h3>
+  <ul>
+    <li>Whether training here makes you better, and how fast.</li>
+    <li>How a game against a bot feels, and what rating a bot has.</li>
+    <li>Whether a strong player would agree with every card.</li>
+    <li>The other sentences on the cards, the clock, the names of openings and the totals on Progress were checked only by the app’s own tests.</li>
+  </ul>
+</section>
+
+<section class="ch" id="data">
+  <h2><span>13</span>Your data</h2>
+  <p class="lead">Your games, puzzles and settings are in one folder on your computer. There is no account and no tracking.</p>
+  <h3>What leaves your computer, and when</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th scope="col">When you</th><th scope="col">This goes to</th><th scope="col">What is sent</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-l="When you ">fetch your games</th><td data-l="Goes to: ">Lichess, Chess.com, or both</td><td data-l="Sent: ">your player name there, your email address, and the name and version of the app</td></tr>
+      <tr><th scope="row" data-l="When you ">press “Check for updates”</th><td data-l="Goes to: ">the page where new versions are published</td><td data-l="Sent: ">the question whether there is a newer version</td></tr>
+      <tr><th scope="row" data-l="When you ">download the endgame files</th><td data-l="Goes to: ">a file server of Lichess</td><td data-l="Sent: ">which files are wanted</td></tr>
+    </tbody>
+  </table></div>
+  <p>That is all. Checking your games, puzzles, bots and Progress run on your computer, also without the internet. A link to a game on Lichess or Chess.com opens in your own browser.</p>
+  <section class="qa"><h3>Where it is</h3><div>
+    <p>Settings shows the folder. To make a copy, close the app and copy that folder. To remove everything, delete it.</p>
+  </div></section>
+  <section class="qa"><h3>If you delete a game</h3><div>
+    <p>Its puzzles go with it, and the next import does not bring it back.</p>
+  </div></section>
+</section>
+
+<section class="ch" id="words">
+  <h2><span>14</span>Words explained</h2>
+  <dl class="words">
+    <dt>Accuracy</dt><dd>One number from 0 to 100 for how well a side played a whole game. 100 means every move was as good as the engine’s.</dd>
+    <dt>Back-rank mate</dt><dd>A checkmate along the king’s own first row, where its own pawns block the way out.</dd>
+    <dt>Book move</dt><dd>A known opening move, played by many people before you.</dd>
+    <dt>Bot</dt><dd>An opponent the computer plays. Here: Easy, Mid and Best.</dd>
+    <dt>Chance to win</dt><dd>The engine’s score as a number from 0 to 100. At 50 the game is level.</dd>
+    <dt>Engine</dt><dd>A program that works out good chess moves. This app uses Stockfish 19, which is free and stronger than any person.</dd>
+    <dt>Fork</dt><dd>One piece attacks two at once, so you can save only one of them.</dd>
+    <dt>Free piece</dt><dd>A piece you can take and nothing takes back. Also called a hanging piece.</dd>
+    <dt>Grade</dt><dd>One of ten marks for a move, from Brilliant to Blunder. <a href="#grades">How a move gets it</a>.</dd>
+    <dt>Half-move</dt><dd>One move of one side. The engine looks 16 half-moves ahead: 8 moves of each player.</dd>
+    <dt>PGN</dt><dd>The usual kind of file for chess games. Most chess sites can make one.</dd>
+    <dt>Pin</dt><dd>A piece that cannot move away, because a more valuable one stands behind it.</dd>
+    <dt>Points</dt><dd>How much of your chance to win a move gave away. From 62% to 48% is 14 points.</dd>
+    <dt>Points of pieces</dt><dd>A pawn is worth 1, a knight or bishop 3, a rook 5, a queen 9.</dd>
+    <dt>Rating</dt><dd>A number for how strong a player is. Each site has its own scale.</dd>
+    <dt>Repetition</dt><dd>The same position three times. The game is then a draw.</dd>
+    <dt>Tablebase</dt><dd>A file with the exact result of every position with very few pieces.</dd>
+    <dt>30 + 0, 3 + 2</dt><dd>The clock. The first number is the minutes each side has, the second the seconds added after every move.</dd>
+  </dl>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p>This guide describes version 1.0.0 of <span data-brand="name">Rookshetra</span> as it was on 26 December 2026.</p>
+  <p>Free software under the GNU General Public License, version 3 or later. It includes Stockfish 19, a separate program under the same licence. The puzzles for training patterns and the counts of openings and usual moves come from the Lichess open database (CC0). The app is not connected to Lichess or Chess.com.</p>
+  <p>On this page: chess pieces by Cburnett and Rfc1394, adapted by shaack (CC BY-SA 3.0). Typeface of the light and dark look: Archivo (OFL 1.1).</p>
+  <p>For programmers: <a href="../engineering/index.html">the engineering drawings</a> show how the app is built, and <a href="https://github.com/rudra-vis/rookshetra">the code is on GitHub</a>.</p>
+</footer>
+
+<script src="brand.js"></script>
+<script src="pieces.js"></script>
+<script src="board.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

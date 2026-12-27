@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What the main window and the Explore windows (Step 10j) may do: call our own commands and listen to our events. Nothing else: no window creation, no file or shell access.",
+  "windows": ["main", "explore-1", "explore-2", "explore-3", "explore-4"],
+  "permissions": ["core:default"]
+}

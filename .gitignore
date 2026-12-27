@@ -1,0 +1,12 @@
+target/
+.env
+vendor/
+*.sqlite
+mutants.out*/
+*.bak
+node_modules/
+mutants.diff
+ui/dist/
+ui/dist-fake/
+# pictures the browser tests take
+docs/evidence/step-*/

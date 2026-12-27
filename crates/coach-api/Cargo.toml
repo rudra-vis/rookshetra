@@ -1,0 +1,20 @@
+[package]
+name = "coach-api"
+description = "The shapes that cross the UI boundary (Tauri commands and the /v1 API): serde types with generated TypeScript."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+coach-core = { path = "../coach-core" }
+serde.workspace = true
+ts-rs = "11"
+
+[dev-dependencies]
+serde_json.workspace = true
+time.workspace = true
+
+[lints]
+workspace = true

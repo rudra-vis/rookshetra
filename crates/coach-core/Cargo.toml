@@ -1,0 +1,61 @@
+[package]
+name = "coach-core"
+description = "Rookshetra's domain logic and port traits. No I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+# compiled only when asked for; adapters turn it on in their dev-dependencies
+testing = []
+
+[dependencies]
+pgn-reader = "=0.29.0"
+serde.workspace = true
+sha2 = "0.10"
+shakmaty = "=0.30.0"
+thiserror.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+proptest = "1"
+serde_json.workspace = true
+shakmaty = "=0.30.0"
+tokio.workspace = true
+
+[[test]]
+name = "fakes"
+required-features = ["testing"]
+
+[[test]]
+name = "study_import"
+required-features = ["testing"]
+
+[[test]]
+name = "oracle_counting"
+required-features = ["testing"]
+
+[[test]]
+name = "oracle_engine"
+required-features = ["testing"]
+
+[[test]]
+name = "oracle_human"
+required-features = ["testing"]
+
+[[test]]
+name = "oracle_lichess"
+required-features = ["testing"]
+
+[[test]]
+name = "oracle_scores"
+required-features = ["testing"]
+
+[lints]
+workspace = true
+
+[[test]]
+name = "outside"
+required-features = ["testing"]

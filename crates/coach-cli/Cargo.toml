@@ -1,0 +1,36 @@
+[package]
+name = "coach-cli"
+description = "The `coach` command line tool."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "coach"
+path = "src/main.rs"
+
+[dependencies]
+# `testing` carries the references of the chess correctness check (`coach oracle`)
+coach-core = { path = "../coach-core", features = ["testing"] }
+coach-adapters = { path = "../coach-adapters", features = ["lichess", "chesscom", "sqlite", "stockfish", "syzygy"] }
+anyhow.workspace = true
+indicatif.workspace = true
+clap.workspace = true
+tracing.workspace = true
+time.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync"] }
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+wiremock = "0.6"
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+coach-core = { path = "../coach-core", features = ["testing"] }
+assert_cmd.workspace = true
+predicates.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

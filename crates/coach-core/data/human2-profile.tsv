@@ -1,0 +1,2943 @@
+# Chess Coach human profile, second engine: how the opponents in one player's last 100
+# games played (docs/levels.md). Counts and shares only: no names, no game ids, no
+# positions.
+profile2	5
+built	2026-12-15
+games	100
+rules	5
+facts	4
+depth	12
+nodes	2000000
+clock	1800	0
+band	600-700
+all-option	missed_mate	pawn	0	3	0
+all-option	missed_mate	pawn	1	3	0
+all-option	missed_mate	pawn	2	2	1
+all-option	missed_mate	knight	0	3	2
+all-option	missed_mate	knight	1	4	0
+all-option	missed_mate	knight	2	5	0
+all-option	missed_mate	bishop	0	4	1
+all-option	missed_mate	bishop	1	6	1
+all-option	missed_mate	bishop	2	2	0
+all-option	missed_mate	rook	0	1	0
+all-option	missed_mate	rook	1	3	0
+all-option	missed_mate	rook	2	3	0
+all-option	missed_mate	queen	0	4	0
+all-option	missed_mate	queen	1	5	1
+all-option	missed_mate	queen	2	17	4
+all-option	missed_mate	king	0	1	0
+all-option	missed_mate	king	1	2	0
+all-option	missed_mate	king	2	12	2
+all-option	hung_piece	pawn	0	25	1
+all-option	hung_piece	pawn	1	28	1
+all-option	hung_piece	pawn	2	17	0
+all-option	hung_piece	knight	0	159	7
+all-option	hung_piece	knight	1	169	9
+all-option	hung_piece	knight	2	108	2
+all-option	hung_piece	bishop	0	222	6
+all-option	hung_piece	bishop	1	239	6
+all-option	hung_piece	bishop	2	108	1
+all-option	hung_piece	rook	0	42	1
+all-option	hung_piece	rook	1	143	1
+all-option	hung_piece	rook	2	145	2
+all-option	hung_piece	queen	0	333	4
+all-option	hung_piece	queen	1	221	4
+all-option	hung_piece	queen	2	80	0
+all-option	hung_piece	nothing	0	28	1
+all-option	hung_piece	nothing	1	99	1
+all-option	hung_piece	nothing	2	60	2
+all-option	ignored_threat	knight	0	61	6
+all-option	ignored_threat	knight	1	63	7
+all-option	ignored_threat	knight	2	28	2
+all-option	ignored_threat	bishop	0	65	9
+all-option	ignored_threat	bishop	1	74	3
+all-option	ignored_threat	bishop	2	23	1
+all-option	ignored_threat	rook	0	23	5
+all-option	ignored_threat	rook	1	45	4
+all-option	ignored_threat	rook	2	37	4
+all-option	ignored_threat	queen	0	51	1
+all-option	ignored_threat	queen	1	25	4
+all-option	ignored_threat	queen	2	15	1
+all-option	missed_only_move	pawn	0	36	6
+all-option	missed_only_move	pawn	1	35	9
+all-option	missed_only_move	pawn	2	19	2
+all-option	missed_only_move	knight	0	33	4
+all-option	missed_only_move	knight	1	32	8
+all-option	missed_only_move	knight	2	17	2
+all-option	missed_only_move	bishop	0	34	1
+all-option	missed_only_move	bishop	1	33	1
+all-option	missed_only_move	bishop	2	13	1
+all-option	missed_only_move	rook	0	23	0
+all-option	missed_only_move	rook	1	27	3
+all-option	missed_only_move	rook	2	18	3
+all-option	missed_only_move	queen	0	32	0
+all-option	missed_only_move	queen	1	22	0
+all-option	missed_only_move	queen	2	6	0
+all-option	missed_only_move	king	0	28	0
+all-option	missed_only_move	king	1	32	1
+all-option	missed_only_move	king	2	24	2
+all-option	missed_win	pawn	0	19	0
+all-option	missed_win	pawn	1	13	1
+all-option	missed_win	pawn	2	7	1
+all-option	missed_win	knight	0	17	0
+all-option	missed_win	knight	1	6	0
+all-option	missed_win	knight	2	10	1
+all-option	missed_win	bishop	0	9	0
+all-option	missed_win	bishop	1	11	0
+all-option	missed_win	bishop	2	13	0
+all-option	missed_win	rook	0	5	0
+all-option	missed_win	rook	1	9	0
+all-option	missed_win	rook	2	14	0
+all-option	missed_win	queen	0	11	0
+all-option	missed_win	queen	1	8	0
+all-option	missed_win	queen	2	5	0
+all-option	missed_win	king	0	6	0
+all-option	missed_win	king	1	3	0
+all-option	missed_win	king	2	13	0
+all-option	greedy_capture	pawn	0	8	0
+all-option	greedy_capture	pawn	1	3	0
+all-option	greedy_capture	pawn	2	1	0
+all-option	greedy_capture	knight	0	38	0
+all-option	greedy_capture	knight	1	40	0
+all-option	greedy_capture	knight	2	6	0
+all-option	greedy_capture	bishop	0	90	2
+all-option	greedy_capture	bishop	1	50	3
+all-option	greedy_capture	bishop	2	20	2
+all-option	greedy_capture	rook	0	7	0
+all-option	greedy_capture	rook	1	41	1
+all-option	greedy_capture	rook	2	45	2
+all-option	greedy_capture	queen	0	146	3
+all-option	greedy_capture	queen	1	111	1
+all-option	greedy_capture	queen	2	40	1
+all-option	greedy_capture	nothing	0	6	0
+all-option	greedy_capture	nothing	1	13	0
+all-option	greedy_capture	nothing	2	8	0
+all-option	pawn_takes_capture	knight	0	106	0
+all-option	pawn_takes_capture	knight	1	54	3
+all-option	pawn_takes_capture	knight	2	13	0
+all-option	pawn_takes_capture	bishop	0	64	1
+all-option	pawn_takes_capture	bishop	1	62	2
+all-option	pawn_takes_capture	bishop	2	31	0
+all-option	pawn_takes_capture	rook	0	4	0
+all-option	pawn_takes_capture	rook	1	13	0
+all-option	pawn_takes_capture	rook	2	12	1
+all-option	pawn_takes_capture	queen	0	48	1
+all-option	pawn_takes_capture	queen	1	60	1
+all-option	pawn_takes_capture	queen	2	18	0
+all-option	pawn_takes_quiet	knight	0	273	0
+all-option	pawn_takes_quiet	knight	1	226	3
+all-option	pawn_takes_quiet	knight	2	93	0
+all-option	pawn_takes_quiet	bishop	0	568	2
+all-option	pawn_takes_quiet	bishop	1	282	0
+all-option	pawn_takes_quiet	bishop	2	111	0
+all-option	pawn_takes_quiet	rook	0	16	0
+all-option	pawn_takes_quiet	rook	1	57	0
+all-option	pawn_takes_quiet	rook	2	90	0
+all-option	pawn_takes_quiet	queen	0	218	0
+all-option	pawn_takes_quiet	queen	1	199	1
+all-option	pawn_takes_quiet	queen	2	49	0
+all-option	slip_better	pawn	0	493	75
+all-option	slip_better	pawn	1	277	28
+all-option	slip_better	pawn	2	111	12
+all-option	slip_better	knight	0	405	45
+all-option	slip_better	knight	1	195	16
+all-option	slip_better	knight	2	80	13
+all-option	slip_better	bishop	0	380	36
+all-option	slip_better	bishop	1	215	15
+all-option	slip_better	bishop	2	76	6
+all-option	slip_better	rook	0	163	3
+all-option	slip_better	rook	1	182	11
+all-option	slip_better	rook	2	90	9
+all-option	slip_better	queen	0	361	28
+all-option	slip_better	queen	1	186	15
+all-option	slip_better	queen	2	41	8
+all-option	slip_better	king	0	114	8
+all-option	slip_better	king	1	164	4
+all-option	slip_better	king	2	106	13
+all-option	slip_worse	pawn	0	566	38
+all-option	slip_worse	pawn	1	270	13
+all-option	slip_worse	pawn	2	85	7
+all-option	slip_worse	knight	0	442	18
+all-option	slip_worse	knight	1	151	5
+all-option	slip_worse	knight	2	62	2
+all-option	slip_worse	bishop	0	303	11
+all-option	slip_worse	bishop	1	151	6
+all-option	slip_worse	bishop	2	81	1
+all-option	slip_worse	rook	0	219	3
+all-option	slip_worse	rook	1	164	3
+all-option	slip_worse	rook	2	68	2
+all-option	slip_worse	queen	0	322	10
+all-option	slip_worse	queen	1	131	2
+all-option	slip_worse	queen	2	22	0
+all-option	slip_worse	king	0	445	8
+all-option	slip_worse	king	1	206	6
+all-option	slip_worse	king	2	130	10
+all-pair	missed_mate	pawn	8	1
+all-pair	missed_mate	knight	12	2
+all-pair	missed_mate	bishop	12	2
+all-pair	missed_mate	rook	7	0
+all-pair	missed_mate	queen	26	5
+all-pair	missed_mate	king	15	2
+all-pair	hung_piece	pawn	70	2
+all-pair	hung_piece	knight	436	18
+all-pair	hung_piece	bishop	569	13
+all-pair	hung_piece	rook	330	4
+all-pair	hung_piece	queen	634	8
+all-pair	hung_piece	nothing	187	4
+all-pair	ignored_threat	knight	152	15
+all-pair	ignored_threat	bishop	162	13
+all-pair	ignored_threat	rook	105	13
+all-pair	ignored_threat	queen	91	6
+all-pair	missed_only_move	pawn	90	17
+all-pair	missed_only_move	knight	82	14
+all-pair	missed_only_move	bishop	80	3
+all-pair	missed_only_move	rook	68	6
+all-pair	missed_only_move	queen	60	0
+all-pair	missed_only_move	king	84	3
+all-pair	missed_win	pawn	39	2
+all-pair	missed_win	knight	33	1
+all-pair	missed_win	bishop	33	0
+all-pair	missed_win	rook	28	0
+all-pair	missed_win	queen	24	0
+all-pair	missed_win	king	22	0
+all-pair	greedy_capture	pawn	12	0
+all-pair	greedy_capture	knight	84	0
+all-pair	greedy_capture	bishop	160	7
+all-pair	greedy_capture	rook	93	3
+all-pair	greedy_capture	queen	297	5
+all-pair	greedy_capture	nothing	27	0
+all-pair	pawn_takes_capture	knight	173	3
+all-pair	pawn_takes_capture	bishop	157	3
+all-pair	pawn_takes_capture	rook	29	1
+all-pair	pawn_takes_capture	queen	126	2
+all-pair	pawn_takes_quiet	knight	592	3
+all-pair	pawn_takes_quiet	bishop	961	2
+all-pair	pawn_takes_quiet	rook	163	0
+all-pair	pawn_takes_quiet	queen	466	1
+all-pair	slip_better	pawn	881	115
+all-pair	slip_better	knight	680	74
+all-pair	slip_better	bishop	671	57
+all-pair	slip_better	rook	435	23
+all-pair	slip_better	queen	588	51
+all-pair	slip_better	king	384	25
+all-pair	slip_worse	pawn	921	58
+all-pair	slip_worse	knight	655	25
+all-pair	slip_worse	bishop	535	18
+all-pair	slip_worse	rook	451	8
+all-pair	slip_worse	queen	475	12
+all-pair	slip_worse	king	781	24
+all-kind	missed_mate	28	12
+all-kind	hung_piece	1310	49
+all-kind	ignored_threat	417	47
+all-kind	missed_only_move	127	43
+all-kind	missed_win	95	3
+all-kind	greedy_capture	575	15
+all-kind	pawn_takes_capture	403	9
+all-kind	pawn_takes_quiet	1272	6
+all-kind	slip_better	1167	345
+all-kind	slip_worse	1217	145
+tier	easy	60	1091	624
+calib	easy	0	3	18	1.178375370118222
+danger	easy	0.9336502539047312	0.9543495316084765	0.7190255946585059	0.7719381537925903
+option	easy	missed_mate	pawn	0	2	0
+option	easy	missed_mate	pawn	1	1	0
+option	easy	missed_mate	pawn	2	1	1
+option	easy	missed_mate	knight	0	2	1
+option	easy	missed_mate	knight	1	1	0
+option	easy	missed_mate	knight	2	3	0
+option	easy	missed_mate	bishop	0	3	1
+option	easy	missed_mate	bishop	1	2	1
+option	easy	missed_mate	bishop	2	1	0
+option	easy	missed_mate	rook	0	1	0
+option	easy	missed_mate	rook	2	1	0
+option	easy	missed_mate	queen	0	2	0
+option	easy	missed_mate	queen	1	2	0
+option	easy	missed_mate	queen	2	15	4
+option	easy	missed_mate	king	0	1	0
+option	easy	missed_mate	king	2	11	2
+option	easy	hung_piece	pawn	0	15	1
+option	easy	hung_piece	pawn	1	12	1
+option	easy	hung_piece	pawn	2	11	0
+option	easy	hung_piece	knight	0	111	5
+option	easy	hung_piece	knight	1	102	5
+option	easy	hung_piece	knight	2	71	2
+option	easy	hung_piece	bishop	0	143	3
+option	easy	hung_piece	bishop	1	152	3
+option	easy	hung_piece	bishop	2	63	1
+option	easy	hung_piece	rook	0	24	0
+option	easy	hung_piece	rook	1	89	1
+option	easy	hung_piece	rook	2	98	2
+option	easy	hung_piece	queen	0	193	1
+option	easy	hung_piece	queen	1	147	3
+option	easy	hung_piece	queen	2	69	0
+option	easy	hung_piece	nothing	0	15	1
+option	easy	hung_piece	nothing	1	66	1
+option	easy	hung_piece	nothing	2	36	1
+option	easy	ignored_threat	knight	0	38	5
+option	easy	ignored_threat	knight	1	37	5
+option	easy	ignored_threat	knight	2	21	2
+option	easy	ignored_threat	bishop	0	38	4
+option	easy	ignored_threat	bishop	1	40	1
+option	easy	ignored_threat	bishop	2	16	1
+option	easy	ignored_threat	rook	0	10	2
+option	easy	ignored_threat	rook	1	26	2
+option	easy	ignored_threat	rook	2	34	4
+option	easy	ignored_threat	queen	0	20	0
+option	easy	ignored_threat	queen	1	19	4
+option	easy	ignored_threat	queen	2	13	1
+option	easy	missed_only_move	pawn	0	24	6
+option	easy	missed_only_move	pawn	1	32	9
+option	easy	missed_only_move	pawn	2	16	2
+option	easy	missed_only_move	knight	0	20	4
+option	easy	missed_only_move	knight	1	27	8
+option	easy	missed_only_move	knight	2	15	2
+option	easy	missed_only_move	bishop	0	21	1
+option	easy	missed_only_move	bishop	1	27	1
+option	easy	missed_only_move	bishop	2	12	0
+option	easy	missed_only_move	rook	0	17	0
+option	easy	missed_only_move	rook	1	22	2
+option	easy	missed_only_move	rook	2	15	3
+option	easy	missed_only_move	queen	0	19	0
+option	easy	missed_only_move	queen	1	20	0
+option	easy	missed_only_move	queen	2	3	0
+option	easy	missed_only_move	king	0	18	0
+option	easy	missed_only_move	king	1	28	1
+option	easy	missed_only_move	king	2	20	2
+option	easy	missed_win	pawn	0	11	0
+option	easy	missed_win	pawn	1	11	1
+option	easy	missed_win	pawn	2	6	1
+option	easy	missed_win	knight	0	8	0
+option	easy	missed_win	knight	1	4	0
+option	easy	missed_win	knight	2	9	1
+option	easy	missed_win	bishop	0	9	0
+option	easy	missed_win	bishop	1	9	0
+option	easy	missed_win	bishop	2	13	0
+option	easy	missed_win	rook	0	3	0
+option	easy	missed_win	rook	1	7	0
+option	easy	missed_win	rook	2	13	0
+option	easy	missed_win	queen	0	7	0
+option	easy	missed_win	queen	1	7	0
+option	easy	missed_win	queen	2	4	0
+option	easy	missed_win	king	0	3	0
+option	easy	missed_win	king	1	2	0
+option	easy	missed_win	king	2	12	0
+option	easy	greedy_capture	pawn	0	7	0
+option	easy	greedy_capture	pawn	1	3	0
+option	easy	greedy_capture	pawn	2	1	0
+option	easy	greedy_capture	knight	0	25	0
+option	easy	greedy_capture	knight	1	27	0
+option	easy	greedy_capture	knight	2	3	0
+option	easy	greedy_capture	bishop	0	57	1
+option	easy	greedy_capture	bishop	1	31	1
+option	easy	greedy_capture	bishop	2	19	2
+option	easy	greedy_capture	rook	0	1	0
+option	easy	greedy_capture	rook	1	19	0
+option	easy	greedy_capture	rook	2	36	2
+option	easy	greedy_capture	queen	0	90	0
+option	easy	greedy_capture	queen	1	79	1
+option	easy	greedy_capture	queen	2	33	0
+option	easy	greedy_capture	nothing	0	5	0
+option	easy	greedy_capture	nothing	1	3	0
+option	easy	greedy_capture	nothing	2	5	0
+option	easy	pawn_takes_capture	knight	0	81	0
+option	easy	pawn_takes_capture	knight	1	34	3
+option	easy	pawn_takes_capture	knight	2	10	0
+option	easy	pawn_takes_capture	bishop	0	46	0
+option	easy	pawn_takes_capture	bishop	1	46	0
+option	easy	pawn_takes_capture	bishop	2	27	0
+option	easy	pawn_takes_capture	rook	1	4	0
+option	easy	pawn_takes_capture	rook	2	5	1
+option	easy	pawn_takes_capture	queen	0	24	0
+option	easy	pawn_takes_capture	queen	1	42	0
+option	easy	pawn_takes_capture	queen	2	17	0
+option	easy	pawn_takes_quiet	knight	0	188	0
+option	easy	pawn_takes_quiet	knight	1	154	2
+option	easy	pawn_takes_quiet	knight	2	63	0
+option	easy	pawn_takes_quiet	bishop	0	361	2
+option	easy	pawn_takes_quiet	bishop	1	188	0
+option	easy	pawn_takes_quiet	bishop	2	77	0
+option	easy	pawn_takes_quiet	rook	0	8	0
+option	easy	pawn_takes_quiet	rook	1	23	0
+option	easy	pawn_takes_quiet	rook	2	61	0
+option	easy	pawn_takes_quiet	queen	0	140	0
+option	easy	pawn_takes_quiet	queen	1	131	1
+option	easy	pawn_takes_quiet	queen	2	37	0
+option	easy	slip_better	pawn	0	324	54
+option	easy	slip_better	pawn	1	171	20
+option	easy	slip_better	pawn	2	80	8
+option	easy	slip_better	knight	0	266	33
+option	easy	slip_better	knight	1	122	10
+option	easy	slip_better	knight	2	58	10
+option	easy	slip_better	bishop	0	265	29
+option	easy	slip_better	bishop	1	146	12
+option	easy	slip_better	bishop	2	51	5
+option	easy	slip_better	rook	0	111	2
+option	easy	slip_better	rook	1	117	7
+option	easy	slip_better	rook	2	66	7
+option	easy	slip_better	queen	0	235	17
+option	easy	slip_better	queen	1	130	13
+option	easy	slip_better	queen	2	37	8
+option	easy	slip_better	king	0	71	6
+option	easy	slip_better	king	1	99	3
+option	easy	slip_better	king	2	70	9
+option	easy	slip_worse	pawn	0	359	22
+option	easy	slip_worse	pawn	1	162	10
+option	easy	slip_worse	pawn	2	59	1
+option	easy	slip_worse	knight	0	290	8
+option	easy	slip_worse	knight	1	95	4
+option	easy	slip_worse	knight	2	44	1
+option	easy	slip_worse	bishop	0	196	7
+option	easy	slip_worse	bishop	1	89	3
+option	easy	slip_worse	bishop	2	45	1
+option	easy	slip_worse	rook	0	158	2
+option	easy	slip_worse	rook	1	101	2
+option	easy	slip_worse	rook	2	48	1
+option	easy	slip_worse	queen	0	211	6
+option	easy	slip_worse	queen	1	85	2
+option	easy	slip_worse	queen	2	21	0
+option	easy	slip_worse	king	0	285	2
+option	easy	slip_worse	king	1	112	3
+option	easy	slip_worse	king	2	89	7
+piece	easy	0	pawn	110	109.86807073619214
+piece	easy	0	knight	78	60.56138743572002
+piece	easy	0	bishop	45	45.98748736632288
+piece	easy	0	rook	1	5.068043108646484
+piece	easy	0	queen	22	33.318568384510314
+piece	easy	0	king	11	12.196442968609137
+piece	easy	1	pawn	45	45.04747302257031
+piece	easy	1	knight	37	36.06694468127907
+piece	easy	1	bishop	39	34.753591089566356
+piece	easy	1	rook	18	18.956844470272248
+piece	easy	1	queen	23	22.42562143952775
+piece	easy	1	king	17	21.749525296784356
+piece	easy	2	pawn	23	24.095183806561558
+piece	easy	2	knight	21	23.067014005945893
+piece	easy	2	bishop	21	19.257700877553816
+piece	easy	2	rook	31	30.030829911402684
+piece	easy	2	queen	29	23.268407959682957
+piece	easy	2	king	53	58.28086343885343
+grade	easy	great	37	37
+grade	easy	best	264	205.07919221767176
+grade	easy	excellent	200	181.2891039031528
+grade	easy	good	123	200.6317038791735
+book	easy	1	60	49
+book	easy	2	60	17
+book	easy	3	60	6
+book	easy	4	60	0
+book	easy	5	60	0
+book	easy	6	58	0
+book	easy	7	54	0
+book	easy	8	53	0
+book	easy	9	53	0
+book	easy	10	49	0
+book	easy	11	47	0
+book	easy	12	43	0
+book	easy	13	40	0
+book	easy	14	36	0
+book	easy	15	32	0
+book	easy	16	31	0
+book	easy	17	27	0
+book	easy	18	27	0
+book	easy	19	26	0
+book	easy	20	21	0
+book	easy	21	19	0
+book	easy	22	19	0
+book	easy	23	17	0
+book	easy	24	17	0
+book	easy	25	15	0
+book	easy	26	14	0
+book	easy	27	13	0
+book	easy	28	12	0
+book	easy	29	12	0
+book	easy	30	10	0
+book	easy	31	8	0
+book	easy	32	7	0
+book	easy	33	7	0
+book	easy	34	7	0
+book	easy	35	7	0
+book	easy	36	6	0
+book	easy	37	6	0
+book	easy	38	6	0
+book	easy	39	6	0
+book	easy	40	6	0
+book	easy	41	5	0
+book	easy	42	5	0
+book	easy	43	5	0
+book	easy	44	5	0
+book	easy	45	3	0
+book	easy	46	3	0
+book	easy	47	2	0
+book	easy	48	2	0
+book	easy	49	2	0
+book	easy	50	2	0
+book	easy	51	2	0
+book	easy	52	2	0
+book	easy	53	2	0
+book	easy	54	1	0
+book	easy	55	1	0
+book	easy	56	1	0
+book	easy	57	1	0
+book	easy	58	1	0
+book	easy	59	1	0
+book	easy	60	1	0
+book	easy	61	1	0
+book	easy	62	1	0
+book	easy	63	1	0
+book	easy	64	1	0
+book	easy	65	1	0
+book	easy	66	1	0
+book	easy	67	1	0
+book	easy	68	1	0
+book	easy	69	1	0
+book	easy	70	1	0
+book	easy	71	1	0
+book	easy	72	1	0
+book	easy	73	1	0
+book	easy	74	1	0
+book	easy	75	1	0
+book	easy	76	1	0
+book	easy	77	1	0
+book	easy	78	1	0
+think	easy	common	6	3
+think	easy	common	11	2
+think	easy	common	39	1
+think	easy	common	44	1
+think	easy	common	50	3
+think	easy	common	56	5
+think	easy	common	61	3
+think	easy	common	67	4
+think	easy	common	72	7
+think	easy	common	78	6
+think	easy	other	83	1
+think	easy	common	83	4
+think	easy	common	89	6
+think	easy	common	94	10
+think	easy	common	100	7
+think	easy	common	106	11
+think	easy	other	111	1
+think	easy	common	111	4
+think	easy	other	117	3
+think	easy	common	117	9
+think	easy	other	122	1
+think	easy	common	122	11
+think	easy	common	128	6
+think	easy	other	133	3
+think	easy	common	133	6
+think	easy	common	139	11
+think	easy	common	144	3
+think	easy	other	150	3
+think	easy	common	150	6
+think	easy	common	156	12
+think	easy	common	161	8
+think	easy	other	167	2
+think	easy	common	167	5
+think	easy	common	172	8
+think	easy	other	178	1
+think	easy	common	178	6
+think	easy	other	183	1
+think	easy	common	183	4
+think	easy	common	189	5
+think	easy	common	194	9
+think	easy	common	200	4
+think	easy	common	206	7
+think	easy	common	211	4
+think	easy	common	217	9
+think	easy	other	222	1
+think	easy	common	222	3
+think	easy	common	228	4
+think	easy	other	233	6
+think	easy	common	233	7
+think	easy	common	239	9
+think	easy	other	244	2
+think	easy	common	244	9
+think	easy	other	250	2
+think	easy	common	250	4
+think	easy	common	256	4
+think	easy	common	261	4
+think	easy	other	267	5
+think	easy	common	267	7
+think	easy	common	272	3
+think	easy	other	278	1
+think	easy	common	278	3
+think	easy	other	283	3
+think	easy	common	283	6
+think	easy	common	289	5
+think	easy	common	294	5
+think	easy	other	300	5
+think	easy	common	300	5
+think	easy	common	306	2
+think	easy	common	311	9
+think	easy	other	317	4
+think	easy	common	317	4
+think	easy	other	322	1
+think	easy	common	322	2
+think	easy	common	328	5
+think	easy	other	333	5
+think	easy	common	333	3
+think	easy	common	339	7
+think	easy	common	344	1
+think	easy	other	350	5
+think	easy	common	350	5
+think	easy	common	356	2
+think	easy	common	361	8
+think	easy	other	367	6
+think	easy	common	367	7
+think	easy	common	372	7
+think	easy	other	378	1
+think	easy	common	378	4
+think	easy	other	383	3
+think	easy	common	383	2
+think	easy	other	389	1
+think	easy	common	389	7
+think	easy	common	394	5
+think	easy	other	400	7
+think	easy	common	400	3
+think	easy	common	406	5
+think	easy	other	411	1
+think	easy	common	411	1
+think	easy	other	417	2
+think	easy	common	417	3
+think	easy	other	422	1
+think	easy	common	422	2
+think	easy	common	428	5
+think	easy	other	433	4
+think	easy	common	433	5
+think	easy	common	439	1
+think	easy	common	450	5
+think	easy	common	456	2
+think	easy	common	461	5
+think	easy	other	467	5
+think	easy	common	467	1
+think	easy	common	472	5
+think	easy	other	478	1
+think	easy	common	483	7
+think	easy	common	489	3
+think	easy	common	494	2
+think	easy	other	500	4
+think	easy	common	500	5
+think	easy	common	506	2
+think	easy	other	511	1
+think	easy	common	511	3
+think	easy	other	517	1
+think	easy	common	517	4
+think	easy	common	522	5
+think	easy	common	528	3
+think	easy	other	533	6
+think	easy	common	533	5
+think	easy	common	539	4
+think	easy	common	544	6
+think	easy	other	550	2
+think	easy	common	550	3
+think	easy	other	556	1
+think	easy	common	556	3
+think	easy	common	561	3
+think	easy	other	567	3
+think	easy	common	567	3
+think	easy	common	572	1
+think	easy	common	578	2
+think	easy	other	583	2
+think	easy	common	583	1
+think	easy	other	589	1
+think	easy	common	589	2
+think	easy	common	594	2
+think	easy	other	600	4
+think	easy	common	600	1
+think	easy	common	606	1
+think	easy	other	611	1
+think	easy	common	611	1
+think	easy	other	617	4
+think	easy	common	617	6
+think	easy	other	622	2
+think	easy	common	622	2
+think	easy	common	628	1
+think	easy	other	633	3
+think	easy	common	633	3
+think	easy	common	639	2
+think	easy	other	644	1
+think	easy	common	644	3
+think	easy	other	650	3
+think	easy	common	650	1
+think	easy	common	661	4
+think	easy	other	667	3
+think	easy	common	667	3
+think	easy	common	672	4
+think	easy	common	678	1
+think	easy	other	683	5
+think	easy	common	683	5
+think	easy	common	689	1
+think	easy	common	694	4
+think	easy	other	700	2
+think	easy	common	700	6
+think	easy	common	706	4
+think	easy	common	711	1
+think	easy	other	717	5
+think	easy	common	717	2
+think	easy	other	722	2
+think	easy	common	722	3
+think	easy	common	728	3
+think	easy	common	733	3
+think	easy	common	739	2
+think	easy	other	744	1
+think	easy	common	744	1
+think	easy	other	750	2
+think	easy	common	750	1
+think	easy	common	756	3
+think	easy	common	761	2
+think	easy	other	767	4
+think	easy	common	767	1
+think	easy	common	772	3
+think	easy	other	778	1
+think	easy	common	778	1
+think	easy	other	783	4
+think	easy	common	789	2
+think	easy	common	794	2
+think	easy	other	800	1
+think	easy	common	800	2
+think	easy	common	811	2
+think	easy	common	817	1
+think	easy	common	822	1
+think	easy	common	828	2
+think	easy	other	833	1
+think	easy	common	833	1
+think	easy	common	839	1
+think	easy	common	844	3
+think	easy	other	850	1
+think	easy	common	850	1
+think	easy	other	856	1
+think	easy	common	861	1
+think	easy	other	867	1
+think	easy	common	867	3
+think	easy	common	872	1
+think	easy	common	878	3
+think	easy	other	883	2
+think	easy	common	883	3
+think	easy	common	889	2
+think	easy	common	894	1
+think	easy	other	900	3
+think	easy	common	911	3
+think	easy	other	917	3
+think	easy	common	917	3
+think	easy	common	922	2
+think	easy	common	928	2
+think	easy	other	933	2
+think	easy	common	933	2
+think	easy	common	939	3
+think	easy	common	944	1
+think	easy	other	950	1
+think	easy	common	950	1
+think	easy	common	956	2
+think	easy	common	961	2
+think	easy	other	967	5
+think	easy	common	967	2
+think	easy	common	972	2
+think	easy	other	978	1
+think	easy	common	978	1
+think	easy	other	983	2
+think	easy	common	994	3
+think	easy	other	1000	3
+think	easy	common	1000	2
+think	easy	common	1006	1
+think	easy	other	1011	1
+think	easy	other	1017	1
+think	easy	common	1017	3
+think	easy	common	1022	1
+think	easy	common	1028	1
+think	easy	other	1033	4
+think	easy	common	1033	2
+think	easy	common	1039	1
+think	easy	common	1050	2
+think	easy	common	1056	2
+think	easy	common	1061	2
+think	easy	other	1067	1
+think	easy	common	1072	1
+think	easy	common	1078	3
+think	easy	other	1083	1
+think	easy	common	1094	1
+think	easy	other	1100	1
+think	easy	common	1100	1
+think	easy	other	1111	1
+think	easy	other	1117	3
+think	easy	common	1117	4
+think	easy	common	1128	1
+think	easy	other	1133	1
+think	easy	common	1144	3
+think	easy	common	1156	1
+think	easy	other	1167	1
+think	easy	common	1178	1
+think	easy	other	1183	3
+think	easy	common	1183	1
+think	easy	common	1189	1
+think	easy	other	1200	2
+think	easy	common	1200	2
+think	easy	common	1206	1
+think	easy	common	1211	2
+think	easy	common	1217	2
+think	easy	common	1222	1
+think	easy	common	1228	2
+think	easy	other	1233	5
+think	easy	common	1239	2
+think	easy	common	1244	1
+think	easy	other	1250	2
+think	easy	common	1250	2
+think	easy	common	1256	2
+think	easy	common	1261	1
+think	easy	other	1267	4
+think	easy	common	1267	1
+think	easy	common	1283	1
+think	easy	other	1300	3
+think	easy	common	1306	1
+think	easy	common	1311	1
+think	easy	other	1317	2
+think	easy	common	1317	3
+think	easy	common	1322	1
+think	easy	common	1328	1
+think	easy	common	1344	1
+think	easy	common	1350	1
+think	easy	common	1356	1
+think	easy	common	1361	2
+think	easy	common	1367	2
+think	easy	common	1372	2
+think	easy	other	1378	1
+think	easy	other	1383	1
+think	easy	common	1383	1
+think	easy	other	1389	2
+think	easy	common	1389	1
+think	easy	common	1394	1
+think	easy	other	1400	1
+think	easy	common	1400	1
+think	easy	common	1411	1
+think	easy	common	1417	2
+think	easy	other	1450	1
+think	easy	common	1450	2
+think	easy	common	1456	1
+think	easy	common	1461	1
+think	easy	other	1467	2
+think	easy	common	1467	1
+think	easy	common	1472	1
+think	easy	other	1483	2
+think	easy	common	1483	1
+think	easy	common	1489	1
+think	easy	other	1500	2
+think	easy	common	1500	2
+think	easy	common	1506	2
+think	easy	common	1511	1
+think	easy	other	1517	1
+think	easy	common	1528	1
+think	easy	other	1533	3
+think	easy	common	1533	1
+think	easy	common	1539	1
+think	easy	other	1550	2
+think	easy	common	1556	1
+think	easy	other	1567	3
+think	easy	common	1578	1
+think	easy	common	1594	2
+think	easy	other	1600	3
+think	easy	common	1611	1
+think	easy	other	1617	2
+think	easy	common	1644	2
+think	easy	other	1650	2
+think	easy	common	1650	1
+think	easy	common	1656	1
+think	easy	other	1667	1
+think	easy	common	1672	2
+think	easy	common	1689	1
+think	easy	common	1706	2
+think	easy	other	1711	1
+think	easy	other	1717	1
+think	easy	common	1717	1
+think	easy	other	1722	1
+think	easy	common	1728	1
+think	easy	common	1744	2
+think	easy	other	1756	1
+think	easy	common	1761	3
+think	easy	other	1767	2
+think	easy	common	1767	2
+think	easy	other	1778	1
+think	easy	other	1789	1
+think	easy	other	1800	2
+think	easy	common	1811	1
+think	easy	other	1817	1
+think	easy	common	1817	1
+think	easy	other	1822	1
+think	easy	common	1828	1
+think	easy	common	1833	1
+think	easy	other	1850	1
+think	easy	common	1856	1
+think	easy	other	1867	2
+think	easy	common	1867	1
+think	easy	common	1883	2
+think	easy	common	1894	1
+think	easy	other	1900	3
+think	easy	other	1917	1
+think	easy	common	1917	2
+think	easy	other	1933	2
+think	easy	other	1950	1
+think	easy	common	1950	1
+think	easy	other	1956	1
+think	easy	common	1961	1
+think	easy	common	1989	1
+think	easy	other	2000	1
+think	easy	other	2011	1
+think	easy	other	2017	1
+think	easy	common	2033	1
+think	easy	other	2050	1
+think	easy	common	2056	1
+think	easy	common	2089	1
+think	easy	common	2094	1
+think	easy	other	2133	1
+think	easy	common	2133	2
+think	easy	other	2167	4
+think	easy	common	2172	1
+think	easy	other	2183	2
+think	easy	other	2200	1
+think	easy	common	2206	1
+think	easy	other	2217	1
+think	easy	other	2250	1
+think	easy	common	2250	1
+think	easy	other	2267	2
+think	easy	common	2267	1
+think	easy	other	2283	1
+think	easy	common	2294	1
+think	easy	common	2306	1
+think	easy	other	2317	2
+think	easy	common	2344	1
+think	easy	other	2400	2
+think	easy	other	2433	1
+think	easy	other	2450	1
+think	easy	other	2456	1
+think	easy	other	2467	1
+think	easy	other	2478	1
+think	easy	other	2483	1
+think	easy	common	2561	1
+think	easy	other	2567	2
+think	easy	common	2567	1
+think	easy	other	2578	1
+think	easy	other	2583	1
+think	easy	other	2600	2
+think	easy	other	2622	1
+think	easy	other	2644	1
+think	easy	common	2678	1
+think	easy	other	2683	2
+think	easy	other	2733	2
+think	easy	common	2756	1
+think	easy	other	2767	1
+think	easy	other	2783	1
+think	easy	common	2783	1
+think	easy	other	2817	1
+think	easy	other	2833	1
+think	easy	other	2867	1
+think	easy	common	2889	1
+think	easy	other	2989	1
+think	easy	common	2994	1
+think	easy	common	3017	1
+think	easy	common	3028	1
+think	easy	other	3067	1
+think	easy	other	3083	1
+think	easy	other	3100	1
+think	easy	common	3117	1
+think	easy	common	3128	1
+think	easy	common	3139	1
+think	easy	other	3150	1
+think	easy	other	3156	1
+think	easy	common	3161	1
+think	easy	other	3167	1
+think	easy	other	3233	2
+think	easy	other	3250	1
+think	easy	other	3283	1
+think	easy	other	3317	1
+think	easy	other	3367	1
+think	easy	common	3367	1
+think	easy	common	3372	1
+think	easy	common	3378	1
+think	easy	other	3417	2
+think	easy	common	3422	1
+think	easy	common	3428	1
+think	easy	other	3433	1
+think	easy	common	3439	1
+think	easy	common	3456	2
+think	easy	common	3483	1
+think	easy	common	3589	1
+think	easy	other	3617	1
+think	easy	other	3633	1
+think	easy	other	3683	1
+think	easy	other	3717	1
+think	easy	other	3778	1
+think	easy	other	3800	2
+think	easy	common	3811	1
+think	easy	other	3817	1
+think	easy	common	3817	1
+think	easy	other	3850	1
+think	easy	common	3894	1
+think	easy	other	3917	1
+think	easy	other	3950	1
+think	easy	other	3967	2
+think	easy	common	4078	1
+think	easy	other	4083	1
+think	easy	other	4117	1
+think	easy	other	4156	1
+think	easy	other	4189	1
+think	easy	other	4222	1
+think	easy	other	4233	1
+think	easy	other	4517	1
+think	easy	common	4517	1
+think	easy	other	4556	1
+think	easy	other	4583	2
+think	easy	other	4650	1
+think	easy	other	4667	1
+think	easy	other	4750	1
+think	easy	common	4783	1
+think	easy	other	4817	1
+think	easy	common	4967	1
+think	easy	common	5322	1
+think	easy	other	5417	1
+think	easy	other	5589	1
+think	easy	other	5617	1
+think	easy	other	5733	1
+think	easy	other	5817	1
+think	easy	common	6344	1
+think	easy	other	6550	1
+think	easy	other	6667	1
+think	easy	common	6850	1
+think	easy	common	7256	1
+think	easy	other	7417	1
+think	easy	other	7622	1
+think	easy	common	7656	1
+think	easy	common	7817	1
+think	easy	other	7833	1
+think	easy	other	8100	1
+think	easy	other	8111	1
+think	easy	other	9278	1
+think	easy	other	10350	1
+think	easy	other	10533	1
+think	easy	other	11350	1
+think	easy	common	13644	1
+think	easy	common	14683	1
+weight	easy	one-pick	g_exc	-0.1786485161076648
+weight	easy	one-pick	g_good	-0.8485921602545499
+weight	easy	one-pick	g_great	-0.19735320474000606
+weight	easy	one-pick	k_missed_mate	-0.560900526432685
+weight	easy	one-pick	k_hung_piece	-2.3439252602299305
+weight	easy	one-pick	k_ignored_threat	-2.416786978188909
+weight	easy	one-pick	k_missed_only_move	-0.9562223818140165
+weight	easy	one-pick	k_missed_win	-1.8953711923531391
+weight	easy	one-pick	k_greedy_capture	-4.162830287202873
+weight	easy	one-pick	k_pawn_takes_capture	-4.0374920072558025
+weight	easy	one-pick	k_pawn_takes_quiet	-3.938458029848485
+weight	easy	one-pick	k_slip_better	-0.9721972121255322
+weight	easy	one-pick	k_slip_worse	-1.8069972705909232
+weight	easy	one-pick	p_N	0.1943055656849315
+weight	easy	one-pick	p_B	-0.10906678435830656
+weight	easy	one-pick	p_R	-0.15405217901154888
+weight	easy	one-pick	p_Q	-0.7024462207481293
+weight	easy	one-pick	p_K	-0.30507946363382327
+weight	easy	one-pick	takes_back	1.9769902624591857
+weight	easy	one-pick	hits_mover	-0.005281130068121199
+weight	easy	one-pick	capture	1.4321925430346394
+weight	easy	one-pick	check	1.2207496785579202
+weight	easy	one-pick	escape	1.3042393956346967
+weight	easy	one-pick	same_piece	0.22708440906859548
+weight	easy	one-pick	threat	0.9506791601923318
+weight	easy	one-pick	capture_ahead	0.45729053849881257
+weight	easy	one-pick	underpromote	-1.2087446015848269
+weight	easy	one-pick	castle	1.9243667690371007
+weight	easy	one-pick	weak_after_weak	0.40612225160477594
+weight	easy	one-pick	weak_mid	0.10898924681138049
+weight	easy	one-pick	weak_end	0.23495939013706243
+weight	easy	one-pick-control	g_exc	-0.13071760846791058
+weight	easy	one-pick-control	g_good	-0.7407849778939699
+weight	easy	one-pick-control	g_great	-0.04728306101729337
+weight	easy	one-pick-control	k_missed_mate	-0.3205734061368825
+weight	easy	one-pick-control	k_hung_piece	-0.9994191912517099
+weight	easy	one-pick-control	k_ignored_threat	-1.9997982275803492
+weight	easy	one-pick-control	k_missed_only_move	-0.4886933632845483
+weight	easy	one-pick-control	k_missed_win	-1.7416651004798325
+weight	easy	one-pick-control	k_greedy_capture	-2.7603612242082622
+weight	easy	one-pick-control	k_pawn_takes_capture	-2.830619643539798
+weight	easy	one-pick-control	k_pawn_takes_quiet	-2.5449486949212266
+weight	easy	one-pick-control	k_slip_better	-0.8780625390937536
+weight	easy	one-pick-control	k_slip_worse	-1.6367007439610988
+weight	easy	one-pick-control	p_N	0.14509988766840973
+weight	easy	one-pick-control	p_B	-0.18277938748630965
+weight	easy	one-pick-control	p_R	-0.05475004662283236
+weight	easy	one-pick-control	p_Q	-0.7607899812595073
+weight	easy	one-pick-control	p_K	-0.1181117147001851
+weight	easy	one-pick-control	takes_back	1.6520865572408168
+weight	easy	one-pick-control	hits_mover	-0.0012870986356107918
+weight	easy	one-pick-control	capture	1.3751712501456765
+weight	easy	one-pick-control	check	1.2263806803264867
+weight	easy	one-pick-control	escape	0.5784177500911891
+weight	easy	one-pick-control	same_piece	0.19128260431343203
+weight	easy	one-pick-control	threat	0.8415035966320258
+weight	easy	one-pick-control	capture_ahead	0.2766239748692845
+weight	easy	one-pick-control	underpromote	-1.0602496405834019
+weight	easy	one-pick-control	castle	2.036148406553082
+weight	easy	one-pick-control	weak_after_weak	0.48735012267150835
+weight	easy	one-pick-control	weak_mid	0.11106862352839222
+weight	easy	one-pick-control	weak_end	0.3015257330446676
+weight	easy	one-pick-control	control_unsafe	-0.7395309192722812
+weight	easy	one-pick-control	control_focus	0.5705655277824948
+weight	easy	one-pick-control	control_new_piece	0.7738288713413571
+weight	easy	one-pick-control	control_own_ctrl	0.05299232132399188
+weight	easy	one-pick-control	control_opp_ctrl	0.016579040189652266
+weight	easy	one-pick-control	control_space	0.03435514488996843
+weight	easy	one-pick-control	control_escape	0.9040144152432754
+weight	easy	one-pick-control	control_my_danger	-0.6983519601957755
+weight	easy	one-pick-control	control_material	0.23085708638519406
+weight	easy	one-pick-habits	g_exc	-0.05439765553138858
+weight	easy	one-pick-habits	g_good	-0.4148801145999626
+weight	easy	one-pick-habits	g_great	0.07702916934595755
+weight	easy	one-pick-habits	k_missed_mate	0.22627041922557195
+weight	easy	one-pick-habits	k_hung_piece	-0.13785568923140157
+weight	easy	one-pick-habits	k_ignored_threat	-0.8586618483760443
+weight	easy	one-pick-habits	k_missed_only_move	-0.1504144481077105
+weight	easy	one-pick-habits	k_missed_win	-1.1081248904038312
+weight	easy	one-pick-habits	k_greedy_capture	-1.0580968155713912
+weight	easy	one-pick-habits	k_pawn_takes_capture	-1.2550914309860561
+weight	easy	one-pick-habits	k_pawn_takes_quiet	-1.43007941757813
+weight	easy	one-pick-habits	k_slip_better	-0.3723607217078363
+weight	easy	one-pick-habits	k_slip_worse	-0.8869603162670985
+weight	easy	one-pick-habits	p_N	0.06159366288430341
+weight	easy	one-pick-habits	p_B	-0.1154085621819816
+weight	easy	one-pick-habits	p_R	0.15277735750212793
+weight	easy	one-pick-habits	p_Q	-0.291486081702711
+weight	easy	one-pick-habits	p_K	0.1551778838271848
+weight	easy	one-pick-habits	takes_back	0.42523425867939957
+weight	easy	one-pick-habits	hits_mover	-0.1593403504167988
+weight	easy	one-pick-habits	capture	0.1957329676049093
+weight	easy	one-pick-habits	check	0.3405592463987276
+weight	easy	one-pick-habits	escape	0.36144300420718456
+weight	easy	one-pick-habits	same_piece	-0.19339536489349518
+weight	easy	one-pick-habits	threat	0.2777804607486396
+weight	easy	one-pick-habits	capture_ahead	0.008489201046798978
+weight	easy	one-pick-habits	underpromote	-0.7914164977033585
+weight	easy	one-pick-habits	castle	0.08235677443358233
+weight	easy	one-pick-habits	weak_after_weak	0.4181744412867327
+weight	easy	one-pick-habits	weak_mid	-0.15408795382483206
+weight	easy	one-pick-habits	weak_end	-0.10247057030971503
+weight	easy	one-pick-habits	control_unsafe	-0.3157241393004511
+weight	easy	one-pick-habits	control_focus	0.25455522999973296
+weight	easy	one-pick-habits	control_new_piece	0.38005627247986173
+weight	easy	one-pick-habits	control_own_ctrl	0.007348022790519945
+weight	easy	one-pick-habits	control_opp_ctrl	-0.010602560970936125
+weight	easy	one-pick-habits	control_space	-0.011648035053774576
+weight	easy	one-pick-habits	control_escape	0.1694060970803261
+weight	easy	one-pick-habits	control_my_danger	-0.37852447397049044
+weight	easy	one-pick-habits	control_material	0.018597556250771644
+weight	easy	one-pick-habits	drops_3	-0.22844812640371578
+weight	easy	one-pick-habits	drops_5	-0.07676711213074972
+weight	easy	one-pick-habits	habit	0.7865594763057264
+tier	mid	60	1048	667
+calib	mid	2	3	12	1.0938705690860864
+danger	mid	1.0539628166946389	0.935744948508284	0.7671443909834001	0.7235293118385511
+option	mid	missed_mate	pawn	0	2	0
+option	mid	missed_mate	pawn	1	1	0
+option	mid	missed_mate	pawn	2	2	1
+option	mid	missed_mate	knight	0	2	1
+option	mid	missed_mate	knight	1	1	0
+option	mid	missed_mate	knight	2	5	0
+option	mid	missed_mate	bishop	0	3	1
+option	mid	missed_mate	bishop	1	2	0
+option	mid	missed_mate	bishop	2	2	0
+option	mid	missed_mate	rook	0	1	0
+option	mid	missed_mate	rook	1	1	0
+option	mid	missed_mate	rook	2	3	0
+option	mid	missed_mate	queen	0	2	0
+option	mid	missed_mate	queen	1	2	0
+option	mid	missed_mate	queen	2	5	1
+option	mid	missed_mate	king	0	1	0
+option	mid	missed_mate	king	2	4	0
+option	mid	hung_piece	pawn	0	17	1
+option	mid	hung_piece	pawn	1	17	1
+option	mid	hung_piece	pawn	2	11	0
+option	mid	hung_piece	knight	0	83	4
+option	mid	hung_piece	knight	1	102	3
+option	mid	hung_piece	knight	2	74	1
+option	mid	hung_piece	bishop	0	143	4
+option	mid	hung_piece	bishop	1	156	3
+option	mid	hung_piece	bishop	2	61	1
+option	mid	hung_piece	rook	0	23	1
+option	mid	hung_piece	rook	1	72	0
+option	mid	hung_piece	rook	2	77	2
+option	mid	hung_piece	queen	0	198	3
+option	mid	hung_piece	queen	1	136	3
+option	mid	hung_piece	queen	2	35	0
+option	mid	hung_piece	nothing	0	15	0
+option	mid	hung_piece	nothing	1	68	1
+option	mid	hung_piece	nothing	2	31	1
+option	mid	ignored_threat	knight	0	35	4
+option	mid	ignored_threat	knight	1	39	6
+option	mid	ignored_threat	knight	2	20	1
+option	mid	ignored_threat	bishop	0	38	4
+option	mid	ignored_threat	bishop	1	47	1
+option	mid	ignored_threat	bishop	2	14	0
+option	mid	ignored_threat	rook	0	15	5
+option	mid	ignored_threat	rook	1	26	3
+option	mid	ignored_threat	rook	2	18	2
+option	mid	ignored_threat	queen	0	28	0
+option	mid	ignored_threat	queen	1	15	1
+option	mid	ignored_threat	queen	2	6	1
+option	mid	missed_only_move	pawn	0	21	4
+option	mid	missed_only_move	pawn	1	17	1
+option	mid	missed_only_move	pawn	2	10	1
+option	mid	missed_only_move	knight	0	17	3
+option	mid	missed_only_move	knight	1	18	4
+option	mid	missed_only_move	knight	2	11	1
+option	mid	missed_only_move	bishop	0	20	0
+option	mid	missed_only_move	bishop	1	23	1
+option	mid	missed_only_move	bishop	2	7	0
+option	mid	missed_only_move	rook	0	13	0
+option	mid	missed_only_move	rook	1	14	1
+option	mid	missed_only_move	rook	2	9	0
+option	mid	missed_only_move	queen	0	19	0
+option	mid	missed_only_move	queen	1	11	0
+option	mid	missed_only_move	queen	2	4	0
+option	mid	missed_only_move	king	0	16	0
+option	mid	missed_only_move	king	1	18	0
+option	mid	missed_only_move	king	2	11	0
+option	mid	missed_win	pawn	0	10	0
+option	mid	missed_win	pawn	1	7	0
+option	mid	missed_win	pawn	2	6	1
+option	mid	missed_win	knight	0	6	0
+option	mid	missed_win	knight	1	5	0
+option	mid	missed_win	knight	2	7	1
+option	mid	missed_win	bishop	0	3	0
+option	mid	missed_win	bishop	1	9	0
+option	mid	missed_win	bishop	2	10	0
+option	mid	missed_win	rook	0	2	0
+option	mid	missed_win	rook	1	8	0
+option	mid	missed_win	rook	2	11	0
+option	mid	missed_win	queen	0	3	0
+option	mid	missed_win	queen	1	5	0
+option	mid	missed_win	queen	2	3	0
+option	mid	missed_win	king	0	1	0
+option	mid	missed_win	king	1	3	0
+option	mid	missed_win	king	2	9	0
+option	mid	greedy_capture	pawn	0	8	0
+option	mid	greedy_capture	pawn	1	2	0
+option	mid	greedy_capture	knight	0	18	0
+option	mid	greedy_capture	knight	1	25	0
+option	mid	greedy_capture	knight	2	2	0
+option	mid	greedy_capture	bishop	0	56	1
+option	mid	greedy_capture	bishop	1	41	3
+option	mid	greedy_capture	bishop	2	12	2
+option	mid	greedy_capture	rook	0	3	0
+option	mid	greedy_capture	rook	1	23	0
+option	mid	greedy_capture	rook	2	21	1
+option	mid	greedy_capture	queen	0	88	1
+option	mid	greedy_capture	queen	1	73	0
+option	mid	greedy_capture	queen	2	18	1
+option	mid	greedy_capture	nothing	0	4	0
+option	mid	greedy_capture	nothing	1	10	0
+option	mid	greedy_capture	nothing	2	4	0
+option	mid	pawn_takes_capture	knight	0	60	0
+option	mid	pawn_takes_capture	knight	1	31	3
+option	mid	pawn_takes_capture	knight	2	13	0
+option	mid	pawn_takes_capture	bishop	0	39	0
+option	mid	pawn_takes_capture	bishop	1	41	2
+option	mid	pawn_takes_capture	bishop	2	28	0
+option	mid	pawn_takes_capture	rook	0	4	0
+option	mid	pawn_takes_capture	rook	1	10	0
+option	mid	pawn_takes_capture	rook	2	9	0
+option	mid	pawn_takes_capture	queen	0	21	1
+option	mid	pawn_takes_capture	queen	1	42	1
+option	mid	pawn_takes_capture	queen	2	9	0
+option	mid	pawn_takes_quiet	knight	0	157	0
+option	mid	pawn_takes_quiet	knight	1	142	2
+option	mid	pawn_takes_quiet	knight	2	67	0
+option	mid	pawn_takes_quiet	bishop	0	359	2
+option	mid	pawn_takes_quiet	bishop	1	183	0
+option	mid	pawn_takes_quiet	bishop	2	67	0
+option	mid	pawn_takes_quiet	rook	0	8	0
+option	mid	pawn_takes_quiet	rook	1	26	0
+option	mid	pawn_takes_quiet	rook	2	32	0
+option	mid	pawn_takes_quiet	queen	0	118	0
+option	mid	pawn_takes_quiet	queen	1	121	0
+option	mid	pawn_takes_quiet	queen	2	26	0
+option	mid	slip_better	pawn	0	291	41
+option	mid	slip_better	pawn	1	162	18
+option	mid	slip_better	pawn	2	66	5
+option	mid	slip_better	knight	0	245	25
+option	mid	slip_better	knight	1	121	10
+option	mid	slip_better	knight	2	53	10
+option	mid	slip_better	bishop	0	232	23
+option	mid	slip_better	bishop	1	137	9
+option	mid	slip_better	bishop	2	54	5
+option	mid	slip_better	rook	0	87	2
+option	mid	slip_better	rook	1	104	5
+option	mid	slip_better	rook	2	60	4
+option	mid	slip_better	queen	0	216	16
+option	mid	slip_better	queen	1	106	6
+option	mid	slip_better	queen	2	20	4
+option	mid	slip_better	king	0	66	5
+option	mid	slip_better	king	1	101	3
+option	mid	slip_better	king	2	57	7
+option	mid	slip_worse	pawn	0	350	24
+option	mid	slip_worse	pawn	1	155	8
+option	mid	slip_worse	pawn	2	54	2
+option	mid	slip_worse	knight	0	269	13
+option	mid	slip_worse	knight	1	100	4
+option	mid	slip_worse	knight	2	47	1
+option	mid	slip_worse	bishop	0	194	6
+option	mid	slip_worse	bishop	1	93	2
+option	mid	slip_worse	bishop	2	47	1
+option	mid	slip_worse	rook	0	135	3
+option	mid	slip_worse	rook	1	99	3
+option	mid	slip_worse	rook	2	46	1
+option	mid	slip_worse	queen	0	200	6
+option	mid	slip_worse	queen	1	76	0
+option	mid	slip_worse	queen	2	9	0
+option	mid	slip_worse	king	0	282	4
+option	mid	slip_worse	king	1	108	4
+option	mid	slip_worse	king	2	66	2
+piece	mid	0	pawn	111	108.15544865524497
+piece	mid	0	knight	70	56.5019870855056
+piece	mid	0	bishop	52	49.399676818410704
+piece	mid	0	rook	2	4.799346430081388
+piece	mid	0	queen	25	39.25136492663358
+piece	mid	0	king	14	15.892176084124857
+piece	mid	1	pawn	60	59.44735467151632
+piece	mid	1	knight	60	47.96072183624183
+piece	mid	1	bishop	49	46.208319635362116
+piece	mid	1	rook	19	18.821061316941215
+piece	mid	1	queen	26	27.79903432481087
+piece	mid	1	king	23	36.763508215128645
+piece	mid	2	pawn	21	19.008387766149475
+piece	mid	2	knight	28	28.438146898172555
+piece	mid	2	bishop	20	17.81512356085248
+piece	mid	2	rook	18	18.94088845122425
+piece	mid	2	queen	11	9.174472457367191
+piece	mid	2	king	58	62.622980866234194
+grade	mid	brilliant	1	1
+grade	mid	great	42	42
+grade	mid	best	264	205.30739379980378
+grade	mid	excellent	234	229.605215506627
+grade	mid	good	126	189.08739069356596
+book	mid	1	60	53
+book	mid	2	60	19
+book	mid	3	60	8
+book	mid	4	60	0
+book	mid	5	60	0
+book	mid	6	56	0
+book	mid	7	53	0
+book	mid	8	53	0
+book	mid	9	53	0
+book	mid	10	50	0
+book	mid	11	47	0
+book	mid	12	44	0
+book	mid	13	40	0
+book	mid	14	39	0
+book	mid	15	35	0
+book	mid	16	34	0
+book	mid	17	32	0
+book	mid	18	31	0
+book	mid	19	29	0
+book	mid	20	23	0
+book	mid	21	23	0
+book	mid	22	21	0
+book	mid	23	18	0
+book	mid	24	16	0
+book	mid	25	15	0
+book	mid	26	14	0
+book	mid	27	12	0
+book	mid	28	11	0
+book	mid	29	11	0
+book	mid	30	8	0
+book	mid	31	7	0
+book	mid	32	7	0
+book	mid	33	7	0
+book	mid	34	6	0
+book	mid	35	5	0
+book	mid	36	4	0
+book	mid	37	4	0
+book	mid	38	4	0
+book	mid	39	4	0
+book	mid	40	4	0
+book	mid	41	3	0
+book	mid	42	3	0
+book	mid	43	3	0
+book	mid	44	3	0
+book	mid	45	3	0
+book	mid	46	3	0
+book	mid	47	1	0
+book	mid	48	1	0
+book	mid	49	1	0
+book	mid	50	1	0
+book	mid	51	1	0
+book	mid	52	1	0
+book	mid	53	1	0
+think	mid	common	0	1
+think	mid	common	6	5
+think	mid	other	33	1
+think	mid	common	33	1
+think	mid	common	44	4
+think	mid	common	50	5
+think	mid	common	56	8
+think	mid	common	61	5
+think	mid	other	67	1
+think	mid	common	67	8
+think	mid	common	72	9
+think	mid	common	78	6
+think	mid	other	83	1
+think	mid	common	83	7
+think	mid	common	89	5
+think	mid	common	94	10
+think	mid	common	100	10
+think	mid	common	106	9
+think	mid	other	111	1
+think	mid	common	111	5
+think	mid	common	117	9
+think	mid	other	122	1
+think	mid	common	122	11
+think	mid	common	128	6
+think	mid	other	133	2
+think	mid	common	133	7
+think	mid	common	139	9
+think	mid	common	144	3
+think	mid	other	150	3
+think	mid	common	150	9
+think	mid	common	156	7
+think	mid	common	161	6
+think	mid	other	167	1
+think	mid	common	167	7
+think	mid	common	172	6
+think	mid	other	178	1
+think	mid	common	178	7
+think	mid	other	183	1
+think	mid	common	183	8
+think	mid	common	189	5
+think	mid	common	194	8
+think	mid	other	200	1
+think	mid	common	200	2
+think	mid	common	206	4
+think	mid	common	211	4
+think	mid	common	217	9
+think	mid	other	222	1
+think	mid	common	222	4
+think	mid	common	228	5
+think	mid	other	233	5
+think	mid	common	233	5
+think	mid	common	239	6
+think	mid	other	244	1
+think	mid	common	244	5
+think	mid	other	250	3
+think	mid	common	250	3
+think	mid	common	256	3
+think	mid	common	261	7
+think	mid	other	267	2
+think	mid	common	267	10
+think	mid	common	272	2
+think	mid	other	278	1
+think	mid	common	278	3
+think	mid	other	283	1
+think	mid	common	283	7
+think	mid	common	289	4
+think	mid	common	294	5
+think	mid	other	300	2
+think	mid	common	300	4
+think	mid	common	306	8
+think	mid	other	311	1
+think	mid	common	311	4
+think	mid	other	317	1
+think	mid	common	317	2
+think	mid	other	322	1
+think	mid	common	322	2
+think	mid	common	328	4
+think	mid	other	333	1
+think	mid	common	333	4
+think	mid	common	339	6
+think	mid	common	344	2
+think	mid	other	350	5
+think	mid	common	350	8
+think	mid	other	356	1
+think	mid	common	356	2
+think	mid	common	361	5
+think	mid	other	367	3
+think	mid	common	367	2
+think	mid	common	372	3
+think	mid	other	378	2
+think	mid	common	378	4
+think	mid	other	383	2
+think	mid	common	383	2
+think	mid	other	389	1
+think	mid	common	389	5
+think	mid	common	394	5
+think	mid	common	400	4
+think	mid	common	406	4
+think	mid	other	411	1
+think	mid	common	411	1
+think	mid	other	417	2
+think	mid	common	417	1
+think	mid	other	422	1
+think	mid	common	422	3
+think	mid	common	428	6
+think	mid	other	433	3
+think	mid	common	433	1
+think	mid	common	439	1
+think	mid	other	444	1
+think	mid	common	444	3
+think	mid	common	450	7
+think	mid	common	456	1
+think	mid	common	461	3
+think	mid	other	467	2
+think	mid	common	467	5
+think	mid	common	472	4
+think	mid	other	478	1
+think	mid	common	483	6
+think	mid	common	489	2
+think	mid	common	494	2
+think	mid	other	500	3
+think	mid	common	500	7
+think	mid	common	506	2
+think	mid	other	511	1
+think	mid	common	511	2
+think	mid	other	517	2
+think	mid	common	517	5
+think	mid	other	522	1
+think	mid	common	522	3
+think	mid	common	528	2
+think	mid	other	533	3
+think	mid	common	533	4
+think	mid	common	539	4
+think	mid	common	544	5
+think	mid	other	550	1
+think	mid	common	550	2
+think	mid	other	556	1
+think	mid	common	556	6
+think	mid	common	561	2
+think	mid	common	567	5
+think	mid	common	572	1
+think	mid	common	578	2
+think	mid	other	583	2
+think	mid	common	583	2
+think	mid	other	589	1
+think	mid	common	589	5
+think	mid	common	594	2
+think	mid	other	600	2
+think	mid	common	600	1
+think	mid	common	606	4
+think	mid	other	611	1
+think	mid	other	617	3
+think	mid	common	617	6
+think	mid	other	622	2
+think	mid	common	622	2
+think	mid	other	633	3
+think	mid	common	633	4
+think	mid	common	639	3
+think	mid	other	644	1
+think	mid	common	644	3
+think	mid	other	650	1
+think	mid	common	650	1
+think	mid	common	661	3
+think	mid	other	667	1
+think	mid	common	667	4
+think	mid	common	672	4
+think	mid	common	678	1
+think	mid	other	683	4
+think	mid	common	683	2
+think	mid	other	689	1
+think	mid	common	689	1
+think	mid	common	694	2
+think	mid	other	700	1
+think	mid	common	700	5
+think	mid	common	706	4
+think	mid	common	711	1
+think	mid	other	717	2
+think	mid	common	717	3
+think	mid	other	722	2
+think	mid	common	722	1
+think	mid	common	728	4
+think	mid	other	733	1
+think	mid	common	733	3
+think	mid	common	739	2
+think	mid	other	744	1
+think	mid	other	750	2
+think	mid	common	750	2
+think	mid	other	756	1
+think	mid	common	756	5
+think	mid	common	761	2
+think	mid	other	767	1
+think	mid	common	767	1
+think	mid	common	772	1
+think	mid	other	783	2
+think	mid	common	789	3
+think	mid	common	794	4
+think	mid	other	800	2
+think	mid	common	800	1
+think	mid	common	811	1
+think	mid	common	822	1
+think	mid	common	828	3
+think	mid	other	833	3
+think	mid	common	833	2
+think	mid	common	839	2
+think	mid	common	844	1
+think	mid	common	850	1
+think	mid	other	856	1
+think	mid	common	861	1
+think	mid	other	867	4
+think	mid	common	867	1
+think	mid	common	872	1
+think	mid	common	878	2
+think	mid	other	883	1
+think	mid	common	883	2
+think	mid	common	889	1
+think	mid	common	894	4
+think	mid	other	911	1
+think	mid	common	911	2
+think	mid	common	917	2
+think	mid	common	922	2
+think	mid	common	928	1
+think	mid	other	933	2
+think	mid	common	933	3
+think	mid	common	939	1
+think	mid	common	944	2
+think	mid	other	950	1
+think	mid	common	950	3
+think	mid	common	961	4
+think	mid	other	967	3
+think	mid	common	972	1
+think	mid	other	978	1
+think	mid	common	978	1
+think	mid	other	983	2
+think	mid	common	983	1
+think	mid	other	989	1
+think	mid	common	994	2
+think	mid	common	1000	2
+think	mid	common	1006	1
+think	mid	other	1011	1
+think	mid	common	1011	1
+think	mid	other	1017	2
+think	mid	common	1017	2
+think	mid	common	1022	2
+think	mid	common	1028	2
+think	mid	other	1033	3
+think	mid	common	1033	4
+think	mid	common	1050	1
+think	mid	common	1061	2
+think	mid	common	1067	1
+think	mid	common	1072	1
+think	mid	common	1078	2
+think	mid	other	1083	1
+think	mid	common	1089	2
+think	mid	common	1094	1
+think	mid	other	1100	1
+think	mid	common	1100	1
+think	mid	common	1106	1
+think	mid	other	1111	1
+think	mid	other	1117	2
+think	mid	common	1117	5
+think	mid	other	1122	1
+think	mid	common	1128	2
+think	mid	other	1133	1
+think	mid	common	1133	1
+think	mid	common	1144	2
+think	mid	common	1156	1
+think	mid	other	1167	3
+think	mid	common	1167	1
+think	mid	other	1178	1
+think	mid	common	1178	1
+think	mid	other	1183	1
+think	mid	common	1183	2
+think	mid	other	1189	1
+think	mid	common	1189	1
+think	mid	other	1200	2
+think	mid	common	1206	2
+think	mid	common	1211	1
+think	mid	common	1217	1
+think	mid	common	1228	2
+think	mid	other	1233	5
+think	mid	common	1239	2
+think	mid	common	1244	1
+think	mid	other	1250	3
+think	mid	common	1250	1
+think	mid	common	1256	3
+think	mid	common	1261	2
+think	mid	other	1267	2
+think	mid	other	1283	1
+think	mid	common	1283	2
+think	mid	common	1289	2
+think	mid	common	1311	1
+think	mid	other	1317	1
+think	mid	common	1317	4
+think	mid	common	1322	1
+think	mid	common	1328	3
+think	mid	other	1333	1
+think	mid	common	1333	1
+think	mid	common	1339	1
+think	mid	other	1356	1
+think	mid	common	1361	2
+think	mid	other	1367	1
+think	mid	common	1367	2
+think	mid	common	1372	2
+think	mid	other	1378	1
+think	mid	other	1383	1
+think	mid	common	1383	2
+think	mid	other	1389	1
+think	mid	common	1389	1
+think	mid	other	1400	3
+think	mid	common	1411	1
+think	mid	common	1417	2
+think	mid	common	1422	1
+think	mid	common	1433	1
+think	mid	common	1450	2
+think	mid	other	1456	1
+think	mid	common	1456	2
+think	mid	common	1461	1
+think	mid	other	1467	2
+think	mid	common	1467	1
+think	mid	common	1472	1
+think	mid	other	1483	2
+think	mid	common	1483	1
+think	mid	common	1489	1
+think	mid	other	1500	3
+think	mid	common	1506	2
+think	mid	common	1511	1
+think	mid	other	1533	3
+think	mid	common	1533	1
+think	mid	common	1539	1
+think	mid	common	1544	1
+think	mid	other	1550	2
+think	mid	common	1561	1
+think	mid	other	1567	3
+think	mid	common	1572	1
+think	mid	common	1578	2
+think	mid	other	1600	2
+think	mid	common	1611	1
+think	mid	other	1617	1
+think	mid	common	1617	1
+think	mid	other	1622	1
+think	mid	common	1633	1
+think	mid	common	1644	1
+think	mid	other	1650	1
+think	mid	common	1650	1
+think	mid	other	1667	2
+think	mid	common	1689	1
+think	mid	common	1706	1
+think	mid	common	1717	1
+think	mid	other	1722	1
+think	mid	common	1744	2
+think	mid	other	1756	1
+think	mid	common	1761	2
+think	mid	other	1767	1
+think	mid	common	1767	2
+think	mid	other	1778	1
+think	mid	other	1783	1
+think	mid	other	1789	1
+think	mid	other	1800	2
+think	mid	common	1811	1
+think	mid	common	1817	1
+think	mid	other	1822	1
+think	mid	common	1828	1
+think	mid	common	1856	1
+think	mid	other	1867	2
+think	mid	common	1883	2
+think	mid	other	1889	1
+think	mid	other	1900	3
+think	mid	common	1900	1
+think	mid	other	1917	2
+think	mid	other	1933	2
+think	mid	common	1950	1
+think	mid	other	1956	2
+think	mid	common	1989	2
+think	mid	other	2011	1
+think	mid	common	2033	1
+think	mid	other	2050	2
+think	mid	common	2050	1
+think	mid	common	2056	1
+think	mid	other	2078	1
+think	mid	common	2078	1
+think	mid	other	2083	1
+think	mid	common	2089	2
+think	mid	other	2100	1
+think	mid	other	2133	1
+think	mid	common	2133	1
+think	mid	common	2150	1
+think	mid	common	2156	1
+think	mid	other	2167	4
+think	mid	common	2172	1
+think	mid	other	2183	1
+think	mid	other	2200	2
+think	mid	common	2206	1
+think	mid	common	2211	1
+think	mid	other	2217	1
+think	mid	common	2222	1
+think	mid	other	2233	1
+think	mid	other	2250	1
+think	mid	common	2250	1
+think	mid	common	2256	1
+think	mid	other	2267	2
+think	mid	common	2267	1
+think	mid	other	2283	1
+think	mid	common	2306	1
+think	mid	common	2311	1
+think	mid	other	2317	1
+think	mid	common	2317	1
+think	mid	common	2344	1
+think	mid	common	2378	1
+think	mid	other	2383	2
+think	mid	common	2389	1
+think	mid	other	2400	1
+think	mid	common	2422	1
+think	mid	other	2433	1
+think	mid	common	2439	1
+think	mid	common	2444	1
+think	mid	other	2450	1
+think	mid	other	2456	1
+think	mid	other	2467	1
+think	mid	other	2478	1
+think	mid	common	2483	1
+think	mid	other	2500	1
+think	mid	common	2511	1
+think	mid	other	2517	1
+think	mid	common	2561	1
+think	mid	other	2567	1
+think	mid	common	2567	1
+think	mid	other	2578	1
+think	mid	common	2589	1
+think	mid	common	2594	1
+think	mid	other	2600	2
+think	mid	other	2622	1
+think	mid	common	2661	1
+think	mid	other	2667	1
+think	mid	common	2717	1
+think	mid	other	2733	2
+think	mid	common	2744	1
+think	mid	other	2767	1
+think	mid	other	2783	1
+think	mid	other	2817	1
+think	mid	other	2833	1
+think	mid	common	2872	1
+think	mid	common	2889	1
+think	mid	common	2933	1
+think	mid	common	2950	1
+think	mid	other	2983	1
+think	mid	other	2989	1
+think	mid	common	2994	1
+think	mid	common	3006	1
+think	mid	common	3017	1
+think	mid	common	3028	1
+think	mid	other	3083	1
+think	mid	common	3128	1
+think	mid	common	3139	2
+think	mid	other	3150	3
+think	mid	other	3156	1
+think	mid	common	3161	1
+think	mid	other	3167	2
+think	mid	other	3233	2
+think	mid	other	3283	1
+think	mid	other	3317	2
+think	mid	other	3322	1
+think	mid	other	3344	1
+think	mid	common	3350	1
+think	mid	other	3367	1
+think	mid	common	3367	1
+think	mid	common	3372	1
+think	mid	common	3378	1
+think	mid	other	3383	1
+think	mid	other	3417	3
+think	mid	common	3422	1
+think	mid	common	3428	1
+think	mid	common	3439	1
+think	mid	common	3456	1
+think	mid	common	3478	1
+think	mid	common	3483	1
+think	mid	common	3494	1
+think	mid	other	3517	1
+think	mid	common	3589	1
+think	mid	other	3617	1
+think	mid	other	3683	1
+think	mid	other	3717	1
+think	mid	other	3744	1
+think	mid	common	3772	1
+think	mid	other	3778	1
+think	mid	other	3800	2
+think	mid	common	3811	1
+think	mid	common	3817	1
+think	mid	other	3850	1
+think	mid	other	3917	1
+think	mid	other	3967	1
+think	mid	common	3983	1
+think	mid	other	4000	1
+think	mid	common	4078	1
+think	mid	other	4083	1
+think	mid	other	4117	1
+think	mid	other	4156	1
+think	mid	common	4161	1
+think	mid	other	4189	1
+think	mid	other	4222	1
+think	mid	other	4233	1
+think	mid	common	4317	1
+think	mid	common	4344	1
+think	mid	other	4367	1
+think	mid	common	4517	1
+think	mid	common	4539	1
+think	mid	other	4556	1
+think	mid	other	4583	1
+think	mid	other	4650	1
+think	mid	other	4667	1
+think	mid	other	4678	1
+think	mid	other	4750	1
+think	mid	common	4783	1
+think	mid	common	4967	1
+think	mid	other	5089	1
+think	mid	other	5100	2
+think	mid	common	5194	1
+think	mid	common	5322	1
+think	mid	other	5589	1
+think	mid	other	5617	1
+think	mid	other	5733	2
+think	mid	other	5917	1
+think	mid	common	6344	1
+think	mid	other	6550	1
+think	mid	other	6667	1
+think	mid	other	6950	1
+think	mid	common	7256	1
+think	mid	other	7417	1
+think	mid	other	7622	1
+think	mid	common	7656	1
+think	mid	common	7817	1
+think	mid	other	7833	1
+think	mid	other	8100	1
+think	mid	other	8111	1
+think	mid	common	8461	1
+think	mid	other	8722	1
+think	mid	other	9278	1
+think	mid	other	9350	1
+think	mid	other	10350	1
+think	mid	other	10533	1
+think	mid	other	11350	1
+think	mid	common	13644	1
+think	mid	common	21883	1
+weight	mid	one-pick	g_exc	-0.1707352672114674
+weight	mid	one-pick	g_good	-0.6573869003539733
+weight	mid	one-pick	g_great	0.3983131045381405
+weight	mid	one-pick	k_missed_mate	-1.3439833520575657
+weight	mid	one-pick	k_hung_piece	-1.9878140542047096
+weight	mid	one-pick	k_ignored_threat	-2.1443304459787655
+weight	mid	one-pick	k_missed_only_move	-1.3273655910944908
+weight	mid	one-pick	k_missed_win	-1.7038657082080464
+weight	mid	one-pick	k_greedy_capture	-3.685536790808411
+weight	mid	one-pick	k_pawn_takes_capture	-3.299765066084547
+weight	mid	one-pick	k_pawn_takes_quiet	-3.7566216328385167
+weight	mid	one-pick	k_slip_better	-0.8132729978239817
+weight	mid	one-pick	k_slip_worse	-1.507460490271861
+weight	mid	one-pick	p_N	0.21052027471811574
+weight	mid	one-pick	p_B	-0.18703586615242773
+weight	mid	one-pick	p_R	-0.30381061241895757
+weight	mid	one-pick	p_Q	-0.6415509473912769
+weight	mid	one-pick	p_K	-0.42868759124760364
+weight	mid	one-pick	takes_back	1.8473149416691501
+weight	mid	one-pick	hits_mover	0.25249049318368066
+weight	mid	one-pick	capture	1.603683878840667
+weight	mid	one-pick	check	1.1150771053356587
+weight	mid	one-pick	escape	1.2757570336080217
+weight	mid	one-pick	same_piece	0.1494836360971934
+weight	mid	one-pick	threat	0.9267056910660558
+weight	mid	one-pick	capture_ahead	0.4785396214086817
+weight	mid	one-pick	underpromote	-0.7287252380985598
+weight	mid	one-pick	castle	1.869346776475341
+weight	mid	one-pick	weak_after_weak	0.3236472426848471
+weight	mid	one-pick	weak_mid	-0.1938326858647908
+weight	mid	one-pick	weak_end	-0.1284387814951892
+weight	mid	one-pick-control	g_exc	-0.11778822429694141
+weight	mid	one-pick-control	g_good	-0.5389278516115753
+weight	mid	one-pick-control	g_great	0.50541071430158
+weight	mid	one-pick-control	k_missed_mate	-0.9548857391835833
+weight	mid	one-pick-control	k_hung_piece	-0.7103602114607329
+weight	mid	one-pick-control	k_ignored_threat	-1.7219389951751314
+weight	mid	one-pick-control	k_missed_only_move	-0.9010714183094619
+weight	mid	one-pick-control	k_missed_win	-1.4832012920581428
+weight	mid	one-pick-control	k_greedy_capture	-2.495352559380135
+weight	mid	one-pick-control	k_pawn_takes_capture	-2.3146507251000634
+weight	mid	one-pick-control	k_pawn_takes_quiet	-2.400487131636513
+weight	mid	one-pick-control	k_slip_better	-0.7161140446778814
+weight	mid	one-pick-control	k_slip_worse	-1.3073539202984379
+weight	mid	one-pick-control	p_N	0.17251899874500512
+weight	mid	one-pick-control	p_B	-0.265711012944672
+weight	mid	one-pick-control	p_R	-0.26507719889710757
+weight	mid	one-pick-control	p_Q	-0.6985175044089795
+weight	mid	one-pick-control	p_K	-0.27054630540206037
+weight	mid	one-pick-control	takes_back	1.5011027760826854
+weight	mid	one-pick-control	hits_mover	0.3147105727785041
+weight	mid	one-pick-control	capture	1.8162721993215856
+weight	mid	one-pick-control	check	1.1320028031987965
+weight	mid	one-pick-control	escape	0.5603498796753805
+weight	mid	one-pick-control	same_piece	0.15758869513078338
+weight	mid	one-pick-control	threat	0.8368657420701703
+weight	mid	one-pick-control	capture_ahead	0.3348706401054521
+weight	mid	one-pick-control	underpromote	-0.6408494220325748
+weight	mid	one-pick-control	castle	1.9980383919202045
+weight	mid	one-pick-control	weak_after_weak	0.4100317683212248
+weight	mid	one-pick-control	weak_mid	-0.19833427346836036
+weight	mid	one-pick-control	weak_end	-0.11665589873638753
+weight	mid	one-pick-control	control_unsafe	-0.8783383063316976
+weight	mid	one-pick-control	control_focus	0.5353826765781565
+weight	mid	one-pick-control	control_new_piece	0.814394619119633
+weight	mid	one-pick-control	control_own_ctrl	0.06349135305942609
+weight	mid	one-pick-control	control_opp_ctrl	0.03743908722993725
+weight	mid	one-pick-control	control_space	0.019567440152286383
+weight	mid	one-pick-control	control_escape	0.8919278824446536
+weight	mid	one-pick-control	control_my_danger	-0.7097786811116465
+weight	mid	one-pick-control	control_material	0.17435545055804907
+weight	mid	one-pick-habits	g_exc	0.02262793015480896
+weight	mid	one-pick-habits	g_good	-0.1658691548674173
+weight	mid	one-pick-habits	g_great	0.7116931388327501
+weight	mid	one-pick-habits	k_missed_mate	-0.25767582244192944
+weight	mid	one-pick-habits	k_hung_piece	0.11274799656454769
+weight	mid	one-pick-habits	k_ignored_threat	-0.45265484787908805
+weight	mid	one-pick-habits	k_missed_only_move	-0.39356522347557943
+weight	mid	one-pick-habits	k_missed_win	-0.6294246190696299
+weight	mid	one-pick-habits	k_greedy_capture	-0.8722752374781095
+weight	mid	one-pick-habits	k_pawn_takes_capture	-0.8082372867613816
+weight	mid	one-pick-habits	k_pawn_takes_quiet	-1.3156011717622036
+weight	mid	one-pick-habits	k_slip_better	-0.15924130232274855
+weight	mid	one-pick-habits	k_slip_worse	-0.5200362256265442
+weight	mid	one-pick-habits	p_N	0.027147410108462566
+weight	mid	one-pick-habits	p_B	-0.18302101591700262
+weight	mid	one-pick-habits	p_R	-0.06998332589337634
+weight	mid	one-pick-habits	p_Q	-0.2991146419344437
+weight	mid	one-pick-habits	p_K	-0.08356676062803263
+weight	mid	one-pick-habits	takes_back	0.09358580438585735
+weight	mid	one-pick-habits	hits_mover	0.022919517968754004
+weight	mid	one-pick-habits	capture	0.6687788450347136
+weight	mid	one-pick-habits	check	0.2494642632596766
+weight	mid	one-pick-habits	escape	0.3547438551813389
+weight	mid	one-pick-habits	same_piece	-0.24748380324085484
+weight	mid	one-pick-habits	threat	0.26853842880658346
+weight	mid	one-pick-habits	capture_ahead	-0.04711584504186452
+weight	mid	one-pick-habits	underpromote	-0.4800139025608494
+weight	mid	one-pick-habits	castle	0.04844453988399229
+weight	mid	one-pick-habits	weak_after_weak	0.36664990189998303
+weight	mid	one-pick-habits	weak_mid	-0.4659238088272821
+weight	mid	one-pick-habits	weak_end	-0.4532285181840257
+weight	mid	one-pick-habits	control_unsafe	-0.2985696527842503
+weight	mid	one-pick-habits	control_focus	0.15032304556339035
+weight	mid	one-pick-habits	control_new_piece	0.3863020462600861
+weight	mid	one-pick-habits	control_own_ctrl	0.010817207996681193
+weight	mid	one-pick-habits	control_opp_ctrl	0.006286981523589161
+weight	mid	one-pick-habits	control_space	-0.027486968542734677
+weight	mid	one-pick-habits	control_escape	0.2679357824138569
+weight	mid	one-pick-habits	control_my_danger	-0.44940738190085683
+weight	mid	one-pick-habits	control_material	-0.03387920858404339
+weight	mid	one-pick-habits	drops_3	-0.3605550842495445
+weight	mid	one-pick-habits	drops_5	0.36803789686261107
+weight	mid	one-pick-habits	habit	0.8224309134042348
+tier	best	60	1048	718
+calib	best	3	3	12	1.015327813828597
+danger	best	1.2285949523933744	0.886784442991537	0.7525348840162007	0.5804953560371516
+option	best	missed_mate	pawn	0	2	0
+option	best	missed_mate	pawn	1	2	0
+option	best	missed_mate	pawn	2	1	0
+option	best	missed_mate	knight	0	2	1
+option	best	missed_mate	knight	1	3	0
+option	best	missed_mate	knight	2	2	0
+option	best	missed_mate	bishop	0	2	0
+option	best	missed_mate	bishop	1	4	0
+option	best	missed_mate	bishop	2	1	0
+option	best	missed_mate	rook	0	1	0
+option	best	missed_mate	rook	1	3	0
+option	best	missed_mate	rook	2	2	0
+option	best	missed_mate	queen	0	3	0
+option	best	missed_mate	queen	1	3	1
+option	best	missed_mate	queen	2	2	0
+option	best	missed_mate	king	0	1	0
+option	best	missed_mate	king	1	2	0
+option	best	missed_mate	king	2	1	0
+option	best	hung_piece	pawn	0	14	0
+option	best	hung_piece	pawn	1	18	0
+option	best	hung_piece	pawn	2	8	0
+option	best	hung_piece	knight	0	72	2
+option	best	hung_piece	knight	1	89	4
+option	best	hung_piece	knight	2	52	0
+option	best	hung_piece	bishop	0	125	5
+option	best	hung_piece	bishop	1	141	3
+option	best	hung_piece	bishop	2	61	1
+option	best	hung_piece	rook	0	25	1
+option	best	hung_piece	rook	1	78	0
+option	best	hung_piece	rook	2	64	0
+option	best	hung_piece	queen	0	203	3
+option	best	hung_piece	queen	1	118	1
+option	best	hung_piece	queen	2	19	0
+option	best	hung_piece	nothing	0	19	0
+option	best	hung_piece	nothing	1	51	0
+option	best	hung_piece	nothing	2	36	2
+option	best	ignored_threat	knight	0	34	3
+option	best	ignored_threat	knight	1	37	4
+option	best	ignored_threat	knight	2	14	0
+option	best	ignored_threat	bishop	0	34	5
+option	best	ignored_threat	bishop	1	43	2
+option	best	ignored_threat	bishop	2	14	0
+option	best	ignored_threat	rook	0	16	3
+option	best	ignored_threat	rook	1	29	3
+option	best	ignored_threat	rook	2	12	1
+option	best	ignored_threat	queen	0	41	1
+option	best	ignored_threat	queen	1	12	1
+option	best	ignored_threat	queen	2	2	0
+option	best	missed_only_move	pawn	0	19	2
+option	best	missed_only_move	pawn	1	12	0
+option	best	missed_only_move	pawn	2	4	0
+option	best	missed_only_move	knight	0	18	1
+option	best	missed_only_move	knight	1	13	3
+option	best	missed_only_move	knight	2	3	1
+option	best	missed_only_move	bishop	0	18	0
+option	best	missed_only_move	bishop	1	16	1
+option	best	missed_only_move	bishop	2	3	1
+option	best	missed_only_move	rook	0	11	0
+option	best	missed_only_move	rook	1	12	1
+option	best	missed_only_move	rook	2	5	0
+option	best	missed_only_move	queen	0	20	0
+option	best	missed_only_move	queen	1	6	0
+option	best	missed_only_move	queen	2	3	0
+option	best	missed_only_move	king	0	16	0
+option	best	missed_only_move	king	1	13	0
+option	best	missed_only_move	king	2	5	0
+option	best	missed_win	pawn	0	11	0
+option	best	missed_win	pawn	1	4	0
+option	best	missed_win	pawn	2	2	0
+option	best	missed_win	knight	0	11	0
+option	best	missed_win	knight	1	2	0
+option	best	missed_win	knight	2	3	1
+option	best	missed_win	bishop	0	3	0
+option	best	missed_win	bishop	1	3	0
+option	best	missed_win	bishop	2	4	0
+option	best	missed_win	rook	0	2	0
+option	best	missed_win	rook	1	3	0
+option	best	missed_win	rook	2	4	0
+option	best	missed_win	queen	0	5	0
+option	best	missed_win	queen	1	1	0
+option	best	missed_win	queen	2	1	0
+option	best	missed_win	king	0	4	0
+option	best	missed_win	king	1	1	0
+option	best	missed_win	king	2	3	0
+option	best	greedy_capture	pawn	0	6	0
+option	best	greedy_capture	pawn	1	1	0
+option	best	greedy_capture	knight	0	20	0
+option	best	greedy_capture	knight	1	22	0
+option	best	greedy_capture	knight	2	3	0
+option	best	greedy_capture	bishop	0	43	1
+option	best	greedy_capture	bishop	1	28	2
+option	best	greedy_capture	bishop	2	3	1
+option	best	greedy_capture	rook	0	6	0
+option	best	greedy_capture	rook	1	25	1
+option	best	greedy_capture	rook	2	11	1
+option	best	greedy_capture	queen	0	80	3
+option	best	greedy_capture	queen	1	51	0
+option	best	greedy_capture	queen	2	8	1
+option	best	greedy_capture	nothing	0	3	0
+option	best	greedy_capture	nothing	1	10	0
+option	best	greedy_capture	nothing	2	5	0
+option	best	pawn_takes_capture	knight	0	66	0
+option	best	pawn_takes_capture	knight	1	34	2
+option	best	pawn_takes_capture	knight	2	6	0
+option	best	pawn_takes_capture	bishop	0	25	1
+option	best	pawn_takes_capture	bishop	1	35	2
+option	best	pawn_takes_capture	bishop	2	16	0
+option	best	pawn_takes_capture	rook	0	4	0
+option	best	pawn_takes_capture	rook	1	12	0
+option	best	pawn_takes_capture	rook	2	7	0
+option	best	pawn_takes_capture	queen	0	25	1
+option	best	pawn_takes_capture	queen	1	34	1
+option	best	pawn_takes_capture	queen	2	6	0
+option	best	pawn_takes_quiet	knight	0	154	0
+option	best	pawn_takes_quiet	knight	1	122	1
+option	best	pawn_takes_quiet	knight	2	43	0
+option	best	pawn_takes_quiet	bishop	0	326	1
+option	best	pawn_takes_quiet	bishop	1	155	0
+option	best	pawn_takes_quiet	bishop	2	49	0
+option	best	pawn_takes_quiet	rook	0	12	0
+option	best	pawn_takes_quiet	rook	1	39	0
+option	best	pawn_takes_quiet	rook	2	44	0
+option	best	pawn_takes_quiet	queen	0	108	0
+option	best	pawn_takes_quiet	queen	1	114	0
+option	best	pawn_takes_quiet	queen	2	19	0
+option	best	slip_better	pawn	0	279	37
+option	best	slip_better	pawn	1	159	13
+option	best	slip_better	pawn	2	46	5
+option	best	slip_better	knight	0	230	23
+option	best	slip_better	knight	1	109	10
+option	best	slip_better	knight	2	29	6
+option	best	slip_better	bishop	0	200	14
+option	best	slip_better	bishop	1	112	5
+option	best	slip_better	bishop	2	37	4
+option	best	slip_better	rook	0	94	1
+option	best	slip_better	rook	1	104	8
+option	best	slip_better	rook	2	37	3
+option	best	slip_better	queen	0	202	15
+option	best	slip_better	queen	1	101	5
+option	best	slip_better	queen	2	10	2
+option	best	slip_better	king	0	74	5
+option	best	slip_better	king	1	105	3
+option	best	slip_better	king	2	48	5
+option	best	slip_worse	pawn	0	332	26
+option	best	slip_worse	pawn	1	156	6
+option	best	slip_worse	pawn	2	40	6
+option	best	slip_worse	knight	0	257	13
+option	best	slip_worse	knight	1	74	3
+option	best	slip_worse	knight	2	23	1
+option	best	slip_worse	bishop	0	175	5
+option	best	slip_worse	bishop	1	88	3
+option	best	slip_worse	bishop	2	46	1
+option	best	slip_worse	rook	0	120	3
+option	best	slip_worse	rook	1	99	2
+option	best	slip_worse	rook	2	31	1
+option	best	slip_worse	queen	0	181	5
+option	best	slip_worse	queen	1	73	0
+option	best	slip_worse	queen	2	4	0
+option	best	slip_worse	king	0	260	7
+option	best	slip_worse	king	1	128	4
+option	best	slip_worse	king	2	56	3
+piece	best	0	pawn	118	112.2498492588217
+piece	best	0	knight	65	55.760386182621744
+piece	best	0	bishop	46	48.75258240917934
+piece	best	0	rook	4	6.09194047111162
+piece	best	0	queen	39	49.07448306401523
+piece	best	0	king	19	19.070758614251776
+piece	best	1	pawn	61	66.80127802097186
+piece	best	1	knight	60	43.87144576494235
+piece	best	1	bishop	49	47.438446313988166
+piece	best	1	rook	25	27.346013964918544
+piece	best	1	queen	27	27.69840993547981
+piece	best	1	king	35	43.84440599969972
+piece	best	2	pawn	28	25.93539821404799
+piece	best	2	knight	24	17.18713272486735
+piece	best	2	bishop	20	20.397874973787967
+piece	best	2	rook	17	18.124124951005683
+piece	best	2	queen	6	5.438866396761133
+piece	best	2	king	75	82.91660273953013
+grade	best	brilliant	2	2
+grade	best	great	27	27
+grade	best	best	286	221.56721537267964
+grade	best	excellent	285	294.52505992296835
+grade	best	good	118	172.90772470434536
+book	best	1	60	55
+book	best	2	60	18
+book	best	3	60	5
+book	best	4	60	2
+book	best	5	60	0
+book	best	6	57	0
+book	best	7	53	0
+book	best	8	52	0
+book	best	9	50	0
+book	best	10	48	0
+book	best	11	44	0
+book	best	12	42	0
+book	best	13	40	0
+book	best	14	40	0
+book	best	15	36	0
+book	best	16	34	0
+book	best	17	33	0
+book	best	18	32	0
+book	best	19	30	0
+book	best	20	24	0
+book	best	21	23	0
+book	best	22	21	0
+book	best	23	18	0
+book	best	24	16	0
+book	best	25	16	0
+book	best	26	16	0
+book	best	27	14	0
+book	best	28	13	0
+book	best	29	12	0
+book	best	30	8	0
+book	best	31	8	0
+book	best	32	7	0
+book	best	33	7	0
+book	best	34	5	0
+book	best	35	4	0
+book	best	36	4	0
+book	best	37	4	0
+book	best	38	4	0
+book	best	39	3	0
+book	best	40	3	0
+book	best	41	3	0
+book	best	42	3	0
+book	best	43	3	0
+book	best	44	3	0
+book	best	45	3	0
+book	best	46	3	0
+book	best	47	1	0
+book	best	48	1	0
+book	best	49	1	0
+book	best	50	1	0
+book	best	51	1	0
+book	best	52	1	0
+book	best	53	1	0
+book	best	54	1	0
+book	best	55	1	0
+think	best	common	0	1
+think	best	common	6	4
+think	best	other	17	1
+think	best	other	33	2
+think	best	common	33	1
+think	best	common	44	3
+think	best	other	50	1
+think	best	common	50	4
+think	best	common	56	6
+think	best	common	61	4
+think	best	other	67	1
+think	best	common	67	7
+think	best	common	72	11
+think	best	common	78	6
+think	best	other	83	1
+think	best	common	83	6
+think	best	common	89	5
+think	best	common	94	8
+think	best	other	100	1
+think	best	common	100	10
+think	best	common	106	4
+think	best	other	111	1
+think	best	common	111	2
+think	best	common	117	6
+think	best	other	122	1
+think	best	common	122	9
+think	best	common	128	4
+think	best	other	133	1
+think	best	common	133	8
+think	best	common	139	5
+think	best	common	144	3
+think	best	other	150	2
+think	best	common	150	4
+think	best	common	156	5
+think	best	common	161	2
+think	best	other	167	2
+think	best	common	167	5
+think	best	common	172	1
+think	best	other	178	2
+think	best	common	178	5
+think	best	other	183	1
+think	best	common	183	7
+think	best	other	189	1
+think	best	common	189	4
+think	best	common	194	6
+think	best	other	200	1
+think	best	common	200	4
+think	best	common	206	4
+think	best	other	211	2
+think	best	common	211	5
+think	best	other	217	1
+think	best	common	217	3
+think	best	common	222	6
+think	best	common	228	5
+think	best	other	233	6
+think	best	common	233	4
+think	best	common	239	3
+think	best	other	244	1
+think	best	common	244	4
+think	best	other	250	3
+think	best	common	250	1
+think	best	common	256	4
+think	best	common	261	9
+think	best	other	267	2
+think	best	common	267	10
+think	best	common	272	2
+think	best	other	278	1
+think	best	common	278	3
+think	best	other	283	3
+think	best	common	283	6
+think	best	common	289	4
+think	best	common	294	6
+think	best	other	300	5
+think	best	common	300	5
+think	best	common	306	10
+think	best	other	311	2
+think	best	common	311	4
+think	best	other	317	2
+think	best	common	317	3
+think	best	other	322	1
+think	best	common	322	2
+think	best	common	328	5
+think	best	other	333	3
+think	best	common	333	4
+think	best	common	339	3
+think	best	common	344	2
+think	best	other	350	5
+think	best	common	350	5
+think	best	other	356	2
+think	best	common	356	3
+think	best	common	361	3
+think	best	other	367	4
+think	best	common	367	1
+think	best	common	372	4
+think	best	other	378	3
+think	best	common	378	2
+think	best	other	383	3
+think	best	common	383	1
+think	best	other	389	1
+think	best	common	389	4
+think	best	common	394	2
+think	best	other	400	7
+think	best	common	400	3
+think	best	common	406	4
+think	best	other	411	1
+think	best	common	411	1
+think	best	other	417	8
+think	best	other	422	1
+think	best	common	422	3
+think	best	common	428	4
+think	best	other	433	6
+think	best	common	433	2
+think	best	other	444	1
+think	best	common	444	3
+think	best	other	450	3
+think	best	common	450	6
+think	best	other	456	1
+think	best	common	456	2
+think	best	common	461	4
+think	best	other	467	1
+think	best	common	467	6
+think	best	common	472	4
+think	best	other	478	1
+think	best	common	478	3
+think	best	other	483	3
+think	best	common	483	3
+think	best	common	489	3
+think	best	common	494	2
+think	best	other	500	4
+think	best	common	500	5
+think	best	common	506	4
+think	best	other	511	2
+think	best	common	511	1
+think	best	other	517	4
+think	best	common	517	5
+think	best	other	522	1
+think	best	common	522	2
+think	best	common	528	4
+think	best	other	533	5
+think	best	common	533	5
+think	best	common	539	2
+think	best	common	544	4
+think	best	common	550	3
+think	best	other	556	1
+think	best	common	556	6
+think	best	other	567	2
+think	best	common	567	4
+think	best	other	578	1
+think	best	common	578	3
+think	best	other	583	2
+think	best	common	583	3
+think	best	other	589	1
+think	best	common	589	4
+think	best	common	594	1
+think	best	other	600	4
+think	best	common	600	1
+think	best	common	606	3
+think	best	other	611	1
+think	best	common	611	2
+think	best	other	617	4
+think	best	common	617	3
+think	best	other	622	2
+think	best	common	622	1
+think	best	other	633	2
+think	best	common	633	3
+think	best	common	639	4
+think	best	other	644	1
+think	best	other	650	2
+think	best	common	650	1
+think	best	common	661	2
+think	best	other	667	1
+think	best	common	667	5
+think	best	common	672	3
+think	best	common	678	3
+think	best	other	683	4
+think	best	common	683	2
+think	best	other	689	1
+think	best	common	689	1
+think	best	common	694	1
+think	best	other	700	3
+think	best	common	700	3
+think	best	common	706	2
+think	best	common	711	1
+think	best	common	717	2
+think	best	other	722	2
+think	best	common	722	1
+think	best	common	728	1
+think	best	other	733	2
+think	best	common	733	1
+think	best	common	744	1
+think	best	other	750	4
+think	best	common	750	2
+think	best	other	756	2
+think	best	common	756	2
+think	best	common	761	1
+think	best	common	767	1
+think	best	common	772	3
+think	best	common	778	1
+think	best	other	783	2
+think	best	common	783	1
+think	best	common	789	3
+think	best	common	794	3
+think	best	other	800	2
+think	best	common	800	1
+think	best	common	811	1
+think	best	common	828	3
+think	best	other	833	4
+think	best	common	833	2
+think	best	common	839	1
+think	best	common	850	1
+think	best	other	856	1
+think	best	common	856	2
+think	best	other	867	4
+think	best	common	872	3
+think	best	common	878	1
+think	best	other	883	2
+think	best	common	883	3
+think	best	other	889	1
+think	best	common	894	4
+think	best	common	906	1
+think	best	other	911	1
+think	best	common	911	2
+think	best	other	917	1
+think	best	common	917	1
+think	best	common	922	2
+think	best	common	928	1
+think	best	other	933	2
+think	best	common	933	1
+think	best	common	944	2
+think	best	common	950	3
+think	best	common	956	1
+think	best	common	961	2
+think	best	other	967	1
+think	best	common	967	1
+think	best	common	972	1
+think	best	common	978	2
+think	best	other	983	1
+think	best	common	983	2
+think	best	other	989	1
+think	best	common	994	4
+think	best	other	1000	1
+think	best	common	1000	1
+think	best	other	1011	1
+think	best	common	1011	1
+think	best	other	1017	3
+think	best	common	1022	1
+think	best	common	1028	3
+think	best	other	1033	2
+think	best	common	1033	2
+think	best	other	1050	3
+think	best	other	1067	1
+think	best	common	1067	1
+think	best	common	1072	1
+think	best	other	1078	2
+think	best	common	1078	1
+think	best	other	1083	3
+think	best	common	1083	1
+think	best	common	1089	2
+think	best	other	1100	1
+think	best	common	1100	1
+think	best	common	1106	1
+think	best	other	1117	1
+think	best	common	1117	3
+think	best	other	1122	1
+think	best	common	1128	3
+think	best	other	1133	3
+think	best	common	1133	1
+think	best	common	1144	1
+think	best	other	1150	2
+think	best	common	1156	1
+think	best	other	1167	2
+think	best	common	1167	2
+think	best	other	1178	1
+think	best	common	1178	1
+think	best	other	1183	2
+think	best	common	1183	3
+think	best	other	1189	1
+think	best	common	1194	1
+think	best	other	1200	5
+think	best	common	1206	2
+think	best	common	1211	1
+think	best	common	1217	1
+think	best	common	1222	1
+think	best	common	1228	2
+think	best	other	1233	5
+think	best	common	1239	2
+think	best	common	1244	1
+think	best	other	1250	2
+think	best	common	1250	1
+think	best	common	1256	3
+think	best	common	1261	2
+think	best	other	1267	1
+think	best	common	1267	1
+think	best	other	1283	1
+think	best	common	1283	2
+think	best	other	1289	1
+think	best	common	1289	2
+think	best	common	1317	4
+think	best	common	1322	1
+think	best	common	1328	3
+think	best	other	1333	2
+think	best	common	1333	1
+think	best	common	1339	1
+think	best	other	1350	1
+think	best	other	1356	1
+think	best	common	1361	2
+think	best	other	1367	1
+think	best	common	1367	3
+think	best	common	1372	1
+think	best	other	1378	1
+think	best	common	1378	1
+think	best	other	1383	1
+think	best	common	1383	2
+think	best	other	1389	1
+think	best	common	1389	1
+think	best	other	1400	3
+think	best	common	1406	2
+think	best	common	1411	1
+think	best	common	1417	2
+think	best	common	1422	1
+think	best	common	1428	1
+think	best	common	1433	1
+think	best	common	1444	1
+think	best	other	1456	2
+think	best	common	1456	2
+think	best	common	1461	1
+think	best	other	1467	3
+think	best	common	1467	1
+think	best	common	1472	2
+think	best	other	1483	2
+think	best	common	1483	1
+think	best	other	1500	2
+think	best	common	1506	2
+think	best	other	1533	2
+think	best	common	1533	1
+think	best	common	1544	1
+think	best	other	1550	2
+think	best	other	1556	1
+think	best	common	1561	2
+think	best	other	1567	1
+think	best	common	1567	1
+think	best	common	1572	2
+think	best	common	1578	2
+think	best	other	1617	1
+think	best	common	1617	1
+think	best	other	1622	1
+think	best	common	1622	1
+think	best	other	1633	1
+think	best	common	1633	1
+think	best	common	1650	1
+think	best	other	1667	4
+think	best	other	1683	1
+think	best	other	1700	1
+think	best	other	1711	1
+think	best	other	1722	1
+think	best	common	1744	1
+think	best	common	1750	1
+think	best	other	1756	1
+think	best	common	1761	1
+think	best	other	1767	1
+think	best	common	1767	1
+think	best	other	1778	1
+think	best	other	1783	1
+think	best	other	1789	1
+think	best	common	1817	2
+think	best	common	1828	2
+think	best	other	1833	1
+think	best	common	1839	1
+think	best	other	1850	1
+think	best	common	1850	2
+think	best	other	1856	3
+think	best	common	1861	1
+think	best	other	1867	3
+think	best	common	1883	2
+think	best	other	1889	1
+think	best	other	1900	3
+think	best	common	1900	1
+think	best	other	1911	1
+think	best	common	1911	1
+think	best	other	1917	2
+think	best	other	1933	1
+think	best	common	1939	1
+think	best	common	1944	1
+think	best	other	1950	1
+think	best	common	1950	1
+think	best	other	1956	1
+think	best	common	1961	1
+think	best	common	1978	1
+think	best	other	1989	1
+think	best	common	1989	2
+think	best	other	2000	3
+think	best	common	2011	1
+think	best	other	2017	3
+think	best	common	2033	1
+think	best	other	2050	2
+think	best	common	2050	1
+think	best	other	2078	1
+think	best	common	2078	1
+think	best	other	2083	1
+think	best	common	2089	1
+think	best	other	2100	3
+think	best	common	2133	1
+think	best	common	2150	1
+think	best	common	2156	1
+think	best	other	2167	4
+think	best	common	2172	1
+think	best	other	2183	1
+think	best	other	2200	1
+think	best	common	2206	1
+think	best	common	2211	1
+think	best	common	2222	1
+think	best	other	2233	1
+think	best	common	2250	1
+think	best	common	2256	1
+think	best	common	2267	1
+think	best	other	2283	1
+think	best	other	2300	1
+think	best	common	2300	1
+think	best	other	2311	1
+think	best	common	2311	1
+think	best	other	2317	1
+think	best	common	2317	1
+think	best	other	2333	1
+think	best	common	2344	1
+think	best	common	2378	2
+think	best	other	2383	2
+think	best	common	2389	1
+think	best	common	2422	1
+think	best	other	2433	1
+think	best	common	2439	1
+think	best	common	2444	1
+think	best	other	2467	1
+think	best	common	2483	1
+think	best	other	2500	2
+think	best	common	2511	1
+think	best	other	2517	1
+think	best	common	2589	1
+think	best	common	2594	1
+think	best	other	2600	2
+think	best	common	2661	1
+think	best	other	2667	1
+think	best	other	2700	1
+think	best	common	2711	2
+think	best	common	2717	1
+think	best	other	2722	1
+think	best	other	2733	3
+think	best	common	2744	1
+think	best	other	2750	1
+think	best	other	2767	2
+think	best	other	2783	1
+think	best	other	2817	1
+think	best	other	2833	3
+think	best	common	2872	2
+think	best	common	2889	1
+think	best	common	2933	2
+think	best	common	2950	1
+think	best	other	2967	1
+think	best	other	2983	1
+think	best	other	2989	2
+think	best	common	2994	1
+think	best	other	3000	1
+think	best	common	3006	1
+think	best	common	3139	1
+think	best	common	3144	1
+think	best	other	3150	2
+think	best	common	3161	1
+think	best	other	3167	2
+think	best	other	3183	1
+think	best	other	3283	1
+think	best	other	3300	1
+think	best	other	3317	2
+think	best	other	3322	1
+think	best	other	3344	1
+think	best	common	3350	2
+think	best	common	3372	1
+think	best	other	3383	1
+think	best	other	3417	1
+think	best	common	3422	1
+think	best	common	3428	1
+think	best	common	3433	1
+think	best	common	3456	1
+think	best	common	3478	1
+think	best	common	3494	1
+think	best	other	3500	2
+think	best	other	3517	2
+think	best	other	3556	1
+think	best	other	3578	1
+think	best	other	3583	1
+think	best	common	3589	1
+think	best	other	3617	1
+think	best	other	3683	1
+think	best	other	3689	1
+think	best	common	3706	1
+think	best	other	3717	1
+think	best	other	3744	1
+think	best	common	3772	1
+think	best	other	3778	1
+think	best	other	3783	1
+think	best	other	3800	1
+think	best	common	3811	1
+think	best	common	3817	1
+think	best	other	3833	3
+think	best	other	3917	1
+think	best	other	3944	1
+think	best	other	3950	1
+think	best	other	3956	1
+think	best	common	3956	1
+think	best	common	3978	1
+think	best	common	3983	1
+think	best	other	4000	2
+think	best	common	4078	1
+think	best	common	4100	1
+think	best	other	4156	1
+think	best	common	4161	1
+think	best	other	4189	1
+think	best	other	4222	1
+think	best	common	4317	1
+think	best	other	4333	1
+think	best	common	4344	2
+think	best	other	4367	1
+think	best	common	4383	1
+think	best	other	4433	1
+think	best	common	4444	1
+think	best	common	4517	1
+think	best	common	4539	1
+think	best	common	4550	1
+think	best	other	4556	1
+think	best	common	4556	1
+think	best	other	4583	1
+think	best	other	4650	1
+think	best	other	4667	1
+think	best	other	4678	1
+think	best	common	4739	1
+think	best	other	4750	1
+think	best	other	4789	1
+think	best	common	4967	1
+think	best	other	5089	1
+think	best	other	5100	2
+think	best	other	5167	1
+think	best	common	5194	1
+think	best	common	5322	1
+think	best	other	5500	1
+think	best	other	5567	1
+think	best	other	5667	1
+think	best	other	5733	2
+think	best	other	5917	1
+think	best	common	6344	1
+think	best	other	6667	1
+think	best	other	6950	1
+think	best	other	7167	1
+think	best	common	7656	1
+think	best	other	8100	1
+think	best	other	8111	1
+think	best	common	8461	1
+think	best	other	8722	1
+think	best	other	9278	1
+think	best	other	9350	1
+think	best	other	10350	1
+think	best	other	10500	1
+think	best	other	11350	1
+think	best	other	11833	1
+think	best	other	18333	1
+think	best	other	20183	1
+think	best	common	21883	1
+weight	best	one-pick	g_exc	-0.33253742773891476
+weight	best	one-pick	g_good	-0.6773373100533452
+weight	best	one-pick	g_great	0.5340636823042485
+weight	best	one-pick	k_missed_mate	-2.648278560379319
+weight	best	one-pick	k_hung_piece	-2.2350122811812834
+weight	best	one-pick	k_ignored_threat	-2.3808709951844147
+weight	best	one-pick	k_missed_only_move	-1.5105641595886428
+weight	best	one-pick	k_missed_win	-1.7324802064741884
+weight	best	one-pick	k_greedy_capture	-3.4901188366501135
+weight	best	one-pick	k_pawn_takes_capture	-3.3310567419629775
+weight	best	one-pick	k_pawn_takes_quiet	-4.235746822134615
+weight	best	one-pick	k_slip_better	-0.8322369599149805
+weight	best	one-pick	k_slip_worse	-1.3875693015496382
+weight	best	one-pick	p_N	0.32350882413182075
+weight	best	one-pick	p_B	-0.23467072684483226
+weight	best	one-pick	p_R	-0.29767409593556426
+weight	best	one-pick	p_Q	-0.4379679950824261
+weight	best	one-pick	p_K	-0.33818754443037413
+weight	best	one-pick	takes_back	2.0391086834159475
+weight	best	one-pick	hits_mover	0.24616289496628305
+weight	best	one-pick	capture	1.5761946074923956
+weight	best	one-pick	check	1.051429148970142
+weight	best	one-pick	escape	0.901474861544606
+weight	best	one-pick	same_piece	0.15290068421876502
+weight	best	one-pick	threat	0.8204745431351429
+weight	best	one-pick	capture_ahead	0.5702832124535833
+weight	best	one-pick	underpromote	0
+weight	best	one-pick	castle	1.8242770085915734
+weight	best	one-pick	weak_after_weak	0.14914670472038621
+weight	best	one-pick	weak_mid	-0.14858731584010235
+weight	best	one-pick	weak_end	0.31735300978509995
+weight	best	one-pick-control	g_exc	-0.24244213835941955
+weight	best	one-pick-control	g_good	-0.49316547360674684
+weight	best	one-pick-control	g_great	0.6385719340799131
+weight	best	one-pick-control	k_missed_mate	-2.3705079578102333
+weight	best	one-pick-control	k_hung_piece	-0.8916257822459212
+weight	best	one-pick-control	k_ignored_threat	-2.0096179141484503
+weight	best	one-pick-control	k_missed_only_move	-1.0300618705589837
+weight	best	one-pick-control	k_missed_win	-1.3842616145839661
+weight	best	one-pick-control	k_greedy_capture	-2.130983013005515
+weight	best	one-pick-control	k_pawn_takes_capture	-2.2816737132823888
+weight	best	one-pick-control	k_pawn_takes_quiet	-2.7478774498685126
+weight	best	one-pick-control	k_slip_better	-0.6869011702310457
+weight	best	one-pick-control	k_slip_worse	-1.135458968881803
+weight	best	one-pick-control	p_N	0.2834138054674159
+weight	best	one-pick-control	p_B	-0.31327955730213974
+weight	best	one-pick-control	p_R	-0.26318816628712494
+weight	best	one-pick-control	p_Q	-0.5332525196558116
+weight	best	one-pick-control	p_K	-0.24371688362011804
+weight	best	one-pick-control	takes_back	1.5924469479736436
+weight	best	one-pick-control	hits_mover	0.3663209602605363
+weight	best	one-pick-control	capture	1.8786846739311458
+weight	best	one-pick-control	check	1.0666952806118328
+weight	best	one-pick-control	escape	0.40046215390710715
+weight	best	one-pick-control	same_piece	0.18357597316407723
+weight	best	one-pick-control	threat	0.7285345894516069
+weight	best	one-pick-control	capture_ahead	0.401851448880199
+weight	best	one-pick-control	underpromote	0
+weight	best	one-pick-control	castle	1.953489896169211
+weight	best	one-pick-control	weak_after_weak	0.21513979636977848
+weight	best	one-pick-control	weak_mid	-0.16628087758843146
+weight	best	one-pick-control	weak_end	0.233379237860919
+weight	best	one-pick-control	control_unsafe	-0.8621034711233345
+weight	best	one-pick-control	control_focus	0.47715749815198555
+weight	best	one-pick-control	control_new_piece	0.8303114008662245
+weight	best	one-pick-control	control_own_ctrl	0.09139282734110421
+weight	best	one-pick-control	control_opp_ctrl	0.026386349218436023
+weight	best	one-pick-control	control_space	-0.00900619583916086
+weight	best	one-pick-control	control_escape	0.6142199301128698
+weight	best	one-pick-control	control_my_danger	-0.536529681478653
+weight	best	one-pick-control	control_material	0.1862000190066459
+weight	best	one-pick-habits	g_exc	-0.10514688000966917
+weight	best	one-pick-habits	g_good	-0.1648503238254714
+weight	best	one-pick-habits	g_great	0.6423378273849627
+weight	best	one-pick-habits	k_missed_mate	-1.5032248969419695
+weight	best	one-pick-habits	k_hung_piece	-0.13369505502897577
+weight	best	one-pick-habits	k_ignored_threat	-0.7627353416810336
+weight	best	one-pick-habits	k_missed_only_move	-0.5673448397182166
+weight	best	one-pick-habits	k_missed_win	-0.64711189658697
+weight	best	one-pick-habits	k_greedy_capture	-0.6971087762569742
+weight	best	one-pick-habits	k_pawn_takes_capture	-0.8676767024854453
+weight	best	one-pick-habits	k_pawn_takes_quiet	-1.8306727673755834
+weight	best	one-pick-habits	k_slip_better	-0.20706043351379244
+weight	best	one-pick-habits	k_slip_worse	-0.4153926170805675
+weight	best	one-pick-habits	p_N	0.17846479925902006
+weight	best	one-pick-habits	p_B	-0.2268198455527276
+weight	best	one-pick-habits	p_R	-0.13810649028153751
+weight	best	one-pick-habits	p_Q	-0.18090249941559575
+weight	best	one-pick-habits	p_K	-0.11325607356919212
+weight	best	one-pick-habits	takes_back	0.25369012759849274
+weight	best	one-pick-habits	hits_mover	-0.10097238445132498
+weight	best	one-pick-habits	capture	0.9312772031587102
+weight	best	one-pick-habits	check	0.254401801685402
+weight	best	one-pick-habits	escape	0.24730336640564315
+weight	best	one-pick-habits	same_piece	-0.22804550211993777
+weight	best	one-pick-habits	threat	0.1985425897157466
+weight	best	one-pick-habits	capture_ahead	0.1270941159967387
+weight	best	one-pick-habits	underpromote	0
+weight	best	one-pick-habits	castle	0.1799163206485185
+weight	best	one-pick-habits	weak_after_weak	0.18967301073972043
+weight	best	one-pick-habits	weak_mid	-0.44517942219380224
+weight	best	one-pick-habits	weak_end	-0.08352508742821334
+weight	best	one-pick-habits	control_unsafe	-0.4586387591890659
+weight	best	one-pick-habits	control_focus	0.14912757803450752
+weight	best	one-pick-habits	control_new_piece	0.4684636856343727
+weight	best	one-pick-habits	control_own_ctrl	0.03962328124226858
+weight	best	one-pick-habits	control_opp_ctrl	-0.023454684410850555
+weight	best	one-pick-habits	control_space	-0.0524710232388535
+weight	best	one-pick-habits	control_escape	0.05446160677453862
+weight	best	one-pick-habits	control_my_danger	-0.3014675788940068
+weight	best	one-pick-habits	control_material	-0.06199791726913894
+weight	best	one-pick-habits	drops_3	-0.4031472021951084
+weight	best	one-pick-habits	drops_5	0.06324818023257807
+weight	best	one-pick-habits	habit	0.7631664648786768

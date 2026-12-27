@@ -1,0 +1,13 @@
+[package]
+name = "dump"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[dependencies]
+coach-core = { path = "../../../crates/coach-core" }
+shakmaty = "=0.30.0"
+thiserror = "*"
+serde_json = "*"
+[profile.release]
+debug = false
+[workspace]

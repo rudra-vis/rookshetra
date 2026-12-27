@@ -1,0 +1,23 @@
+[Event "Square Jungle 2: Into the Wild Arena"]
+[Site "https://lichess.org/game/rkGame02"]
+[Date "2026.10.14"]
+[Round "-"]
+[White "tempo_rk1"]
+[Black "DrNykterstein"]
+[Result "0-1"]
+[GameId "rkGame02"]
+[UTCDate "2026.10.14"]
+[UTCTime "18:02:18"]
+[WhiteElo "2230"]
+[BlackElo "3177"]
+[WhiteRatingDiff "+0"]
+[BlackRatingDiff "+0"]
+[BlackTitle "GM"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[Termination "Normal"]
+
+1. d4 { [%clk 0:03:00] } 1... Nf6 { [%clk 0:03:00] } 2. Nc3 { [%clk 0:02:50] } 2... d5 { [%clk 0:02:58] } 3. Bf4 { [%clk 0:02:49] } 3... c5 { [%clk 0:02:57] } 4. e3 { [%clk 0:02:46] } 4... cxd4 { [%clk 0:02:55] } 5. exd4 { [%clk 0:02:46] } 5... a6 { [%clk 0:02:54] } 6. Nf3 { [%clk 0:02:45] } 6... Nc6 { [%clk 0:02:52] } 7. Ne5 { [%clk 0:02:45] } 7... e6 { [%clk 0:02:50] } 8. h4 { [%clk 0:02:42] } 8... Qb6 { [%clk 0:02:48] } 9. Rb1 { [%clk 0:02:40] } 9... Qxd4 { [%clk 0:02:47] } 10. Nxc6 { [%clk 0:02:35] } 10... Qxf4 { [%clk 0:02:45] } 11. g3 { [%clk 0:02:30] } 11... Qc7 { [%clk 0:02:43] } 12. Nd4 { [%clk 0:02:28] } 12... Bb4 { [%clk 0:02:41] } 13. Qd3 { [%clk 0:02:22] } 13... e5 { [%clk 0:02:35] } 14. Nb3 { [%clk 0:02:18] } 14... O-O { [%clk 0:02:30] } 15. Bg2 { [%clk 0:02:15] } 15... d4 { [%clk 0:02:23] } 16. O-O { [%clk 0:02:12] } 16... dxc3 { [%clk 0:02:22] } 17. bxc3 { [%clk 0:02:12] } 17... Bxc3 { [%clk 0:02:20] } 0-1
+
+
+
