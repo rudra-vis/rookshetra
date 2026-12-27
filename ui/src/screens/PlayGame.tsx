@@ -4,7 +4,7 @@ import { type ApiError, type BoardPicture, type DrillStart, type HumanStatus, ty
 import { Board } from '../board/Board';
 import { squaresOf } from '../board/marks';
 import { Banner } from '../look/Banner';
-import { takenAlong } from '../look/captured';
+import { takenAlong } from '../look/taken';
 import { Captured } from '../look/Captured';
 import { Act, Acts, BoardFrame, Deck, Say, Tell, Tools, Who } from '../look/Deck';
 import { Icon, type IconName } from '../look/icons';

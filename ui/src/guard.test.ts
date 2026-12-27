@@ -40,3 +40,25 @@ describe('the Tauri door', () => {
     expect(imports(bad)).toEqual(['@tauri-apps/api/core', '@tauri-apps/plugin-fs']);
   });
 });
+
+/** Files that are one and the same module on Windows and macOS, where capitals in a name do not count. */
+function clashes(paths: string[]): string[][] {
+  const same = new Map<string, string[]>();
+  for (const p of paths) {
+    const key = p.replace(/\.tsx?$/, '').toLowerCase();
+    same.set(key, [...(same.get(key) ?? []), p]);
+  }
+  return [...same.values()].filter((names) => names.length > 1);
+}
+
+describe('file names', () => {
+  it('differ in more than capitals, or the Windows build takes one file for the other', () => {
+    const names = files(SRC).filter((f) => /\.tsx?$/.test(f)).map((f) => relative(SRC, f));
+    expect(names.length).toBeGreaterThan(50);
+    expect(clashes(names)).toEqual([]);
+  });
+
+  it('would catch the pair that broke the first trial build', () => {
+    expect(clashes(['look/Captured.tsx', 'look/captured.ts', 'look/captured.test.ts'])).toEqual([['look/Captured.tsx', 'look/captured.ts']]);
+  });
+});

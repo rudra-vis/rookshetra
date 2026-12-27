@@ -4,7 +4,7 @@ import { useApi } from '../api/context';
 import type { BoardPicture, EvalPoint, ExploreStep, MapMoveView } from '../api/client';
 import { Board } from '../board/Board';
 import { squaresOf } from '../board/marks';
-import { takenAlong } from '../look/captured';
+import { takenAlong } from '../look/taken';
 import { Captured } from '../look/Captured';
 import { Act, Acts, BoardFrame, Deck, Say, Tell, Tools } from '../look/Deck';
 import { Icon, type IconName } from '../look/icons';

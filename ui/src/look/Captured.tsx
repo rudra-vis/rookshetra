@@ -1,4 +1,4 @@
-import { PIECES, type Taken, takenWords } from './captured';
+import { PIECES, type Taken, takenWords } from './taken';
 
 /**
  * The pieces a player has taken, beside the name, and the lead in points of the one who is ahead

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { START_FEN } from '../api/fixtures';
-import { takenAlong, takenWords } from './captured';
+import { takenAlong, takenWords } from './taken';
 
 const none = { p: 0, n: 0, b: 0, r: 0, q: 0 };
 /** Only the board matters here. */

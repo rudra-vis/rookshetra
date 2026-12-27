@@ -5,7 +5,7 @@ import { useApi } from '../api/context';
 import { type AnalysisProgress, type ApiError, type BoardPicture, type GameReview, type QueueStatus, type ReviewGrade, type ReviewMove, toFailure } from '../api/client';
 import { Board } from '../board/Board';
 import { squaresOf } from '../board/marks';
-import { takenAlong } from '../look/captured';
+import { takenAlong } from '../look/taken';
 import { Captured } from '../look/Captured';
 import { Act, Acts, BoardFrame, Deck, Say, Tell, Tools, Who } from '../look/Deck';
 import { Icon, type IconName } from '../look/icons';
