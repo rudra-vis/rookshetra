@@ -1,15 +1,15 @@
-// Theme: the computer decides until the button is used.
+// Theme: the computer decides until the button is used. The guide and the drawings keep the choice under the same name.
 (() => {
   const root = document.documentElement;
   const button = document.getElementById('theme');
   const system = matchMedia('(prefers-color-scheme: light)');
-  const read = () => { try { return localStorage.getItem('engine-page-theme'); } catch { return null; } };
+  const read = () => { try { const look = localStorage.getItem('look'); return ['light', 'dark'].includes(look) ? look : null; } catch { return null; } };
   const now = () => root.dataset.theme || (system.matches ? 'light' : 'dark');
   const label = () => { button.textContent = now() === 'dark' ? 'Light' : 'Dark'; };
   if (read()) root.dataset.theme = read();
   button.addEventListener('click', () => {
     root.dataset.theme = now() === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('engine-page-theme', root.dataset.theme); } catch { /* a private window: not kept */ }
+    try { localStorage.setItem('look', root.dataset.theme); } catch { /* a private window: not kept */ }
     label();
   });
   system.addEventListener('change', label);

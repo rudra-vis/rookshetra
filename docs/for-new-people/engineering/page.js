@@ -29,7 +29,7 @@
       }
     }),
   );
-  show(document.documentElement.dataset.theme || 'navy');
+  show(document.documentElement.dataset.theme || 'dark');
 
   // the sheet being read is marked in the row of numbers
   const links = new Map($('.ruler a').map((a) => [a.getAttribute('href').slice(1), a]));

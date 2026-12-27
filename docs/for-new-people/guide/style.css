@@ -1,5 +1,5 @@
-/* Three looks: navy (the maker's own), light and dark (the app's). Every colour is a name below; nothing further down
-   names a colour itself. The names in the light and dark looks have the values the app uses. */
+/* Two looks, light and dark, with the values the app uses. Every colour is a name below; nothing further down names a
+   colour itself. */
 @font-face {
   font-family: Archivo;
   src: url('fonts/archivo.woff2') format('woff2');
@@ -10,52 +10,6 @@
 
 :root {
   color-scheme: dark;
-  --font: Geist, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --bg: #0b1020;
-  --surface: #141c38;
-  --raised: #1c2648;
-  --line: #2b3552;
-  --text: #eef2fa;
-  --soft: #aeb6c8;
-  --accent: #5cc8f5;
-  --on-accent: #0b1020;
-  /* the soft colour of each place in the app, with dark words on it */
-  --t-day: #eef2fa;
-  --on-day: #0b1020;
-  --t-games: #d5cef8;
-  --t-play: #aee1f9;
-  --t-puzzles: #cdd4e2;
-  --t-openings: #c3b9f5;
-  --ink: #0b1020;
-  --ink-2: #333e5e;
-  --paper: rgb(255 255 255 / 0.5);
-  --board-l: #d5dcee;
-  --board-d: #4d60ab;
-  --piece-edge: #eef2fa;
-  --last: #a99bef;
-  --better: #5cc8f5;
-  --brilliant: #5cc8f5;
-  --great: #7ed3f7;
-  --best: #5cc8f5;
-  --excellent: #9bddf9;
-  --good: #c4eafb;
-  --book: #aeb6c8;
-  --inaccuracy: #dcd6fa;
-  --mistake: #c3b9f5;
-  --miss: #c3b9f5;
-  --blunder: #a99bef;
-  --on-grade: #0b1020;
-  --won: #5cc8f5;
-  --drew: #aeb6c8;
-  --lost: #a99bef;
-  /* charts: people are the neutral, the bot is the one colour */
-  --people: #eef2fa;
-  --bot: #5cc8f5;
-  --more: #5cc8f5;
-  --less: #a99bef;
-}
-:root[data-theme='dark'],
-:root[data-theme='light'] {
   --font: Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --t-games: #f4c4ba;
   --t-play: #e9c4d2;
@@ -69,6 +23,7 @@
   --piece-edge: #f5f1ea;
   --last: #e0b050;
 }
+:root,
 :root[data-theme='dark'] {
   --bg: #14110f;
   --surface: #1e1a17;
@@ -1432,18 +1387,18 @@ footer p {
     color-scheme: light;
     --bg: #ffffff;
     --surface: #ffffff;
-    --raised: #eef2fa;
-    --line: #c3cad9;
-    --text: #0e1428;
-    --soft: #4a5370;
-    --accent: #2b3f8f;
+    --raised: #f1e7d8;
+    --line: #c9bba8;
+    --text: #231b15;
+    --soft: #655849;
+    --accent: #875410;
     --on-accent: #ffffff;
-    --t-day: #eef2fa;
-    --on-day: #0b1020;
-    --people: #5b6478;
-    --bot: #2b3f8f;
-    --more: #2b3f8f;
-    --less: #6b5bd2;
+    --t-day: #f1e7d8;
+    --on-day: #231b15;
+    --people: #655849;
+    --bot: #2566bd;
+    --more: #2566bd;
+    --less: #a84e0c;
   }
   * {
     -webkit-print-color-adjust: exact;

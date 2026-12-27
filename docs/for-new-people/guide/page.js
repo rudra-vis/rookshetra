@@ -29,7 +29,7 @@
       }
     }),
   );
-  show(document.documentElement.dataset.theme || 'navy');
+  show(document.documentElement.dataset.theme || 'dark');
 
   drawBoards();
 

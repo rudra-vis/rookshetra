@@ -1,5 +1,5 @@
-/* Three looks: navy (the maker's own), light and dark (the app's). Every colour is a name below; the drawings use only the
-   names, so they follow the look, and paper gets black on white. */
+/* Two looks, light and dark, with the app's colours. Every colour is a name below; the drawings use only the names, so they
+   follow the look, and paper gets black on white. */
 @font-face {
   font-family: Archivo;
   src: url('fonts/archivo.woff2') format('woff2');
@@ -10,20 +10,8 @@
 
 :root {
   color-scheme: dark;
-  --font: Geist, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
-  --bg: #0b1020;
-  --surface: #141c38;
-  --raised: #1c2648;
-  --line: #2b3552;
-  --text: #eef2fa;
-  --soft: #aeb6c8;
-  --accent: #5cc8f5;
-  --on-accent: #0b1020;
-  --stop: #a99bef;
-}
-:root[data-theme='dark'] {
   --font: Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
   --bg: #14110f;
   --surface: #1e1a17;
   --raised: #2b2622;

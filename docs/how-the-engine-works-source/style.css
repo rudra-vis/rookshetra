@@ -7,46 +7,56 @@
   font-display: block;
 }
 
-/* Colours: the portfolio palette (portfolio/src/app/globals.css) and tints of it, nothing else. */
+/* Colours: Rookshetra's own, the same as in the guide (for-new-people/guide/style.css). Good and weak moves are its blue
+   and orange, which stay apart for colour-blind eyes too. */
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --c-bg: #0b1020;
-  --c-surface: #141c38;
-  --c-primary: #2b3f8f;
-  --c-on-primary: #eef2fa;
-  --c-accent: #5cc8f5;
-  --c-link: #5cc8f5;
-  --c-silver: #aeb6c8;
-  --c-frost: #eef2fa;
+  --c-bg: #14110f;
+  --c-surface: #1e1a17;
+  --c-primary: #e0b050;
+  --c-on-primary: #231b15;
+  --c-accent: #e0b050;
+  --c-link: #e0b050;
+  --c-silver: #b8ac9f;
+  --c-frost: #f8f1e7;
+  --good: #6ea6f2;
+  --bad: #f08c3a;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --c-bg: #f5f7fb;
-    --c-surface: #ffffff;
-    --c-accent: #1c8fc4;
-    --c-link: #2b3f8f;
-    --c-silver: #5b6478;
-    --c-frost: #0e1428;
+    --c-bg: #f2e9dd;
+    --c-surface: #fffbf5;
+    --c-primary: #875410;
+    --c-on-primary: #fffbf5;
+    --c-accent: #875410;
+    --c-link: #875410;
+    --c-silver: #655849;
+    --c-frost: #231b15;
+    --good: #2566bd;
+    --bad: #a84e0c;
   }
 }
 [data-theme='light'] {
   color-scheme: light;
-  --c-bg: #f5f7fb;
-  --c-surface: #ffffff;
-  --c-accent: #1c8fc4;
-  --c-link: #2b3f8f;
-  --c-silver: #5b6478;
-  --c-frost: #0e1428;
+  --c-bg: #f2e9dd;
+  --c-surface: #fffbf5;
+  --c-primary: #875410;
+  --c-on-primary: #fffbf5;
+  --c-accent: #875410;
+  --c-link: #875410;
+  --c-silver: #655849;
+  --c-frost: #231b15;
+  --good: #2566bd;
+  --bad: #a84e0c;
 }
+/* the board is the app's, the same in both */
 :root {
-  --good: var(--c-accent);
-  --bad: #6b5bd2;
   --line: color-mix(in srgb, var(--c-silver) 28%, transparent);
-  --sq-dark: color-mix(in srgb, #2b3f8f 80%, #eef2fa);
-  --sq-light: color-mix(in srgb, #2b3f8f 10%, #eef2fa);
-  --moved: color-mix(in srgb, #5cc8f5 50%, transparent);
+  --sq-dark: #383431;
+  --sq-light: #f5f1ea;
+  --moved: color-mix(in srgb, #e0b050 60%, transparent);
 }
 
 * {
@@ -251,8 +261,8 @@ header {
   height: 100%;
 }
 .arrow path {
-  fill: #5cc8f5;
-  stroke: #0b1020;
+  fill: #4fba75;
+  stroke: #231b15;
   stroke-width: 0.06;
 }
 .strip {
@@ -304,7 +314,7 @@ header {
   font-weight: 600;
 }
 .main:hover {
-  background: color-mix(in srgb, var(--c-primary) 84%, #5cc8f5);
+  background: color-mix(in srgb, var(--c-primary) 86%, var(--c-frost));
 }
 .out {
   min-height: 3em;

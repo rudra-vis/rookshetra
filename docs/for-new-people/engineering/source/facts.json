@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "version": "1.0.0",
  "commands": [
   {
@@ -3651,7 +3651,7 @@
  },
  "crates": {
   "coach-adapters": {
-   "source": 5075,
+   "source": 5081,
    "tests": 3599,
    "test_count": 137
   },
@@ -3680,7 +3680,7 @@
   "xtask": 23,
   "live": 25,
   "ui": 933,
-  "e2e": 163
+  "e2e": 164
  },
  "files": {
   "screens": [
@@ -3938,7 +3938,8 @@
    "study.spec.ts",
    "take.spec.ts",
    "today.spec.ts",
-   "training.spec.ts"
+   "training.spec.ts",
+   "windows-scale.spec.ts"
   ]
  },
  "folders": {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="navy">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,12 @@
 <meta name="description" content="{{count}} drawings of how the app is built: the whole, the parts, what happens step by step, the play engine, strength and safety.">
 <link rel="icon" href="logo.svg">
 <script>
-  // the look chosen last time, set before anything is drawn
-  try { document.documentElement.dataset.theme = localStorage.getItem('look') || 'navy'; } catch {}
+  // the look chosen last time, or the computer's own, set before anything is drawn
+  {
+    let look = null;
+    try { look = localStorage.getItem('look'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(look) ? look : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,9 +23,8 @@
   <div>
     <a class="brand" href="#"><img data-brand="logo" src="logo.svg" alt=""><span data-brand="name">Rookshetra</span></a>
     <span class="looks" role="group" aria-label="Colours of this page">
-      <button type="button" data-look="navy" aria-pressed="true">Navy</button>
       <button type="button" data-look="light" aria-pressed="false">Light</button>
-      <button type="button" data-look="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-look="dark" aria-pressed="true">Dark</button>
     </span>
   </div>
   <nav class="ruler" aria-label="Sheets">{{ruler}}</nav>

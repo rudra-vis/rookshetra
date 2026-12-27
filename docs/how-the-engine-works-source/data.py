@@ -33,14 +33,14 @@ json.dump(out,open('data.json','w'),separators=(',',':'),ensure_ascii=False)
 json.dump({p['name']:{'u':[m['uci'] for m in p['moves']],'c':p['chances']} for p in d['positions']},open('app.json','w'))
 import os; print(os.path.getsize('data.json'))
 for q in P: print(q['id'],[(m['s'],m['mt']) for m in q['m'] if m['mt'] is not None][:4])
-# pieces from the app's own set, in the palette's two inks
-svg=open(R+'/ui/public/board/pieces/standard.svg').read().replace('#f5f1ea','#eef2fa')  # palette colours only
+# pieces from the app's own set, in its own colours
+svg=open(R+'/ui/public/board/pieces/standard.svg').read()
 sy=''
 for k in 'kqbnrp':
     for c in 'wb':
         i=svg.index(f'<g id="{c}{k}"'); j=min([x for x in [svg.find('<g id="',i+5),svg.rindex('</svg>')] if x>0])
         g=svg[i:j].strip(); g=re.sub(r'^<g id="[^"]+"[^>]*>','',g); g=g[:g.rindex('</g>')]
-        g=re.sub(r'#000000|#000\b|black','#0b1020',g,flags=re.I); g=re.sub(r'#fff(fff)?\b|white','#eef2fa',g,flags=re.I)
+        g=re.sub(r'#000000|#000\b|black','#000000',g,flags=re.I); g=re.sub(r'#fff(fff)?\b|white','#ffffff',g,flags=re.I)
         g=re.sub(r'(\d+\.\d{2})\d+',r'\1',g)
         sy+=f'<symbol id="{c}{k}" viewBox="0 0 40 40">{g}</symbol>'
 print('colours in pieces',set(re.findall(r'#[0-9a-fA-F]{3,6}',sy)),len(sy))

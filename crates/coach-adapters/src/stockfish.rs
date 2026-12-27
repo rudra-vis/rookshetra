@@ -22,6 +22,10 @@ use tokio::process::{Child, ChildStdin, ChildStdout, Command};
 use tokio::sync::Semaphore;
 use tokio::time::timeout;
 
+/// Stockfish is a console program: without this Windows opens a black window for every engine (B-359).
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
 /// How many engines run at once when nobody says: cores minus one, between 1 and 4.
 pub fn default_pool_size(cores: usize) -> usize {
     cores.saturating_sub(1).clamp(1, 4)
@@ -76,19 +80,21 @@ struct Worker {
 
 impl Worker {
     async fn spawn(cfg: &StockfishConfig) -> Result<Self, EngineError> {
-        let mut child = Command::new(&cfg.program)
+        let mut command = Command::new(&cfg.program);
+        command
             .args(&cfg.args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
-            .kill_on_drop(true)
-            .spawn()
-            .map_err(|e| {
-                EngineError::Failed(format!(
-                    "cannot start Stockfish at {}: {e}. Run `make stockfish` or set stockfish_path",
-                    cfg.program.display()
-                ))
-            })?;
+            .kill_on_drop(true);
+        #[cfg(windows)]
+        command.creation_flags(CREATE_NO_WINDOW);
+        let mut child = command.spawn().map_err(|e| {
+            EngineError::Failed(format!(
+                "cannot start Stockfish at {}: {e}. Run `make stockfish` or set stockfish_path",
+                cfg.program.display()
+            ))
+        })?;
         let (Some(stdin), Some(stdout)) = (child.stdin.take(), child.stdout.take()) else {
             return Err(EngineError::Failed("Stockfish pipes are missing".into()));
         };

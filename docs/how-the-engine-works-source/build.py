@@ -2,7 +2,7 @@ import base64,os,re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 r=lambda f:open(f).read()
 css=r('style.css').replace('@@FONT@@',base64.b64encode(open('font.woff2','rb').read()).decode())
-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Cpath fill='%23eef2fa' d='M0 0h4v4H0z'/%3E%3Cpath fill='%232b3f8f' d='M2 0h2v2H2zM0 2h2v2H0z'/%3E%3C/svg%3E"
+icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Cpath fill='%23f5f1ea' d='M0 0h4v4H0z'/%3E%3Cpath fill='%23383431' d='M2 0h2v2H2zM0 2h2v2H0z'/%3E%3C/svg%3E"
 h=f'''<!doctype html>
 <html lang="en">
 <head>

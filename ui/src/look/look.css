@@ -150,7 +150,8 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
 
 /* ==== The board page: one frame for Play, Review, an opening and a puzzle ==== */
 .bp{container-type:size;padding:14px 24px;overflow:auto}
-.gwrap{--e:36px;--b:min(100cqh - 96px,100cqw - 344px - var(--e),880px);display:grid;grid-template-columns:calc(var(--b) + var(--e)) minmax(320px,440px);gap:24px;justify-content:center;align-items:stretch}
+/* --b, the side of the board, is a whole number of pixels: on a window a fraction of a pixel high (Windows at 125 %) the parts added up to a hair too much, and a scroll bar came (B-360) */
+.gwrap{--e:36px;--b:round(down,min(100cqh - 96px,100cqw - 344px - var(--e),880px),1px);display:grid;grid-template-columns:calc(var(--b) + var(--e)) minmax(320px,440px);gap:24px;justify-content:center;align-items:stretch}
 .gwrap.nobar{--e:0px}
 .who{display:flex;align-items:center;gap:11px;height:42px}.gleft>.who:first-child{margin-bottom:6px}.gleft>.who:last-child{margin-top:6px}
 .ava{width:36px;height:36px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px var(--line)}.ava.w{background:var(--sqb)}.ava.b{background:var(--sqw)}.ava svg{width:36px;height:36px}
@@ -246,7 +247,7 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
 .note1{color:var(--on-quiet-2);font-size:14px}
 
 @media (max-width:980px){
-  .gwrap{--b:min(100cqw - var(--e),100cqh - 96px);grid-template-columns:minmax(0,1fr);justify-items:center}.gleft,.deck{width:calc(var(--b) + var(--e))}.deck{height:auto}.stage{flex:none;display:flex;min-height:300px}.say{position:relative;inset:auto;flex:1;min-width:0;container-type:inline-size;display:flex}.say .in{flex:1;min-width:0;height:auto;overflow:visible}.say .in>.room{flex:1 0 90px}
+  .gwrap{--b:round(down,min(100cqw - var(--e),100cqh - 96px),1px);grid-template-columns:minmax(0,1fr);justify-items:center}.gleft,.deck{width:calc(var(--b) + var(--e))}.deck{height:auto}.stage{flex:none;display:flex;min-height:300px}.say{position:relative;inset:auto;flex:1;min-width:0;container-type:inline-size;display:flex}.say .in{flex:1;min-width:0;height:auto;overflow:visible}.say .in>.room{flex:1 0 90px}
   .deck.plain .stage{flex:none;min-height:270px}.sheet{min-height:150px}
 }
 @media (max-width:760px){

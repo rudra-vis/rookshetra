@@ -6,29 +6,36 @@
 <title>Rookshetra</title>
 <meta name="description" content="A free desktop app that explains your own chess games: the guide, the engineering drawings, and how its engine works.">
 <link rel="icon" href="for-new-people/guide/logo.svg">
+<script>
+  // the look chosen on one of the pages, or the computer's own, set before anything is drawn
+  {
+    let look = null;
+    try { look = localStorage.getItem('look'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(look) ? look : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+</script>
 <style>
+  /* the app's light and dark, the same values as in for-new-people/guide/style.css */
   @font-face { font-family: Archivo; src: url(for-new-people/guide/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; }
   :root {
     color-scheme: dark;
-    --c-bg: #0b1020; --c-surface: #141c38; --c-primary: #2b3f8f; --c-link: #5cc8f5; --c-silver: #aeb6c8; --c-frost: #eef2fa;
+    --bg: #14110f; --surface: #1e1a17; --line: #38312b; --text: #f8f1e7; --soft: #b8ac9f; --accent: #e0b050;
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      color-scheme: light;
-      --c-bg: #f5f7fb; --c-surface: #ffffff; --c-link: #2b3f8f; --c-silver: #5b6478; --c-frost: #0e1428;
-    }
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --bg: #f2e9dd; --surface: #fffbf5; --line: #e0d3c3; --text: #231b15; --soft: #655849; --accent: #875410;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 2rem 1.25rem; background: var(--c-bg); color: var(--c-frost); font: 1.0625rem/1.55 Archivo, system-ui, sans-serif; }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 2rem 1.25rem; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 Archivo, system-ui, sans-serif; }
   main { max-width: 36rem; }
   img { display: block; width: 4.5rem; }
   h1 { margin: 1rem 0 .25rem; font-size: 2.25rem; line-height: 1.15; }
-  p { margin: 0; color: var(--c-silver); }
+  p { margin: 0; color: var(--soft); }
   ul { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
-  a { color: var(--c-link); }
-  li a { display: block; padding: 1rem 1.25rem; border: 1px solid var(--c-primary); border-radius: .75rem; background: var(--c-surface); color: var(--c-silver); text-decoration: none; }
-  li a:hover, li a:focus-visible { border-color: var(--c-link); outline: none; }
-  b { display: block; color: var(--c-link); font-weight: 650; }
+  a { color: var(--accent); }
+  li a { display: block; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); color: var(--soft); text-decoration: none; }
+  li a:hover, li a:focus-visible { border-color: var(--accent); outline: none; }
+  b { display: block; color: var(--accent); font-weight: 650; }
 </style>
 </head>
 <body>
